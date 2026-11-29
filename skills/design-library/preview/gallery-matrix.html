@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="作品矩阵型骨架的真实 token 渲染预览，使用 Gallery Wall 风格。">
+  <title>Gallery Matrix · Design Library Preview</title>
+  <link rel="stylesheet" href="_frame.css">
+  <link rel="stylesheet" href="../styles/gallery-wall/tokens.css">
+  <style>
+    /* 骨架的视觉默认值必须让位给风格 token，见 compositions/gallery-matrix.md「与风格的咬合」 */
+    :where(.ds-gallery-wall) .frame-gallery-meta h3 {
+      margin: 0;
+      font-size: var(--ga-text-lg);
+      font-weight: var(--ga-weight-headline);
+    }
+    :where(.ds-gallery-wall) .frame-gallery-meta span,
+    :where(.ds-gallery-wall) .frame-nav span {
+      opacity: 1;
+      color: var(--ga-ink-muted);
+      font-size: var(--ga-text-sm);
+    }
+    :where(.ds-gallery-wall) .frame-gallery-lead h1 {
+      font-size: var(--ga-text-display);
+    }
+    :where(.ds-gallery-wall) .frame-gallery-lead p {
+      color: var(--ga-ink-muted);
+      font-size: var(--ga-text-lg);
+    }
+    :where(.ds-gallery-wall) .frame-filterbar span {
+      border: var(--ga-border);
+      border-radius: var(--ga-radius-sm);
+      font-size: var(--ga-text-sm);
+    }
+    :where(.ds-gallery-wall) .frame-gallery-card svg {
+      background: var(--ga-surface);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-gallery-wall preview-root">
+
+    <nav class="frame-nav">
+      <strong>North Line</strong>
+      <span>Selected works 2024–2026</span>
+      <a href="#gallery-grid">查看全部作品</a>
+    </nav>
+
+    <main class="frame-gallery">
+      <section class="frame-gallery-lead" aria-labelledby="gallery-title">
+        <div>
+          <h1 id="gallery-title">六件正在发生的事</h1>
+          <p>一个关于空间、系统与日常物件的小型展陈。点开任意一件，看它如何被做成。</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="主视觉：红色圆形与水平基线">
+            <rect width="800" height="450" style="fill: var(--ga-surface)" />
+            <circle cx="548" cy="208" r="156" style="fill: var(--ga-primary-soft)" />
+            <circle cx="548" cy="208" r="84" style="fill: var(--ga-primary)" />
+            <path d="M0 350 H800" style="stroke: var(--ga-line)" stroke-width="2" />
+            <path d="M96 0 V350" style="stroke: var(--ga-line)" stroke-width="2" />
+            <rect x="96" y="292" width="180" height="58" style="fill: var(--ga-ink)" />
+          </svg>
+        </figure>
+      </section>
+
+      <div class="frame-filterbar" aria-label="作品筛选">
+        <span aria-current="page">全部</span>
+        <span>空间</span>
+        <span>系统</span>
+        <span>物件</span>
+        <span>2026</span>
+      </div>
+
+      <section id="gallery-grid" class="frame-gallery-grid">
+
+        <figure class="frame-gallery-card frame-gallery-card--wide">
+          <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品一：三条竖向色带">
+            <rect width="800" height="450" style="fill: var(--ga-surface)" />
+            <rect x="96" y="64" width="150" height="322" style="fill: var(--ga-primary-soft)" />
+            <rect x="278" y="64" width="150" height="322" style="fill: var(--ga-ink)" />
+            <rect x="460" y="142" width="150" height="244" style="fill: var(--ga-line)" />
+            <path d="M96 64 H610" style="stroke: var(--ga-ink)" stroke-width="2" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>留白不是空</h3>
+            <span>空间 / 2026</span>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-gallery-card">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品二：同心圆">
+            <rect width="800" height="600" style="fill: var(--ga-surface)" />
+            <circle cx="400" cy="300" r="212" style="fill: var(--ga-primary-soft)" />
+            <circle cx="400" cy="300" r="140" style="fill: var(--ga-surface)" />
+            <circle cx="400" cy="300" r="68" style="fill: var(--ga-primary)" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>回声装置</h3>
+            <span>物件 / 2025</span>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-gallery-card">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品三：斜切矩形">
+            <rect width="800" height="600" style="fill: var(--ga-surface)" />
+            <polygon points="80,480 300,96 520,96 300,480" style="fill: var(--ga-ink)" />
+            <polygon points="360,480 580,96 720,96 500,480" style="fill: var(--ga-primary-soft)" />
+            <path d="M80 480 H720" style="stroke: var(--ga-line)" stroke-width="2" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>斜面的秩序</h3>
+            <span>空间 / 2025</span>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-gallery-card">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品四：网格与单点">
+            <rect width="800" height="600" style="fill: var(--ga-surface)" />
+            <path d="M200 0 V600 M400 0 V600 M600 0 V600 M0 150 H800 M0 300 H800 M0 450 H800" style="stroke: var(--ga-line)" stroke-width="2" />
+            <circle cx="400" cy="300" r="96" style="fill: var(--ga-primary)" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>一个坐标</h3>
+            <span>系统 / 2026</span>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-gallery-card">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品五：半圆与横线">
+            <rect width="800" height="600" style="fill: var(--ga-surface)" />
+            <path d="M160 420 A240 240 0 0 1 640 420 Z" style="fill: var(--ga-primary-soft)" />
+            <path d="M160 420 H640" style="stroke: var(--ga-ink)" stroke-width="2" />
+            <rect x="320" y="420" width="160" height="80" style="fill: var(--ga-ink)" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>半日光线</h3>
+            <span>物件 / 2024</span>
+          </figcaption>
+        </figure>
+
+        <figure class="frame-gallery-card frame-gallery-card--wide">
+          <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="作品六：横带与方块">
+            <rect width="800" height="450" style="fill: var(--ga-surface)" />
+            <rect x="0" y="0" width="800" height="120" style="fill: var(--ga-line)" />
+            <rect x="0" y="120" width="800" height="120" style="fill: var(--ga-primary-soft)" />
+            <rect x="80" y="270" width="180" height="140" style="fill: var(--ga-ink)" />
+            <rect x="290" y="270" width="180" height="140" style="fill: var(--ga-primary)" />
+            <rect x="500" y="270" width="180" height="140" style="fill: var(--ga-line)" />
+          </svg>
+          <figcaption class="frame-gallery-meta">
+            <h3>三层归档</h3>
+            <span>系统 / 2024</span>
+          </figcaption>
+        </figure>
+
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

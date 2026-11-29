@@ -12,6 +12,7 @@
 | [`docs-three-column`](docs-three-column.md) | 文档三栏型 | 正文 | medium | API 文档 / 规范手册 / 知识库 | [`developer-docs`](../preview/developer-docs.html) |
 | [`mobile-companion`](mobile-companion.md) | 移动伴侣型 | 当前状态 | medium | 硬件伴侣 / 健康记录 / 播放器 | [`adaptive-companion`](../preview/adaptive-companion.html) |
 | [`data-shell`](data-shell.md) | 数据外壳型 | 数据表 | dense | 报表 / 告警列表 / 管理后台 | [`enterprise-data`](../preview/enterprise-data.html) |
+| [`gallery-matrix`](gallery-matrix.md) | 作品矩阵型 | 首屏主图 | medium | 作品集 / 案例墙 / 摄影展陈 | [`gallery-matrix`](../preview/gallery-matrix.html) |
 
 ## 怎么选
 
@@ -25,6 +26,7 @@
 | 在长文里定位某一段 | `docs-three-column` |
 | 抬手一眼看状态、单手操作 | `mobile-companion` |
 | 扫读筛选大量行 | `data-shell` |
+| 在一批作品里挑一个看 | `gallery-matrix` |
 
 选定后读该骨架文件的「禁用项」，确认任务不在里面；再去 `styles/` 选风格。
 
@@ -41,10 +43,9 @@
 
 ## 当前覆盖与缺口
 
-已覆盖 6 类页面职责：叙事、对照、工具、文档、移动、数据。
+已覆盖 7 类页面职责：叙事、对照、工具、文档、移动、数据、画廊。
 
 尚未沉淀（下一轮优先）：
-- 画廊/网格墙型（作品矩阵、图片优先）
 - 时间轴/流程推进型（状态流转、订单进度）
 - 对话/消息流型（IM、评论、Agent 对话）
 - 空态与首次使用引导型（onboarding）

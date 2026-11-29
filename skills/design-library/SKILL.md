@@ -21,7 +21,7 @@ metadata:
 [`LAYERS.md`](LAYERS.md) 的必填契约。设计或验收任何页面前，先读它。
 
 **风格只回答"长什么样"，不回答"信息怎么站队"。** 后者由
-[`compositions/`](compositions/INDEX.md) 承担：6 个与风格正交的构图骨架，
+[`compositions/`](compositions/INDEX.md) 承担：7 个与风格正交的构图骨架，
 每个锚定真实结构类、写清主角与视线、密度、挂载点和禁用项。
 选页面时**先选骨架，再选风格**；反过来会让骨架迁就配色。
 

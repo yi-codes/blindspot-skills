@@ -144,6 +144,7 @@ const samples = [
   ["os-desktop", "preview/os-desktop.html"],
   ["neumorphism", "preview/neumorphism.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
+  ["gallery-matrix", "preview/gallery-matrix.html"],
   ["newsprint-grid", "preview/newsprint-grid.html"],
   ["riso-zine", "preview/riso-zine.html"],
   ["sketch-notes", "preview/sketch-notes.html"],
