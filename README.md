@@ -27,22 +27,18 @@ skill 要你开口或被模型判断匹配才会启用，但"未知的未知"往
 - **按风险投入。** 随口一问不需要这些流程，skill 的描述里写明了不适用的场景，避免每个问题都被拖长。
 - **不外发敏感内容。** `cross-check` 发出提问前要求检查并脱敏；调用的模型在空的临时目录中运行，读不到你的项目文件。
 
-## 附带的 skill：Design Library
+## 附带的 skill：Design Library（v3.0）
 
-`skills/design-library/` 与上面的盲区三部曲方向不同。它管的是**视觉执行**，不是判断。
+`skills/design-library/` 与上面的盲区三部曲方向不同。它是面向**惊艳视觉与独特质感**的**艺术指导 + 风格混搭弹药库**。
 
-设计库已经合并原来分散的两个入口：
-
-- `style-library` 的可执行 `DESIGN.md + tokens.css + prompt.md` 体系
-- `ui-styles` 对工作台、控制台、事故响应和重设计流程的约束
-
-当前收录 17 个风格，覆盖长文、产品页、开发者文档、企业数据、个人工具、跨设备界面、深色工作台、毛玻璃控制台、运维信号台和事故时间线。全部保留，并按“核心 / 变体 / 技法”分层，避免推荐时混成一团。每个风格都有明确的使用条件、排他条件、token、组件骨架、来源和生图模板。
+v3.0 打破了过去“稳重不出错但平庸”的合规牢笼，把艺术指导破壁（世界观 / 第一眼奇观 / 透镜碰撞）、定制艺术背景与 SVG/Canvas 造物、六层质感落地、以及艺术总监真实截图盲审串成一条工作流。当前收录 **33 套风格**，按六大审美气质平等浏览与采样（不再把稳重风默认置顶），同时仍保留严谨工程模式与自动化索引/预览校验。
 
 ```bash
 cd skills/design-library
+python3 scripts/explore.py --task "个人 AI 信息流阅读器"
 python3 scripts/designlib.py list
-python3 scripts/designlib.py recommend "运维值班台，查看告警并批准 AI 建议"
-python3 scripts/designlib.py show signal-console
+python3 scripts/designlib.py recommend "暗房胶片感 个人摄影作品集"
+python3 scripts/designlib.py show nocturne
 ```
 
 浏览器打开 `skills/design-library/catalog/index.html`，可以按任务搜索、筛选风格、查看真实 token 渲染，并最多并排比较三个风格。

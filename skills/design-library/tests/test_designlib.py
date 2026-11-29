@@ -16,15 +16,14 @@ spec.loader.exec_module(designlib)
 class DesignLibraryTests(unittest.TestCase):
     def test_library_has_expected_styles(self):
         rows = designlib.load_rows()
-        self.assertGreaterEqual(len(rows), 17)
+        self.assertGreaterEqual(len(rows), 33)
         slugs = {row["slug"] for row in rows}
-        self.assertIn("liquid-glass", slugs)
-        self.assertIn("codex-workbench", slugs)
-        self.assertIn("signal-console", slugs)
-        self.assertIn("incident-room", slugs)
-        self.assertIn("developer-docs", slugs)
-        self.assertIn("enterprise-data", slugs)
-        self.assertIn("adaptive-companion", slugs)
+        for expected in (
+            "nocturne", "bauhaus", "art-nouveau", "gallery-wall", "blueprint",
+            "liquid-glass", "codex-workbench", "signal-console",
+            "incident-room", "developer-docs", "enterprise-data", "adaptive-companion",
+        ):
+            self.assertIn(expected, slugs)
 
     def test_every_style_has_three_artifacts(self):
         for row in designlib.load_rows():
@@ -59,6 +58,24 @@ class DesignLibraryTests(unittest.TestCase):
         )
         self.assertEqual(best["slug"], "incident-room")
 
+    def test_creative_vibe_recommendation_surfaces_expressive_styles(self):
+        rows = designlib.load_rows()
+        ranked = sorted(
+            rows,
+            key=lambda row: -designlib.score_style(
+                row,
+                "暗房胶片感 沉浸式个人摄影作品集",
+            )[0],
+        )
+        top_slugs = [row["slug"] for row in ranked[:3]]
+        self.assertIn("nocturne", top_slugs)
+
+    def test_index_leads_with_aesthetic_vibes(self):
+        index_md = (ROOT / "styles" / "INDEX.md").read_text(encoding="utf-8")
+        self.assertIn("按审美气质挑弹药", index_md)
+        self.assertIn("电影沉浸与暗光剧场", index_md)
+        self.assertIn("先锋海报与强烈态度", index_md)
+
     def test_catalog_matches_generated_data(self):
         actual = [row["slug"] for row in designlib.load_rows()]
         payload = json.loads((ROOT / "styles" / "index.json").read_text(encoding="utf-8"))
@@ -74,4 +91,3 @@ class DesignLibraryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

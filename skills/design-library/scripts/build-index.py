@@ -43,6 +43,68 @@ SURFACE_ZH = {"light": "浅色", "dark": "深色", "mixed": "双模"}
 DENSITY_ZH = {"tight": "紧", "medium": "中", "roomy": "松"}
 TIER_ZH = {"core": "核心", "variant": "变体", "technique": "技法"}
 
+# v3.0：按审美气质光谱组织 33 套风格弹药库，取消“稳重核心优先、个性风格垫底”的层级歧视。
+VIBE_GROUPS: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    (
+        "cinematic",
+        "电影沉浸与暗光剧场",
+        "强氛围、聚光灯层次、立体质感与夜色仪式感",
+        ("nocturne", "deco-ceremony", "tactile-3d", "vaporwave"),
+    ),
+    (
+        "poster",
+        "先锋海报与强烈态度",
+        "大胆撞色、戏剧排版、几何张力与独立出版气场",
+        ("bauhaus", "constructivism", "memphis", "neobrutalist", "riso-zine", "art-nouveau"),
+    ),
+    (
+        "editorial",
+        "编辑画廊与纸感叙事",
+        "摄影展陈、报刊编排、纸张呼吸感与手绘表达",
+        ("gallery-wall", "newsprint-grid", "editorial-serif", "sketch-notes", "academic"),
+    ),
+    (
+        "tactile",
+        "工艺拟物与复古未来",
+        "物理触感、玻璃折射、晴空光泽、复古桌面与像素玩趣",
+        ("frutiger-aero", "os-desktop", "pixel-arcade", "neumorphism", "liquid-glass", "soft-pastel"),
+    ),
+    (
+        "instrument",
+        "极客装置与精密图纸",
+        "蓝晒图纸、示波终端、高密度信号与精密工程仪器感",
+        ("blueprint", "terminal-mono", "signal-console", "incident-room", "developer-docs"),
+    ),
+    (
+        "structured",
+        "现代几何与冷静秩序",
+        "便当格拼图、原生极简工作台、网格与严谨专业系统（按需可混入高级局部微光）",
+        ("bento-grid", "quiet-dark", "codex-workbench", "adaptive-companion", "swiss-grid", "enterprise-data", "civic"),
+    ),
+)
+
+SLUG_TO_VIBE: dict[str, str] = {
+    slug: vibe_id
+    for vibe_id, _, _, slugs in VIBE_GROUPS
+    for slug in slugs
+}
+
+
+def resolve_vibe(slug: str, family: str, register: str) -> str:
+    if slug in SLUG_TO_VIBE:
+        return SLUG_TO_VIBE[slug]
+    if family in ("ceremonial",):
+        return "cinematic"
+    if family in ("expressive", "zine"):
+        return "poster"
+    if family in ("gallery", "editorial", "reading", "illustration"):
+        return "editorial"
+    if family in ("retro", "companion"):
+        return "tactile"
+    if family in ("developer", "operations") or register == "technical":
+        return "instrument"
+    return "structured"
+
 
 def guess_prefix(style_dir: Path) -> str:
     css = style_dir / "tokens.css"
@@ -92,6 +154,8 @@ def collect() -> tuple[list[dict], list[str]]:
             or colors.get("link")
             or colors.get("ink")
         )
+        family = flat.get("family", "")
+        register = flat.get("register", "")
         rows.append({
             "slug": style_dir.name,
             "name": flat.get("name", style_dir.name),
@@ -99,10 +163,11 @@ def collect() -> tuple[list[dict], list[str]]:
             "version": flat.get("version", "alpha"),
             "status": flat.get("status", "stable"),
             "previewVariant": flat.get("previewVariant", ""),
-            "family": flat.get("family", ""),
+            "family": family,
             "tier": flat.get("tier", ""),
+            "vibe": resolve_vibe(style_dir.name, family, register),
             "sourceRefs": split_list(flat.get("sourceRefs", "")),
-            "register": flat.get("register", ""),
+            "register": register,
             "surface": flat.get("surface", ""),
             "density": flat.get("density", ""),
             "cues": split_list(flat.get("cues", "")),
@@ -124,87 +189,72 @@ def collect() -> tuple[list[dict], list[str]]:
 
 
 def render_markdown(rows: list[dict], problems: list[str]) -> str:
-    core_rows = [row for row in rows if row["tier"] == "core"]
+    by_slug = {row["slug"]: row for row in rows}
     out = [
-        "# 风格索引",
+        "# 风格弹药库索引",
         "",
-        "> 这个文件是脚本生成的，不要手改。改风格选择条件，去改该风格 `DESIGN.md` 的 front matter。",
+        "> 这个文件是脚本生成的，不要手改。改风格定义去改 `styles/<slug>/DESIGN.md`。",
         ">",
         "> 重建：`python3 scripts/designlib.py build`",
         "",
-        f"当前 **{len(rows)}** 个风格。",
+        f"当前 **{len(rows)}** 个风格。全部风格平等参与采样与混搭——它们是**质感起跳板和艺术原料**，不是把设计锁死在平庸里的紧箍咒。",
         "",
-        "## 决定表",
+        "## 按审美气质挑弹药（v3.0 首选入口）",
         "",
-        "先定**这篇东西要让读者确认什么**，再在核心风格里挑。变体和技法仍完整保留，见后文。",
+        "先定你想要的**视觉世界观与情绪气质**，挑 1 套做基底、或跨组采样质感（例如「冷静秩序基底 + 电影沉浸光源 + 定制艺术背景」）。",
         "",
-        "| 读者要确认的 | 职守 | 风格 |",
+        "| 审美气质 | 核心调性 | 风格弹药 |",
         "|---|---|---|",
     ]
 
-    labels = {
-        "story": "「这东西有品 / 值得读」",
-        "professional": "「这东西专业 / 可以信任」",
-        "technical": "「这人懂技术 / 内容可信」",
-        "tool": "「这是给高频工作的人做的」",
-    }
-    for register in ("story", "professional", "technical", "tool", "未分类"):
-        items = [row for row in core_rows if (row["register"] or "未分类") == register]
+    for vibe_id, title, subtitle, ordered_slugs in VIBE_GROUPS:
+        grouped = [by_slug[s] for s in ordered_slugs if s in by_slug]
+        extra = [row for row in rows if row["vibe"] == vibe_id and row["slug"] not in ordered_slugs]
+        items = grouped + extra
         if not items:
             continue
         cells = "、".join(f"`{item['slug']}`" for item in items)
-        out.append(f"| {labels.get(register, '—')} | {REGISTER_ZH.get(register, register)} | {cells} |")
+        out.append(f"| **{title}** | {subtitle} | {cells} |")
 
     out.extend([
         "",
-        "## 交叉表（职守 × 密度）",
+        "## 各气质速览（一句话看性格）",
         "",
-        "**密度是「这一屏要塞多少东西」，不是「留白多少」**。紧表示信息密度优先，松表示阅读节奏优先。",
-        "",
-        "| 职守 | 紧 | 中 | 松 |",
-        "|---|---|---|---|",
     ])
-    for register in ("story", "professional", "technical", "tool", "未分类"):
-        items = [row for row in core_rows if (row["register"] or "未分类") == register]
+
+    for vibe_id, title, subtitle, ordered_slugs in VIBE_GROUPS:
+        grouped = [by_slug[s] for s in ordered_slugs if s in by_slug]
+        extra = [row for row in rows if row["vibe"] == vibe_id and row["slug"] not in ordered_slugs]
+        items = grouped + extra
         if not items:
             continue
-        line = [REGISTER_ZH.get(register, register)]
-        for density in ("tight", "medium", "roomy"):
-            cell = [f"`{item['slug']}`" for item in items if item["density"] == density]
-            line.append("、".join(cell) or "—")
-        out.append("| " + " | ".join(line) + " |")
+        out.extend([
+            f"### {title}",
+            "",
+            "| 风格 | 明暗 | 画布 | 一句话性格 |",
+            "|---|---|---|---|",
+        ])
+        for row in items:
+            summary = row["description"].split("。")[0]
+            swatch = f"`{row['canvas']}`" if row["canvas"] else "—"
+            out.append(
+                f"| **{row['name']}** `{row['slug']}` | {SURFACE_ZH.get(row['surface'], row['surface'] or '—')} | "
+                f"{swatch} | {summary}。 |"
+            )
+        out.append("")
 
     out.extend([
+        "## 完整属性表",
         "",
-        "## 变体与技法",
-        "",
-        "这些不是低质量项，而是需要附着在核心风格或具体组件上的明暗、材料与动效变体。",
-        "",
-        "| 风格 | 层级 | 家族 | 来源 | 一句话 |",
-        "|---|---|---|---|---|",
+        "| 风格 | 气质 | 家族 | 职守 | 明暗 | 密度 | 适合场景 | 不适用（严谨模式避坑） | 画布 |",
+        "|---|---|---|---|---|---|---|---|---|",
     ])
-    for row in rows:
-        if row["tier"] == "core":
-            continue
-        summary = row["description"].split("。")[0]
-        out.append(
-            f"| **{row['name']}** `{row['slug']}` | {TIER_ZH.get(row['tier'], row['tier'])} | "
-            f"{row['family']} | {'、'.join(row['sourceRefs']) or '—'} | {summary}。 |"
-        )
-
-    out.extend([
-        "",
-        "## 全表",
-        "",
-        "| 风格 | 状态 | 家族 | 层级 | 来源 | 职守 | 明暗 | 密度 | 什么时候用 | 什么时候别用 | 画布 |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
-    ])
+    vibe_title = {vid: title for vid, title, _, _ in VIBE_GROUPS}
     for row in rows:
         swatch = f"`{row['canvas']}`" if row["canvas"] else "—"
         out.append(
-            f"| **{row['name']}** `{row['slug']}` | {row['status']} | {row['family']} | "
-            f"{TIER_ZH.get(row['tier'], row['tier'] or '—')} | "
-            f"{'、'.join(row['sourceRefs']) or '—'} | "
+            f"| **{row['name']}** `{row['slug']}` | {vibe_title.get(row['vibe'], row['vibe'])} | "
+            f"{row['family']} | "
             f"{REGISTER_ZH.get(row['register'], row['register'] or '—')} | "
             f"{SURFACE_ZH.get(row['surface'], row['surface'] or '—')} | "
             f"{DENSITY_ZH.get(row['density'], row['density'] or '—')} | "
@@ -220,16 +270,18 @@ def render_markdown(rows: list[dict], problems: list[str]) -> str:
         '<div class="ds-<slug>">…</div>',
         "```",
         "",
-        "更快的入口：",
+        "常用命令：",
         "",
         "```bash",
-        'python3 scripts/designlib.py recommend "<你要做什么>"',
+        'python3 scripts/designlib.py recommend "<任务与想要的气质>"',
         "python3 scripts/designlib.py show <slug>",
+        'python3 scripts/explore.py --task "<页面任务>"',
         "```",
         "",
-        "## 排他说明",
+        "## 关于混搭与排他",
         "",
-        "`avoid` 不是「不太推荐」，是「别用」。命中排他条件的风格，通常没有为那个场景建立必要的约束。",
+        "- **创作 / 惊艳模式（默认）**：鼓励取风格的神韵、色阶、材质与生图提示词做起跳板，并结合定制艺术背景、SVG/Canvas 装置与跨风格质感打破平庸。",
+        "- **严谨工程模式**：若在做正式政务/金融/高密后台，严格遵守 `avoid` 排他说明与单风格 `tokens.css`。",
         "",
     ])
 

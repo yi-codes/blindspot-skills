@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Design Library 统一命令行。
 
-把选风格、查看最小读数路径、重建索引/预览和执行完整检查收在一个入口。
+把浏览风格弹药库、按任务与气质推荐、查看读数路径、重建索引/预览与资产库校验收在一个入口。
 """
 
 from __future__ import annotations
@@ -39,10 +39,28 @@ DENSITY_ZH = {"tight": "紧", "medium": "中", "roomy": "松"}
 TIER_ZH = {"core": "核心", "variant": "变体", "technique": "技法"}
 
 REGISTER_SIGNALS = {
-    "story": ("品牌", "故事", "作品集", "活动", "营销", "发布", "叙事", "杂志", "创意"),
-    "professional": ("产品页", "落地页", "案例", "数据看板", "b 端", "官网", "方案", "企业"),
-    "technical": ("文档", "代码", "日志", "cli", "规范", "技术", "论文", "开发"),
-    "tool": ("控制台", "工作台", "后台", "面板", "工具", "dashboard", "console", "admin", "任务", "设置", "运维", "监控", "告警"),
+    "story": ("品牌", "故事", "作品集", "活动", "营销", "发布", "叙事", "杂志", "创意", "摄影", "画廊", "展览", "海报"),
+    "professional": ("产品页", "落地页", "案例", "数据看板", "b 端", "官网", "方案", "企业", "政务"),
+    "technical": ("文档", "代码", "日志", "cli", "规范", "技术", "论文", "开发", "蓝图", "图纸"),
+    "tool": ("控制台", "工作台", "后台", "面板", "工具", "dashboard", "console", "admin", "任务", "设置", "运维", "监控", "告警", "阅读器", "沙盘"),
+}
+
+# v3.0：审美气质关键词命中，直接把高辨识度、惊艳风格抬到前面
+VIBE_SIGNALS: dict[tuple[str, ...], tuple[str, ...]] = {
+    ("暗房", "胶片", "电影", "剧场", "聚光", "夜色", "悬念", "沉浸"): ("nocturne", "deco-ceremony", "tactile-3d"),
+    ("画廊", "摄影", "展陈", "美术馆", "策展", "作品集"): ("gallery-wall", "nocturne", "bauhaus", "art-nouveau"),
+    ("海报", "撞色", "大胆", "惊艳", "态度", "先锋", "独特", "艺术", "个性"): (
+        "bauhaus", "constructivism", "riso-zine", "memphis", "art-nouveau", "neobrutalist", "nocturne",
+    ),
+    ("杂志", "报刊", "简报", "阅读器", "rss", "新闻", "编辑"): ("newsprint-grid", "editorial-serif", "riso-zine", "gallery-wall"),
+    ("复古", "怀旧", "像素", "街机", "桌面", "os", "游戏", "y2k"): ("os-desktop", "frutiger-aero", "pixel-arcade", "vaporwave"),
+    ("霓虹", "赛博", "蒸汽波", "音乐", "专辑", "夜店"): ("vaporwave", "nocturne", "tactile-3d"),
+    ("蓝图", "图纸", "航空", "雷达", "硬件", "架构", "拓扑", "精密"): ("blueprint", "signal-console", "terminal-mono"),
+    ("玻璃", "通透", "光泽", "晴空", "拟物", "触感", "立体", "3d", "手感"): ("liquid-glass", "frutiger-aero", "tactile-3d", "neumorphism"),
+    ("手绘", "涂鸦", "笔记", "教学", "工作坊", "草图"): ("sketch-notes", "riso-zine"),
+    ("便当", "规格", "总览", "卡片墙", "bento"): ("bento-grid",),
+    ("极简", "黑白", "安静", "冷静"): ("quiet-dark", "gallery-wall", "editorial-serif"),
+    ("柔和", "治愈", "温柔", "陪伴"): ("soft-pastel", "neumorphism", "adaptive-companion"),
 }
 
 
@@ -104,9 +122,18 @@ def score_style(style: dict, query: str) -> tuple[int, list[str]]:
         return 0, []
 
     text = normalize(query)
-    score = {"core": 1, "variant": 0, "technique": -1}.get(style.get("tier"), 0)
+    # v3.0：取消 core > variant 的默认稳重偏置，33 套风格平等凭相关性与气质竞争
+    score = 0
     reasons = []
 
+    # 1. 审美气质直连加分
+    for keywords, slugs in VIBE_SIGNALS.items():
+        matched = [kw for kw in keywords if kw in text]
+        if matched and style["slug"] in slugs:
+            score += 4
+            reasons.append(f"气质契合：{'/'.join(matched[:2])}")
+
+    # 2. 风格场景 cues 与语义匹配
     query_fragments = semantic_fragments(text)
     for cue in style["cues"]:
         cue_norm = normalize(cue)
@@ -119,30 +146,36 @@ def score_style(style: dict, query: str) -> tuple[int, list[str]]:
             score += min(4, len(overlap))
             reasons.append(f"语义相关：{cue}")
 
+    # 3. 描述文本匹配（让有辨识度的视觉描述也能被搜到）
+    desc_overlap = semantic_fragments(style.get("description", "")) & query_fragments
+    if desc_overlap:
+        score += min(2, len(desc_overlap))
+
+    # 4. 职守匹配（温和加分，不再对跨界混搭硬扣分）
     for register, signals in REGISTER_SIGNALS.items():
         if any(signal in text for signal in signals):
             if style["register"] == register:
-                score += 3
+                score += 2
                 reasons.append(f"职责匹配：{REGISTER_ZH[register]}")
-            else:
-                score -= 1
 
+    # 5. 排他命中（防严重错配）
     for avoid in style["avoid"]:
         avoid_norm = normalize(avoid)
         if avoid_norm and avoid_norm in text:
             score -= 8
             reasons.append(f"命中排他：{avoid}")
 
+    # 6. 密度与明暗偏好
     if re.search(r"高密度|密集|大量|表格|值班|排障|监控", text) and style["density"] == "tight":
         score += 2
         reasons.append("密度匹配：紧")
     if re.search(r"长文|阅读|慢慢|报告|文章", text) and style["density"] == "roomy":
         score += 2
         reasons.append("密度匹配：松")
-    if re.search(r"深色|夜间|暗色", text) and style["surface"] == "dark":
+    if re.search(r"深色|夜间|暗色|暗黑|暗房", text) and style["surface"] == "dark":
         score += 2
         reasons.append("明暗匹配：深色")
-    if re.search(r"浅色|明亮|白天|打印", text) and style["surface"] == "light":
+    if re.search(r"浅色|明亮|白天|打印|纸感", text) and style["surface"] == "light":
         score += 2
         reasons.append("明暗匹配：浅色")
 
@@ -163,13 +196,13 @@ def command_list(args: argparse.Namespace) -> int:
     for row in rows:
         print(
             f"{row['slug']:<18} {row['name']:<18} "
-            f"{TIER_ZH.get(row['tier'], row['tier']):<2} "
+            f"{row['family']:<14} "
             f"{REGISTER_ZH.get(row['register'], row['register']):<5} "
             f"{SURFACE_ZH.get(row['surface'], row['surface']):<4} "
             f"{DENSITY_ZH.get(row['density'], row['density']):<2} "
             f"{','.join(row['cues'][:2])}"
         )
-    print(f"\n{len(rows)} 个风格")
+    print(f"\n{len(rows)} 个风格（全部平等参与采样与混搭）")
     return 0
 
 
@@ -191,14 +224,16 @@ def command_recommend(args: argparse.Namespace) -> int:
         ], ensure_ascii=False, indent=2))
         return 0
 
-    print(f"任务：{query or '未填写'}\n")
+    print(f"任务与气质：{query or '未填写'}\n")
     for rank, (score, _, row, reasons) in enumerate(top, start=1):
-        reason = "；".join(reasons) or "没有直接命中，按现有索引排序"
-        print(f"{rank}. {row['name']} ({row['slug']})  score={score}  [{TIER_ZH.get(row['tier'], row['tier'])}]")
+        reason = "；".join(reasons) or "没有直接命中，按索引列出供跨界采风"
+        print(f"{rank}. {row['name']} ({row['slug']})  score={score}  [{row['family']}]")
         print(f"   {reason}")
         print(f"   读：styles/{row['slug']}/DESIGN.md")
         print(f"       styles/{row['slug']}/tokens.css")
+        print(f"       styles/{row['slug']}/prompt.md")
         print(f"   看：preview/{row['slug']}.html\n")
+    print("提示：风格是质感起跳板与原料，不是紧箍咒——优先取其神韵并融入主题专属奇观，允许跨风格混搭与定制艺术背景。")
     return 0
 
 
@@ -210,17 +245,18 @@ def command_show(args: argparse.Namespace) -> int:
 
     print(f"{row['name']} ({row['slug']})")
     print(f"状态：{row['status']} · v{row['version']}")
-    print(f"家族：{row['family']} · 层级：{TIER_ZH.get(row['tier'], row['tier'])}")
+    print(f"家族：{row['family']} · 目录层级：{TIER_ZH.get(row['tier'], row['tier'])}")
     print(f"用途：{REGISTER_ZH.get(row['register'], row['register'])} · {SURFACE_ZH.get(row['surface'], row['surface'])} · {DENSITY_ZH.get(row['density'], row['density'])}")
     print(f"\n{row['description']}\n")
     print("最小读数路径：")
     print(f"  styles/{row['slug']}/DESIGN.md")
     print(f"  styles/{row['slug']}/tokens.css")
+    print(f"  生图：styles/{row['slug']}/prompt.md")
     print(f"  预览：preview/{row['slug']}.html")
-    print("\n什么时候用：")
+    print("\n适合场景：")
     for cue in row["cues"]:
         print(f"  - {cue}")
-    print("\n绝对别用：")
+    print("\n严谨模式避坑：")
     for avoid in row["avoid"]:
         print(f"  - {avoid}")
     return 0
@@ -381,17 +417,17 @@ def command_new(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Design Library")
+    parser = argparse.ArgumentParser(description="Design Library v3.0")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    list_parser = subparsers.add_parser("list", help="列出全部风格")
+    list_parser = subparsers.add_parser("list", help="列出全部风格弹药库")
     list_parser.add_argument("--register", choices=tuple(REGISTER_ZH))
     list_parser.add_argument("--surface", choices=("light", "dark", "mixed"))
     list_parser.add_argument("--density", choices=("tight", "medium", "roomy"))
     list_parser.add_argument("--tier", choices=tuple(TIER_ZH))
     list_parser.set_defaults(func=command_list)
 
-    recommend_parser = subparsers.add_parser("recommend", help="按任务描述推荐风格")
+    recommend_parser = subparsers.add_parser("recommend", help="按任务与想要的气质推荐风格原料")
     recommend_parser.add_argument("query", nargs="+")
     recommend_parser.add_argument("--limit", type=int, default=5)
     recommend_parser.add_argument("--json", action="store_true")
@@ -404,7 +440,7 @@ def build_parser() -> argparse.ArgumentParser:
     build_parser_cmd = subparsers.add_parser("build", help="重建索引、目录数据和预览")
     build_parser_cmd.set_defaults(func=command_build)
 
-    check_parser = subparsers.add_parser("check", help="运行完整检查")
+    check_parser = subparsers.add_parser("check", help="运行完整资产库检查")
     check_parser.set_defaults(func=command_check)
 
     new_parser = subparsers.add_parser("new", help="创建新风格骨架")
@@ -422,4 +458,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

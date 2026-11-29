@@ -11,6 +11,7 @@
       "previewVariant": "",
       "family": "reading",
       "tier": "core",
+      "vibe": "editorial",
       "sourceRefs": [
         "latex-css"
       ],
@@ -52,6 +53,7 @@
       "previewVariant": "adaptive",
       "family": "companion",
       "tier": "core",
+      "vibe": "structured",
       "sourceRefs": [
         "material-3",
         "fluent-2"
@@ -96,6 +98,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "poster",
       "sourceRefs": [
         "art-nouveau"
       ],
@@ -139,6 +142,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "poster",
       "sourceRefs": [
         "bauhaus"
       ],
@@ -181,6 +185,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "structured",
       "sourceRefs": [
         "bento-grid"
       ],
@@ -222,6 +227,7 @@
       "previewVariant": "",
       "family": "developer",
       "tier": "variant",
+      "vibe": "instrument",
       "sourceRefs": [
         "blueprint"
       ],
@@ -264,6 +270,7 @@
       "previewVariant": "",
       "family": "trusted-service",
       "tier": "core",
+      "vibe": "structured",
       "sourceRefs": [
         "govuk",
         "uswds"
@@ -305,6 +312,7 @@
       "previewVariant": "",
       "family": "workbench",
       "tier": "core",
+      "vibe": "structured",
       "sourceRefs": [
         "openai-codex-observed"
       ],
@@ -345,6 +353,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "poster",
       "sourceRefs": [
         "constructivism"
       ],
@@ -388,6 +397,7 @@
       "previewVariant": "",
       "family": "ceremonial",
       "tier": "variant",
+      "vibe": "cinematic",
       "sourceRefs": [],
       "register": "story",
       "surface": "dark",
@@ -431,6 +441,7 @@
       "previewVariant": "docs",
       "family": "developer",
       "tier": "core",
+      "vibe": "instrument",
       "sourceRefs": [
         "primer",
         "geist",
@@ -475,6 +486,7 @@
       "previewVariant": "",
       "family": "reading",
       "tier": "core",
+      "vibe": "editorial",
       "sourceRefs": [
         "native"
       ],
@@ -516,6 +528,7 @@
       "previewVariant": "table",
       "family": "enterprise-data",
       "tier": "core",
+      "vibe": "structured",
       "sourceRefs": [
         "carbon",
         "radix"
@@ -560,6 +573,7 @@
       "previewVariant": "",
       "family": "retro",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [
         "frutiger-aero"
       ],
@@ -603,6 +617,7 @@
       "previewVariant": "",
       "family": "gallery",
       "tier": "variant",
+      "vibe": "editorial",
       "sourceRefs": [],
       "register": "story",
       "surface": "light",
@@ -645,6 +660,7 @@
       "previewVariant": "",
       "family": "operations",
       "tier": "core",
+      "vibe": "instrument",
       "sourceRefs": [
         "ui-styles-ops-console"
       ],
@@ -686,6 +702,7 @@
       "previewVariant": "",
       "family": "operations",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [
         "ui-styles-liquid-glass"
       ],
@@ -726,6 +743,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "poster",
       "sourceRefs": [
         "memphis"
       ],
@@ -768,6 +786,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "core",
+      "vibe": "poster",
       "sourceRefs": [
         "neobrutalism"
       ],
@@ -809,6 +828,7 @@
       "previewVariant": "",
       "family": "companion",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [
         "neumorphism"
       ],
@@ -852,6 +872,7 @@
       "previewVariant": "",
       "family": "editorial",
       "tier": "variant",
+      "vibe": "editorial",
       "sourceRefs": [],
       "register": "story",
       "surface": "light",
@@ -893,6 +914,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "variant",
+      "vibe": "cinematic",
       "sourceRefs": [
         "native"
       ],
@@ -934,6 +956,7 @@
       "previewVariant": "",
       "family": "retro",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [
         "os-desktop"
       ],
@@ -977,6 +1000,7 @@
       "previewVariant": "",
       "family": "retro",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [],
       "register": "story",
       "surface": "light",
@@ -1020,6 +1044,7 @@
       "previewVariant": "",
       "family": "workbench",
       "tier": "variant",
+      "vibe": "structured",
       "sourceRefs": [
         "openai-desktop-client-observed",
         "chatgpt-ios"
@@ -1061,6 +1086,7 @@
       "previewVariant": "",
       "family": "zine",
       "tier": "variant",
+      "vibe": "poster",
       "sourceRefs": [],
       "register": "story",
       "surface": "light",
@@ -1103,6 +1129,7 @@
       "previewVariant": "",
       "family": "operations",
       "tier": "core",
+      "vibe": "instrument",
       "sourceRefs": [
         "ui-styles-ops-console"
       ],
@@ -1145,6 +1172,7 @@
       "previewVariant": "",
       "family": "illustration",
       "tier": "variant",
+      "vibe": "editorial",
       "sourceRefs": [],
       "register": "technical",
       "surface": "light",
@@ -1188,6 +1216,7 @@
       "previewVariant": "",
       "family": "companion",
       "tier": "variant",
+      "vibe": "tactile",
       "sourceRefs": [
         "catppuccin"
       ],
@@ -1228,6 +1257,7 @@
       "previewVariant": "",
       "family": "professional",
       "tier": "core",
+      "vibe": "structured",
       "sourceRefs": [
         "native"
       ],
@@ -1268,6 +1298,7 @@
       "previewVariant": "",
       "family": "expressive",
       "tier": "technique",
+      "vibe": "cinematic",
       "sourceRefs": [
         "atropos",
         "react-bits"
@@ -1312,6 +1343,7 @@
       "previewVariant": "",
       "family": "developer",
       "tier": "variant",
+      "vibe": "instrument",
       "sourceRefs": [
         "native"
       ],
@@ -1350,6 +1382,7 @@
       "previewVariant": "",
       "family": "retro",
       "tier": "variant",
+      "vibe": "cinematic",
       "sourceRefs": [
         "vaporwave"
       ],
