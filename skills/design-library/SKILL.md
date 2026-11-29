@@ -58,6 +58,7 @@ metadata:
 10. 每个交互元素都有可见的 `:focus-visible`；动效有 reduced-motion 降级。
 11. 交付前运行 `designlib check`；没运行就不能声称通过。
 12. 新风格必须四件齐全：`DESIGN.md`、`tokens.css`、`prompt.md`、完整选择字段。
+13. **不许只落第 1、2 层就交货**：`tokens.css` 当前主要覆盖色板与字号，实现页面时必须把所选风格 `DESIGN.md` 中的第 3 层（组件 `default / hover / focus-visible / active / disabled` 态与浮层 `open` 态）、第 4 层（固定光源、`e1/e2/e3` 阴影阶梯、`topHighlight` 顶高光）、第 5 层（标识/图标/图像融合）与第 6 层（缓动曲线、展开过渡）真实落进页面样式，否则视为“整齐但廉价”的半成品。
 
 ---
 
@@ -114,14 +115,22 @@ python3 scripts/designlib.py list --tier core
 「唯一主角是谁、视线从哪到哪、每块挂什么组件」，不要临场另发明布局。
 配色、字族、圆角、材质从 `DESIGN.md` 的硬约束推导，不从别的风格借用。
 
+**落地六层硬约束（防“只套色板”退化成 Demo）**：
+- 读取 `LAYERS.md` 与该风格 `DESIGN.md` 的 `elevation` / `media` / `motion` 三段（它们往往尚未全部写进 `tokens.css`）；
+- **第 3 层组件**：交互控件补齐 `active` 按压态、浮层/菜单补齐 `open` 展开态，不用生硬的原生 `<select>` 与瞬间闪现的 `hidden` 弹窗；
+- **第 4 层材质体积**：按 `lightSource` 落齐 `e1/e2/e3` 阴影阶梯与 `topHighlight`（深色模式靠明度递增 + 内描边，浅色模式靠有偏移投影），主分隔手段只选一个；
+- **第 5 层标识图像**：建立清晰视觉锚点（字标/图标/来源徽标）与图片融合处理，过删除测试；
+- **第 6 层动效交互**：套用风格声明的 `easing`、`durationFast/Base` 与 `openTransition`，并附 `prefers-reduced-motion` 降级。
+
 ### audit
 
-只读对照所选风格，检查四件事：
+只读对照所选风格与 `LAYERS.md`，检查五件事：
 
 1. 是否仍只有一个主问题、一个主行动
 2. 颜色、字体、间距、圆角是否全部走 token
-3. 交互状态、键盘焦点、空态、错误态是否完整
-4. 是否踩中了该风格 `DESIGN.md` 的 `Don't` 和 `Known Gaps`
+3. 交互状态（含 `active` 按压态、浮层 `open` 态）、键盘焦点、空态、错误态是否完整
+4. 第 4–6 层（`elevation` 阴影阶梯与顶高光、`media` 视觉锚点与图像融合、`motion` 曲线与展开过渡）是否真实落地，而非停留在第 1–2 层扁平色块
+5. 是否踩中了该风格 `DESIGN.md` 的 `Don't` 和 `Known Gaps`
 
 报告问题，不擅自改代码，除非用户同时要求修复。
 
@@ -182,10 +191,10 @@ python3 scripts/explore.py --task "<页面任务>"
    先说清用户打开页面第一眼必须被什么镇住（例如摄影集就是大图而非大段标题），并锚定 1 个同类优秀页面/画廊的排版气质；若现有 6 个骨架都不贴合（如缺画廊墙型），优先运行 `explore.py` 或按任务重定主视觉占比，**不硬套不合身的 `frame-*` 骨架**。
 2. **先搭粗胚看比例与呼吸感（白盒布局）**：
    先摆主视觉、标题、留白的位置和面积占比（确认主次和留白是否舒展），不急着堆组件细节；比例不对直接重摆。
-3. **再选风格并填入细节与质感**：
-   运行 `recommend` 或读 `styles/INDEX.md`（确认不在 `avoid` 场景），只读首选风格的 `DESIGN.md` 与 `tokens.css` 填入字号反差、材质、微交互；需要配图时读同风格 `prompt.md` 并过 `LAYERS.md` 第 5 层删除测试。
-4. **独立评审与红线安检（保下限）**：
-   实现后按 `docs/REVIEW.md` 做独立截图评审（按 1–3 个主要问题收敛），最后用 `The Floor` 和 `designlib check` 做兜底安检；交付时分开报告审美评价与功能验证。
+3. **再选风格并落齐六层细节与质感**：
+   运行 `recommend` 或读 `styles/INDEX.md`（确认不在 `avoid` 场景），只读首选风格的 `DESIGN.md` 与 `tokens.css`；**严禁只抄 `tokens.css` 的第 1、2 层**，必须同时对照 `LAYERS.md` 与 `DESIGN.md` 的 `elevation` / `media` / `motion` 段，把第 3 层（组件 6 态 + `open` 展开态）、第 4 层（光源 + 阴影阶梯 + 顶高光）、第 5 层（标识/图片融合/删除测试）和第 6 层（微动效曲线与过渡）全部落进实现代码。
+4. **独立截图评审与红线安检（保下限，不可跳过）**：
+   实现后**必须真实打开渲染页面截图**，按 `docs/REVIEW.md` 做独立评审（对照六层合格线按 1–3 个主要问题收敛，未看真实截图禁止交付），最后用 `The Floor` 和 `designlib check` 做兜底安检；交付时分开报告审美评价与功能验证。
 
 全都排除了，说明这里需要新风格或需要先走 `explore`，不是硬套。
 
