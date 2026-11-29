@@ -117,11 +117,20 @@ class WorkflowDocTests(unittest.TestCase):
         for needle in (
             "docs/EXPLORING.md",
             "docs/REVIEW.md",
-            "3.0.0",
+            "3.1.0",
             "四步造物工作流",
             "5 条防翻车底线",
             "创作 / 惊艳模式",
+            "景深叠层遮挡",
+            "65%+ 视口",
+            "视觉定调图",
         ):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, text)
+
+    def test_google_openai_notes_records_take_and_reject(self):
+        text = (ROOT / "references/google-openai-skills/NOTES.md").read_text(encoding="utf-8")
+        for needle in ("## 取", "## 弃", "gemini-frontend-design", "frontend-app-builder"):
             with self.subTest(needle=needle):
                 self.assertIn(needle, text)
 
