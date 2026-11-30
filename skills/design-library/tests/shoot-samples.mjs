@@ -143,6 +143,7 @@ const samples = [
   ["art-nouveau", "preview/art-nouveau.html"],
   ["os-desktop", "preview/os-desktop.html"],
   ["neumorphism", "preview/neumorphism.html"],
+  ["codex-workbench", "preview/codex-workbench-states.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
   ["gallery-matrix", "preview/gallery-matrix.html"],
   ["newsprint-grid", "preview/newsprint-grid.html"],

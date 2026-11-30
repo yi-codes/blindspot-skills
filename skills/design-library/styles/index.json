@@ -307,7 +307,7 @@
       "slug": "codex-workbench",
       "name": "Codex Workbench",
       "description": "暖中性纸面上的安静工作台。大标题负责建立叙事，正文保持连续可读， 状态与操作只用少量低饱和绿色。不是缩小字号的仪表盘，也不是卡片拼贴。",
-      "version": "alpha",
+      "version": "beta",
       "status": "stable",
       "previewVariant": "",
       "family": "workbench",
