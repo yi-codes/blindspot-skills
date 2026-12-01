@@ -521,3 +521,177 @@ time {
   }
 }
 
+/* 对话流：一列居中的消息历史，轮次之间靠留白分行（不画线）。
+   用户轮靠右带气泡、助手轮靠左无容器，这是本骨架的唯一强区分。
+   --frame-sep 只画功能区边界（顶栏/侧栏/输入区）与日期刻度，不画轮次之间。 */
+:where(.frame-conversation) { --frame-sep: 1px solid currentColor; --frame-sep-gap: 1rem; }
+.frame-conversation {
+  max-width: 74rem;
+  margin: 0 auto;
+}
+.frame-conversation-shell {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16.25rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.frame-conversation-main {
+  min-width: 0;
+}
+.frame-conversation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--frame-sep);
+}
+.frame-conversation-head strong {
+  margin-right: auto;
+}
+.frame-conversation-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+}
+.frame-conversation-day {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  align-self: center;
+  font-size: 0.75rem;
+  opacity: 0.72;
+}
+.frame-conversation-day::before,
+.frame-conversation-day::after {
+  content: "";
+  width: 2.5rem;
+  border-top: var(--frame-sep);
+}
+.frame-conversation-turn {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+.frame-conversation-turn--user {
+  justify-items: end;
+}
+.frame-conversation-turn--assistant {
+  justify-items: start;
+}
+.frame-conversation-bubble {
+  max-width: 80%;
+  padding: 0.625rem 0.875rem;
+}
+.frame-conversation-answer {
+  width: 100%;
+}
+.frame-conversation-answer > :last-child {
+  margin-bottom: 0;
+}
+.frame-conversation-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0.64;
+}
+.frame-conversation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.frame-conversation-actions button {
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+.frame-conversation-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding-right: 1rem;
+  border-right: var(--frame-sep);
+  position: sticky;
+  top: 1rem;
+}
+.frame-conversation-rail h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+}
+.frame-conversation-rail nav {
+  display: grid;
+  gap: 0.25rem;
+}
+.frame-conversation-rail a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.frame-conversation-rail .frame-muted {
+  font-size: 0.75rem;
+}
+.frame-conversation-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+}
+.frame-conversation-composer textarea {
+  flex: 1;
+  min-height: 3rem;
+  max-height: 9rem;
+  resize: vertical;
+}
+.frame-conversation-empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vw, 7rem) 1rem;
+  text-align: center;
+}
+.frame-conversation-empty p {
+  margin-bottom: 1.25rem;
+}
+.frame-conversation-error {
+  grid-column: 1 / -1;
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 64rem) {
+  .frame-conversation-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .frame-conversation-rail {
+    position: static;
+    order: 2;
+    padding-right: 0;
+    padding-top: 1rem;
+    border-right: 0;
+    border-top: var(--frame-sep);
+  }
+  .frame-conversation-rail nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .frame-conversation-bubble {
+    max-width: 88%;
+  }
+}
+
+@media (max-width: 48rem) {
+  .frame-conversation-rail nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .frame-conversation-turn--user .frame-conversation-bubble,
+  .frame-conversation-turn--assistant .frame-conversation-bubble {
+    max-width: 92%;
+  }
+}
+

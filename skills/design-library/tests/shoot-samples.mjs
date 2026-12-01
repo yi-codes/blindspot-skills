@@ -146,6 +146,7 @@ const samples = [
   ["codex-workbench", "preview/codex-workbench-states.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
   ["gallery-matrix", "preview/gallery-matrix.html"],
+  ["conversation-stream", "preview/conversation-stream.html"],
   ["newsprint-grid", "preview/newsprint-grid.html"],
   ["riso-zine", "preview/riso-zine.html"],
   ["sketch-notes", "preview/sketch-notes.html"],

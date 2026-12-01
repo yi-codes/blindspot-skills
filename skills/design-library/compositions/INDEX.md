@@ -1,7 +1,7 @@
 # 构图骨架索引（严谨模式 / 兜底参考）
 
 > **v3.0 定位**：在默认的「创作 / 惊艳模式」下，**不要为了套骨架而把页面关进标准三栏/两栏方框里**——空间结构应该优先从主题的视觉世界观和第一眼奇观长出来。
-> 下面 7 套骨架主要作为「严谨工程模式」（政务表单、标准文档、高密数据后台）或快速起手时的结构参考。
+> 下面 8 套骨架主要作为「严谨工程模式」（政务表单、标准文档、高密数据后台）或快速起手时的结构参考。
 > 规范见 [`README.md`](README.md)。
 
 | 骨架 | 中文名 | 主角 | 密度 | 典型任务 | 活样例 |
@@ -13,6 +13,7 @@
 | [`mobile-companion`](mobile-companion.md) | 移动伴侣型 | 当前状态 | medium | 硬件伴侣 / 健康记录 / 播放器 | [`adaptive-companion`](../preview/adaptive-companion.html) |
 | [`data-shell`](data-shell.md) | 数据外壳型 | 数据表 | dense | 报表 / 告警列表 / 管理后台 | [`enterprise-data`](../preview/enterprise-data.html) |
 | [`gallery-matrix`](gallery-matrix.md) | 作品矩阵型 | 首屏主图 | medium | 作品集 / 案例墙 / 摄影展陈 | [`gallery-matrix`](../preview/gallery-matrix.html) |
+| [`conversation-stream`](conversation-stream.md) | 对话流型 | 最新一轮回应 | medium | IM / Agent 对话 / 评论串 / 工单往来 | [`conversation-stream`](../preview/conversation-stream.html) |
 
 ## 怎么选
 
@@ -27,6 +28,7 @@
 | 抬手一眼看状态、单手操作 | `mobile-companion` |
 | 扫读筛选大量行 | `data-shell` |
 | 在一批作品里挑一个看 | `gallery-matrix` |
+| 读一段往来再接一句 | `conversation-stream` |
 
 选定后读该骨架文件的「禁用项」，确认任务不在里面；再去 `styles/` 选风格。
 
@@ -38,14 +40,14 @@
 - 专业 / 数据（`frame-professional`、`frame-task`）：实线描边
 - 技术 / 文档（`frame-technical`）：虚线描边
 - 筛选条（`frame-filterbar`）：上下双实线
+- 对话（`frame-conversation`）：实线只画顶栏 / 侧栏 / 输入区等功能边界，轮次之间靠留白
 
 **一个主分隔手段只选一个**，其余退到辅助位——见 `LAYERS.md` 第 4 层合格线。
 
 ## 当前覆盖与缺口
 
-已覆盖 7 类页面职责：叙事、对照、工具、文档、移动、数据、画廊。
+已覆盖 8 类页面职责：叙事、对照、工具、文档、移动、数据、画廊、对话。
 
 尚未沉淀（下一轮优先）：
 - 时间轴/流程推进型（状态流转、订单进度）
-- 对话/消息流型（IM、评论、Agent 对话）
 - 空态与首次使用引导型（onboarding）

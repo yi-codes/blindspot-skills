@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对话流型骨架的真实 token 渲染预览，使用 Quiet Dark 风格。">
+  <title>Conversation Stream · Design Library Preview</title>
+  <link rel="stylesheet" href="_frame.css">
+  <link rel="stylesheet" href="../styles/quiet-dark/tokens.css">
+  <style>
+    /* 骨架的视觉默认值必须让位给风格 token，见 compositions/conversation-stream.md「与风格的咬合」 */
+    [hidden] { display: none !important; }
+
+    :where(.ds-quiet-dark) .frame-conversation-day,
+    :where(.ds-quiet-dark) .frame-conversation-meta {
+      opacity: 1;
+      color: var(--qd-ink-tertiary);
+      font-size: var(--qd-text-xs);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail .frame-muted {
+      font-size: var(--qd-text-xs);
+      color: var(--qd-ink-tertiary);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail h2 {
+      font-size: var(--qd-text-sm);
+      color: var(--qd-ink-secondary);
+      font-weight: 500;
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail a {
+      border-radius: var(--qd-radius-md);
+      color: var(--qd-ink-secondary);
+      font-size: var(--qd-text-sm);
+      transition: background var(--qd-dur-fast) var(--qd-ease-out), color var(--qd-dur-fast) var(--qd-ease-out);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail a:hover {
+      background: var(--qd-surface-hover);
+      color: var(--qd-ink);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail a[aria-current] {
+      background: var(--qd-surface-raised);
+      color: var(--qd-ink);
+    }
+
+    :where(.ds-quiet-dark) .frame-conversation-head strong {
+      font-size: var(--qd-text-lg);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-head {
+      position: relative;
+      border-bottom-color: var(--qd-hairline);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-rail {
+      border-right-color: var(--qd-hairline);
+    }
+
+    :where(.ds-quiet-dark) .model-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--qd-space-xs);
+      padding: var(--qd-space-xs) var(--qd-space-md);
+      border: 1px solid var(--qd-hairline-strong);
+      border-radius: var(--qd-radius-full);
+      background: transparent;
+      color: var(--qd-ink-secondary);
+      font-size: var(--qd-text-xs);
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    :where(.ds-quiet-dark) .model-chip:hover {
+      background: var(--qd-surface-hover);
+      color: var(--qd-ink);
+    }
+    :where(.ds-quiet-dark) .model-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--qd-ring-focus);
+    }
+
+    :where(.ds-quiet-dark) .model-menu {
+      position: absolute;
+      z-index: 2;
+      top: calc(100% + var(--qd-space-sm));
+      right: 0;
+      min-width: 13rem;
+    }
+    :where(.ds-quiet-dark) .model-menu .ds-menu-item[aria-selected="true"] {
+      color: var(--qd-ink);
+      background: var(--qd-surface-hover);
+    }
+
+    /* 用户气泡：来源给 18pt 三角 + 4pt 指向角，收敛到风格已有的圆角集合 */
+    :where(.ds-quiet-dark) .frame-conversation-bubble {
+      background: var(--qd-surface-raised);
+      border-radius: var(--qd-radius-lg) var(--qd-radius-lg) var(--qd-radius-xs) var(--qd-radius-lg);
+      color: var(--qd-ink);
+      font-size: var(--qd-text-md);
+      line-height: var(--qd-leading-body);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-answer {
+      color: var(--qd-ink);
+      font-size: var(--qd-text-md);
+      line-height: 1.7;
+    }
+    :where(.ds-quiet-dark) .frame-conversation-answer p {
+      max-width: 54ch;
+      margin-bottom: var(--qd-space-md);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-answer ul {
+      margin: var(--qd-space-sm) 0 var(--qd-space-md);
+      padding-left: var(--qd-space-xl);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-answer li {
+      max-width: 54ch;
+      margin-bottom: var(--qd-space-xs);
+    }
+
+    :where(.ds-quiet-dark) .frame-conversation-actions button {
+      background: transparent;
+      color: var(--qd-ink-tertiary);
+      border: 1px solid var(--qd-hairline);
+      border-radius: var(--qd-radius-sm);
+      font-size: var(--qd-text-xs);
+      opacity: 1;
+      transform: none;
+    }
+    :where(.ds-quiet-dark) .frame-conversation-actions button:hover {
+      background: var(--qd-surface-hover);
+      color: var(--qd-ink);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-actions button:focus-visible {
+      outline: none;
+      box-shadow: var(--qd-ring-focus);
+    }
+
+    :where(.ds-quiet-dark) .frame-conversation-error {
+      background: var(--qd-surface-input);
+      color: var(--qd-danger);
+      border: 1px solid var(--qd-hairline-strong);
+      display: flex;
+      align-items: center;
+      gap: var(--qd-space-md);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-error span {
+      margin-right: auto;
+    }
+    :where(.ds-quiet-dark) .frame-conversation-error button {
+      font-size: var(--qd-text-xs);
+    }
+
+    :where(.ds-quiet-dark) .frame-conversation-composer {
+      border-top: 1px solid var(--qd-hairline);
+    }
+    :where(.ds-quiet-dark) .frame-conversation-composer textarea {
+      font-size: var(--qd-text-md);
+      line-height: var(--qd-leading-body);
+      padding: var(--qd-space-md) var(--qd-space-lg);
+    }
+    :where(.ds-quiet-dark) .send-btn {
+      width: var(--qd-icon-hit);
+      height: var(--qd-icon-hit);
+      min-width: var(--qd-icon-hit);
+      min-height: var(--qd-icon-hit);
+      padding: 0;
+      border-radius: var(--qd-radius-full);
+      background: var(--qd-ink);
+      color: var(--qd-canvas);
+      flex: none;
+    }
+    :where(.ds-quiet-dark) .send-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--qd-ring-focus);
+    }
+    :where(.ds-quiet-dark) .empty-composer {
+      width: min(100%, 34rem);
+      margin: 0 auto;
+    }
+    :where(.ds-quiet-dark) .empty-composer textarea {
+      text-align: left;
+    }
+    :where(.ds-quiet-dark) .state-note {
+      color: var(--qd-ink-tertiary);
+      font-size: var(--qd-text-xs);
+      text-align: center;
+      padding-top: var(--qd-space-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-quiet-dark preview-root">
+
+    <nav class="frame-nav">
+      <strong>Relay</strong>
+      <span>Agent 会话预览</span>
+      <a href="#composer">跳到输入区</a>
+    </nav>
+
+    <div class="frame-conversation">
+      <div class="frame-conversation-shell">
+
+        <aside class="frame-conversation-rail" aria-label="会话列表">
+          <div>
+            <button type="button" class="ds-btn-secondary">新建会话</button>
+          </div>
+          <div>
+            <h2>今天</h2>
+            <nav>
+              <a href="#composer" aria-current="page">补齐构图骨架</a>
+              <a href="#composer">iOS 断点复核</a>
+            </nav>
+          </div>
+          <div>
+            <h2>昨天</h2>
+            <nav>
+              <a href="#composer">索引三处对照表</a>
+              <a href="#composer">样张清单更新</a>
+            </nav>
+          </div>
+          <div>
+            <h2>过去 7 天</h2>
+            <nav>
+              <a href="#composer">lint 告警归因</a>
+              <a href="#composer">色调对比度检查</a>
+            </nav>
+          </div>
+          <p class="frame-muted">共 32 个会话</p>
+        </aside>
+
+        <main class="frame-conversation-main">
+          <header class="frame-conversation-head">
+            <strong>补齐构图骨架</strong>
+            <button type="button" class="model-chip" aria-expanded="true" aria-controls="model-menu">
+              GPT-5 <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="ds-menu model-menu" id="model-menu" role="menu">
+              <button type="button" class="ds-menu-item" role="menuitemradio" aria-checked="true" aria-selected="true">GPT-5</button>
+              <button type="button" class="ds-menu-item" role="menuitemradio" aria-checked="false">GPT-5 mini</button>
+              <button type="button" class="ds-menu-item" role="menuitemradio" aria-checked="false">o3</button>
+            </div>
+          </header>
+
+          <section class="frame-conversation-stream" aria-label="对话消息">
+
+            <p class="frame-conversation-day">今天</p>
+
+            <article class="frame-conversation-turn frame-conversation-turn--user">
+              <div class="frame-conversation-bubble">帮我从缺口清单里挑一个页面职责，做成构图骨架。调研要有可复现的参数。</div>
+              <p class="frame-conversation-meta"><time datetime="2026-12-01T09:02">09:02</time> · 已读</p>
+            </article>
+
+            <article class="frame-conversation-turn frame-conversation-turn--assistant">
+              <div class="frame-conversation-answer">
+                <p>缺口里剩三类：时间轴、对话流、空态引导。先做对话流——它和你的 IM 业务最近，也最容易拿到真实参数。</p>
+                <p>两份真实拆解都给了明确数值：</p>
+                <ul>
+                  <li>轮次间距 16pt，用户气泡最宽 80%，助手侧不用气泡。</li>
+                  <li>iPad 分屏是 260pt 侧栏加 780pt 居中消息列。</li>
+                  <li>输入区最小 48pt、最大 144pt，空输入时发送钮禁用。</li>
+                </ul>
+              </div>
+              <p class="frame-conversation-meta"><time datetime="2026-12-01T09:03">09:03</time></p>
+              <div class="frame-conversation-actions">
+                <button type="button">复制</button>
+                <button type="button">重新生成</button>
+                <button type="button">有帮助</button>
+              </div>
+            </article>
+
+            <article class="frame-conversation-turn frame-conversation-turn--user">
+              <div class="frame-conversation-bubble">可以。骨架要锚定真实的结构类，别写「大概是两栏」。</div>
+              <div class="frame-conversation-error" role="alert">
+                <span>发送失败，网络中断</span>
+                <button type="button">重试</button>
+              </div>
+              <p class="frame-conversation-meta"><time datetime="2026-12-01T09:04">09:04</time></p>
+            </article>
+
+            <article class="frame-conversation-turn frame-conversation-turn--assistant">
+              <div class="frame-conversation-answer">
+                <p>收到。骨架里每个挂载点都对应 <code>_frame.css</code> 里真实存在的类，空态和错误态复用同一个位置，不新开页面。</p>
+              </div>
+              <p class="frame-conversation-meta"><time datetime="2026-12-01T09:05">09:05</time></p>
+              <div class="frame-conversation-actions">
+                <button type="button">复制</button>
+                <button type="button">重新生成</button>
+              </div>
+            </article>
+
+          </section>
+
+          <form class="frame-conversation-composer" id="composer" aria-label="发送消息">
+            <textarea rows="2" aria-label="消息内容">继续，把空态也补上。</textarea>
+            <button type="submit" class="send-btn" aria-label="发送">↑</button>
+          </form>
+        </main>
+
+      </div>
+    </div>
+
+    <section class="frame-conversation" aria-label="空态示例">
+      <div class="frame-conversation-empty">
+        <h2>新会话</h2>
+        <p>输入区略低于中心，不放大号插画，也不放装饰图标。</p>
+        <form class="frame-conversation-composer empty-composer" aria-label="空态输入区">
+          <textarea rows="2" placeholder="给 Agent 发消息…" aria-label="消息内容" disabled></textarea>
+          <button type="submit" class="send-btn" aria-label="发送" disabled>↑</button>
+        </form>
+      </div>
+      <p class="state-note">空态：输入区与问候语复用同一位置，发送钮在空输入时禁用。</p>
+    </section>
+
+  </div>
+</body>
+</html>
