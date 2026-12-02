@@ -84,16 +84,46 @@ spacing:
   section: 32px
 
 components:
-  panel:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: 16px
-  action:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.control}"
-    padding: 7px 12px
+  surface.backgroundColor: "{colors.surface}"
+  surface.textColor: "{colors.ink}"
+  surface.rounded: "{rounded.panel}"
+  surface.padding: "{spacing.lg}"
+  action.backgroundColor: "{colors.accent}"
+  action.textColor: "{colors.surface}"
+  action.rounded: "{rounded.control}"
+  action.padding: "{spacing.sm} {spacing.md}"
+  action-hover.backgroundColor: "color-mix(in srgb, {colors.accent} 88%, {colors.ink})"
+  action-hover.textColor: "{colors.surface}"
+  action-hover.derived: "推导：accent 混 12% ink，比默认暗一档，不新增色值"
+  action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
+  action-active.textColor: "{colors.surface}"
+  action-active.derived: "推导：比 hover 再暗一档；按下不靠位移表达"
+  action-disabled.backgroundColor: "{colors.surface-alt}"
+  action-disabled.textColor: "{colors.ink-faint}"
+  action-disabled.borderColor: "{colors.line}"
+  action-disabled.derived: "推导：surface-alt + ink-faint + line，禁用态不保留强调色"
+  action-error.borderColor: "{colors.danger}"
+  action-error.textColor: "{colors.danger}"
+  action-error.derived: "推导：danger 只做边框与文字，不铺满底色，避免抢走主行动"
+  panel-elevated.shadow: "{elevation.e2}"
+  panel-elevated.topHighlight: "{elevation.topHighlight}"
+  panel-elevated.borderColor: "{elevation.borderLight}"
+  panel-elevated.derived: "推导：仅抽屉、筛选浮层、命令菜单抬升，普通表格行不上阴影"
+  panel-empty.backgroundColor: "{colors.surface-alt}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.borderColor: "{elevation.borderDark}"
+  panel-empty.derived: "推导：淡底 + 虚线边界 + 一行补数说明，不放装饰插画"
+  panel-loading.barColor: "{colors.accent-soft}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：静态 2px 进度线，不用旋转图标"
+  panel-error.backgroundColor: "color-mix(in srgb, {colors.danger} 8%, {colors.surface})"
+  panel-error.borderColor: "{colors.danger}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.derived: "推导：danger 8% 混入 surface，正文仍用 ink，保留可读性"
+  filter-open.markerColor: "{colors.accent}"
+  filter-open.paddingBottom: "{spacing.sm}"
+  filter-open.transition: "{motion.durationFast}"
+  filter-open.derived: "推导：展开只改标记色与 4px 位移，不整块缩放表格容器"
 
 elevation:
   lightSource: top-left
@@ -105,6 +135,9 @@ elevation:
   borderLight: "{colors.line}"
   borderDark: "{colors.line-strong}"
   separator: border
+  darkStep: "{colors.dark-raised}"
+  darkBorder: "{colors.dark-line}"
+  derived: "推导：darkStep 是 dark-surface 提亮一档；深色上改靠明度与 1px 内描边，不用投影"
 media:
   logoType: combo
   logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
@@ -112,17 +145,23 @@ media:
   imageRatio: "3:2"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  darkBackground: "纯色 {colors.dark-canvas}，无纹理、无氛围渐变"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
+  drawingRule: "只用内联 SVG 1.6px 单色线稿表达状态或字段示意，颜色取 {colors.ink-muted}；不画正文、按钮与数据标签；与图片同页时统一为线稿语言"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface-alt} 底，不显示碎图标或装饰插画"
 motion:
   easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   durationFast: 120ms
   durationBase: 200ms
-  hover: "背景升一档明度，位移 0；有阴影时抬高一级"
+  hover: "背景降一档明度，位移 0；有阴影时抬高一级"
   focusRing: "3px solid {colors.accent}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
-  reducedMotion: "全部过渡降到 1ms，去掉位移"
+  focusRingWidth: 3px
+  openTransition: "opacity 0→1 与 translateY -4px→0，origin top，{motion.durationFast}"
+  loading: "静态 2px 进度线，不使用旋转图标"
+  reducedMotion: "全部过渡与展开动画降到 1ms，去掉位移"
   dragUsesSpring: false
+  derived: "推导：曲线沿用既有声明并与 tokens.css 对齐；位移来自 {spacing.xs}"
 ---
 ## Overview
 
@@ -154,19 +193,45 @@ motion:
 
 ## Elevation & Depth
 
-常规区域只使用表面色与边界。批量操作栏固定时使用底边分界；抽屉、筛选浮层和命令菜单使用带偏移阴影。禁止给每一行加阴影。
+常规区域只使用表面色与边界，主分隔是 border，不靠阴影堆叠。批量操作栏固定时用底边分界；只有抽屉、筛选浮层和命令菜单抬升一级带偏移阴影。禁止给每一行加阴影，也不做居中发光。
 
 ## Shapes
 
 表格与筛选区接近方形；控件 4px，面板 6px。状态标签 2px。不要在表格里混用大量药丸和圆形按钮。
 
+## Material & Elevation
+
+光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
+`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层；抬升块再叠一条
+`{elevation.topHighlight}` 顶部高光，亮边取 `{elevation.borderLight}`、暗边取 `{elevation.borderDark}`。
+深色上层级靠明度与内描边：`{elevation.darkStep}` 提一档、`{elevation.darkBorder}` 收边，不做居中发光。
+主分隔手段是 `{elevation.separator}`，其余只做辅助。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`；未加载时按 `{media.imageLoading}` 降级。
+背景：浅色 `{media.background}`，深色 `{media.darkBackground}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
+绘画：`{media.drawingRule}`。规则来自 `{colors.ink-muted}` 等既有 token 推导，只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，筛选与详情抽屉另加 `open`；`.is-hover` / `.is-active` / `.is-focus-visible` 是伪状态的等价钩子，仅供截图与测试复现，不代替真实交互。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`。上述取值均为既有 token 的推导，没有引入外部曲线或新色值。
+
 ## Components
 
-- 数据表：固定表头、可排序、可调整列宽；使用 `{components.panel}`
-- 主操作：使用 `{components.action}`，批量动作必须显示作用数量
-- 筛选：当前条件有可见摘要，并提供一键清除
+- 表面：底色 `{components.surface.backgroundColor}`、圆角 `{components.surface.rounded}`；表格行不加普通阴影
+- 数据表：固定表头、可排序、可调整列宽；主键列与行操作保持稳定位置
+- 主操作：底色 `{components.action.backgroundColor}`、圆角 `{components.action.rounded}`，批量动作必须显示作用数量
+- 悬停 `{components.action-hover.backgroundColor}`、按下 `{components.action-active.backgroundColor}`；禁用取 `{components.action-disabled.backgroundColor}` 与 `{components.action-disabled.textColor}`
+- 危险操作：边框与文字取 `{components.action-error.borderColor}`，不铺满底色
+- 筛选：当前条件有可见摘要并提供一键清除；展开只改标记色 `{components.filter-open.markerColor}` 与 4px 位移，过渡 `{components.filter-open.transition}`
+- 抬升面板：`{components.panel-elevated.shadow}` + `{components.panel-elevated.topHighlight}`；空态 `{components.panel-empty.backgroundColor}`、加载 `{components.panel-loading.barColor}`、错误 `{components.panel-error.backgroundColor}`
 - 详情：抽屉展示完整记录、权限和审计
-- 空态：解释为何为空，并给唯一补数动作
+- 空态还要解释为何为空，并给唯一补数动作；状态标签文字先说明状态，颜色只辅助
 
 ## Do's and Don'ts
 
@@ -205,25 +270,3 @@ motion:
 ## Known Gaps
 
 未覆盖超宽 50 列以上表格的冻结策略与虚拟滚动。复杂权限矩阵需要独立交互验证。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。

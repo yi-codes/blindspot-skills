@@ -50,8 +50,18 @@
   --edata-radius-panel: 6px;
   --edata-border: 1px solid var(--edata-line);
   --edata-shadow: 0 16px 40px rgba(21, 31, 36, 0.18);
-  --edata-duration: 150ms;
-  --edata-ease: cubic-bezier(0.2, 0, 0, 1);
+  --edata-e1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --edata-e2: 0 4px 12px rgba(15, 23, 42, 0.10);
+  --edata-e3: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --edata-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --edata-border-light: var(--edata-line);
+  --edata-border-dark: var(--edata-line-strong);
+  --edata-focus-width: 3px;
+  --edata-focus-offset: 2px;
+  --edata-progress-height: 2px;
+  --edata-duration: 200ms;
+  --edata-duration-fast: 120ms;
+  --edata-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :where(.ds-enterprise-data[data-theme="dark"]) {
@@ -67,6 +77,8 @@
   --edata-accent: var(--edata-dark-accent);
   --edata-accent-strong: var(--edata-dark-accent);
   --edata-accent-soft: var(--edata-dark-raised);
+  --edata-border-light: var(--edata-dark-line);
+  --edata-border-dark: var(--edata-dark-line);
 }
 
 :where(.ds-enterprise-data) {
@@ -108,15 +120,43 @@
   cursor: pointer;
   transition: background var(--edata-duration) var(--edata-ease), border-color var(--edata-duration) var(--edata-ease);
 }
-:where(.ds-enterprise-data) :where(button, .ds-btn):hover { background: var(--edata-surface-alt); }
+:where(.ds-enterprise-data) :is(button:hover:not(:disabled), .ds-btn:hover:not(:disabled), .ds-btn.is-hover:not(:disabled)) {
+  background: var(--edata-surface-alt);
+}
+:where(.ds-enterprise-data) :is(button:active:not(:disabled), .ds-btn:active:not(:disabled), .ds-btn.is-active:not(:disabled)) {
+  background: var(--edata-surface-alt);
+  color: var(--edata-ink);
+}
+:where(.ds-enterprise-data) :is(button:disabled, .ds-btn:disabled) {
+  border-color: var(--edata-line);
+  background: var(--edata-surface-alt);
+  color: var(--edata-ink-faint);
+  cursor: not-allowed;
+}
 :where(.ds-enterprise-data) :where(.ds-btn-primary) {
   border-color: var(--edata-accent);
   background: var(--edata-accent);
   color: var(--edata-surface);
 }
-:where(.ds-enterprise-data) :where(button, .ds-btn):focus-visible {
-  outline: 2px solid var(--edata-accent);
-  outline-offset: 2px;
+:where(.ds-enterprise-data) :is(.ds-btn-primary:hover:not(:disabled), .ds-btn-primary.is-hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--edata-accent) 88%, var(--edata-ink));
+  color: var(--edata-surface);
+}
+:where(.ds-enterprise-data) :is(.ds-btn-primary:active:not(:disabled), .ds-btn-primary.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--edata-accent) 76%, var(--edata-ink));
+  color: var(--edata-surface);
+}
+:where(.ds-enterprise-data) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--edata-focus-width) solid var(--edata-accent);
+  outline-offset: var(--edata-focus-offset);
+}
+:where(.ds-enterprise-data) :where(.ds-btn-error) {
+  border-color: var(--edata-danger);
+  background: var(--edata-surface);
+  color: var(--edata-danger);
+}
+:where(.ds-enterprise-data) :is(.ds-btn-error:hover:not(:disabled), .ds-btn-error.is-hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--edata-danger) 8%, var(--edata-surface));
 }
 
 :where(.ds-enterprise-data) :where(.ds-card, .ds-panel) {
@@ -160,7 +200,70 @@
   font-variant-numeric: tabular-nums;
 }
 
+:where(.ds-enterprise-data) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--edata-border-light);
+  box-shadow: var(--edata-e2), var(--edata-top-highlight);
+}
+:where(.ds-enterprise-data[data-theme="dark"]) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--edata-dark-line);
+  background: var(--edata-dark-raised);
+  box-shadow: none;
+}
+:where(.ds-enterprise-data) :where(.ds-empty) {
+  padding: var(--edata-space-xl);
+  border: 1px dashed var(--edata-border-dark);
+  border-radius: var(--edata-radius-panel);
+  background: var(--edata-surface-alt);
+  color: var(--edata-ink-muted);
+  font-size: var(--edata-text-sm);
+}
+:where(.ds-enterprise-data) :where(.ds-loading) {
+  color: var(--edata-ink-muted);
+  font-size: var(--edata-text-sm);
+}
+:where(.ds-enterprise-data) :where(.ds-loading)::before {
+  content: "";
+  display: block;
+  width: var(--edata-space-section);
+  height: var(--edata-progress-height);
+  margin-bottom: var(--edata-space-sm);
+  background: var(--edata-accent-soft);
+}
+:where(.ds-enterprise-data) :where(.ds-error) {
+  padding: var(--edata-space-md) var(--edata-space-lg);
+  border: 1px solid var(--edata-danger);
+  border-radius: var(--edata-radius-control);
+  background: color-mix(in srgb, var(--edata-danger) 8%, var(--edata-surface));
+  color: var(--edata-ink);
+}
+:where(.ds-enterprise-data) :where(.ds-disclosure) {
+  border-top: 1px solid var(--edata-border-light);
+}
+:where(.ds-enterprise-data) :where(.ds-disclosure > summary) {
+  padding: var(--edata-space-md) 0;
+  color: var(--edata-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+:where(.ds-enterprise-data) :is(.ds-disclosure > summary:focus-visible, .ds-disclosure > summary.is-focus-visible) {
+  outline: var(--edata-focus-width) solid var(--edata-accent);
+  outline-offset: var(--edata-focus-offset);
+}
+:where(.ds-enterprise-data) :where(.ds-disclosure[open] > summary) {
+  color: var(--edata-accent);
+}
+:where(.ds-enterprise-data) :where(.ds-disclosure[open] > :not(summary)) {
+  animation: edata-open var(--edata-duration-fast) var(--edata-ease) both;
+}
+@keyframes edata-open {
+  from { opacity: 0; transform: translateY(calc(-1 * var(--edata-space-xs))); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :where(.ds-enterprise-data) * { transition-duration: 0.01ms !important; }
+  :where(.ds-enterprise-data) * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 

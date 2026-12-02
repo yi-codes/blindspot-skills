@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enterprise Data 的状态与表现层样本。">
+  <title>Enterprise Data · 状态样本</title>
+  <link rel="stylesheet" href="../styles/enterprise-data/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-enterprise-data.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(74rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--edata-space-section) 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--edata-space-xl);
+    }
+    .spec-cell {
+      padding: var(--edata-space-xl);
+      border: var(--edata-border);
+      border-radius: var(--edata-radius-panel);
+      background: var(--edata-surface);
+    }
+    .spec-cell > h2 {
+      margin: 0 0 var(--edata-space-sm);
+      font-size: var(--edata-text-lg);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--edata-space-md);
+      color: var(--edata-ink-muted);
+      font-size: var(--edata-text-sm);
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--edata-space-sm);
+      align-items: center;
+    }
+    .spec-caption {
+      margin: var(--edata-space-md) 0 0 !important;
+      color: var(--edata-ink-faint) !important;
+      font-size: var(--edata-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--edata-space-md); }
+    .spec-drawing {
+      display: block;
+      width: 9rem;
+      height: 2.5rem;
+      margin-bottom: var(--edata-space-md);
+      fill: none;
+      stroke: var(--edata-ink-muted);
+      stroke-width: 1.6;
+    }
+    .spec-table th, .spec-table td { white-space: nowrap; }
+    .spec-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid var(--edata-border-dark);
+      border-radius: var(--edata-radius-sm);
+      color: var(--edata-ink-muted);
+      font-size: var(--edata-text-xs);
+    }
+    .spec-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--edata-space-sm);
+      align-items: center;
+      margin-bottom: var(--edata-space-md);
+      padding-bottom: var(--edata-space-md);
+      border-bottom: var(--edata-border);
+    }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-enterprise-data preview-root">
+    <main class="spec">
+      <h1>企业数据台 · 状态样本</h1>
+      <p>同一套 token 下的六态、面板挂载、展开与媒体降级。主分隔只用 border，抬升块才有带偏移阴影，光源固定在左上。</p>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>default、hover、focus-visible、active、disabled、error</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn ds-btn-primary">提交修改</button>
+            <button type="button" class="ds-btn ds-btn-primary is-hover">提交修改</button>
+            <button type="button" class="ds-btn ds-btn-primary is-focus-visible">提交修改</button>
+            <button type="button" class="ds-btn ds-btn-primary is-active">提交修改</button>
+            <button type="button" class="ds-btn" disabled>提交修改</button>
+            <button type="button" class="ds-btn ds-btn-error">删除记录</button>
+          </div>
+          <p class="spec-caption">从左到右：默认、悬停、焦点、按下、禁用、危险操作。状态钩子只用于复现。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>只有抽屉、浮层抬升；空态、加载、错误各有自己的形状。</p>
+          <div class="ds-panel" data-elevated="true">筛选浮层：顶高光 + 一级偏移阴影，收边用亮边。</div>
+          <div class="ds-empty">当前视图没有匹配的记录，清除筛选或新增一条。</div>
+          <div class="ds-loading">正在载入第 2 页记录。</div>
+          <div class="ds-error">批量更新失败：3 条记录被权限拦截，请检查后重试。</div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>数据表与筛选展开</h2>
+          <p>固定表头、等宽数字；筛选摘要常驻，细节按需展开。</p>
+          <div class="spec-filter">
+            <span class="spec-badge">状态 · 待复核</span>
+            <span class="spec-badge">负责人 · 我</span>
+            <button type="button" class="ds-btn">清除筛选</button>
+          </div>
+          <table class="spec-table">
+            <thead>
+              <tr><th>订单号</th><th>客户</th><th>金额</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ORD-20481</td><td>星野科技</td><td>12,480.00</td><td>待复核</td></tr>
+              <tr><td>ORD-20480</td><td>云栖医疗</td><td>8,960.50</td><td>已确认</td></tr>
+              <tr><td>ORD-20479</td><td>衡山物流</td><td>3,120.00</td><td>待复核</td></tr>
+            </tbody>
+          </table>
+          <details class="ds-disclosure" open>
+            <summary>查看审计信息</summary>
+            <p>本批 3 条记录由批处理任务于 09:12 导入，操作人 zhang.wei，尚未复核。</p>
+          </details>
+        </section>
+
+        <section class="spec-cell">
+          <h2>线稿与图片降级</h2>
+          <p>单色线稿承担状态示意；图片未加载时保留 3:2 占位。</p>
+          <svg class="spec-drawing" viewBox="0 0 144 40" role="img" aria-label="订单状态趋势线稿示意">
+            <rect x="1" y="1" width="142" height="38" rx="2"></rect>
+            <path d="M8 30 L34 18 L60 24 L86 10 L112 20 L136 8"></path>
+          </svg>
+          <div class="ds-empty">图片未加载，保留 3:2 占位。</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
