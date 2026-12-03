@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="流程推进型骨架的真实 token 渲染预览，使用 Civic 公共服务风格。">
+  <title>Process Timeline · Design Library Preview</title>
+  <link rel="stylesheet" href="_frame.css">
+  <link rel="stylesheet" href="../styles/civic/tokens.css">
+  <style>
+    /* 结构层的视觉默认值让位给风格 token，见 compositions/process-timeline.md「与风格的咬合」 */
+    [hidden] { display: none !important; }
+
+    :where(.ds-civic) .frame-process { max-width: var(--cv-page-width); }
+
+    :where(.ds-civic) .frame-process-head,
+    :where(.ds-civic) .frame-process-detail-head,
+    :where(.ds-civic) .frame-process-actions { border-bottom-color: var(--cv-line-strong); }
+    :where(.ds-civic) .frame-process-actions { border-top-color: var(--cv-line-strong); border-bottom: 0; }
+
+    :where(.ds-civic) .frame-process-head strong {
+      font-size: var(--cv-text-xl);
+      line-height: var(--cv-leading-xl);
+    }
+    :where(.ds-civic) .step-counter {
+      font-size: var(--cv-text-sm);
+      font-weight: var(--cv-weight-bold);
+      color: var(--cv-ink-secondary);
+      white-space: nowrap;
+    }
+
+    /* 节点：结构层只画方框，三态颜色一律走 token。零圆角、零阴影是 civic 的硬约束。 */
+    :where(.ds-civic) .frame-process-node {
+      border: var(--cv-rule-narrow) solid var(--cv-line-strong);
+      border-radius: var(--cv-radius);
+      font-size: var(--cv-text-sm);
+      font-weight: var(--cv-weight-bold);
+      color: var(--cv-ink-secondary);
+      background: var(--cv-canvas);
+    }
+    :where(.ds-civic) .frame-process-step--done .frame-process-node {
+      background: var(--cv-success);
+      border-color: var(--cv-success-dark);
+      color: var(--cv-on-accent);
+    }
+    :where(.ds-civic) .frame-process-step--active .frame-process-node {
+      background: var(--cv-link);
+      border-color: var(--cv-link-hover);
+      color: var(--cv-on-accent);
+    }
+    :where(.ds-civic) .frame-process-step--blocked .frame-process-node {
+      background: var(--cv-error);
+      border-color: var(--cv-error);
+      color: var(--cv-on-accent);
+    }
+
+    /* 轴线：贯穿节点的一根 1px 线，是整页唯一的主分隔手段 */
+    :where(.ds-civic) .frame-process-step:not(:last-child)::before {
+      border-left-color: var(--cv-line-strong);
+    }
+
+    :where(.ds-civic) .frame-process-body h3 {
+      font-size: var(--cv-text-md);
+      line-height: var(--cv-leading-md);
+      font-weight: var(--cv-weight-regular);
+    }
+    :where(.ds-civic) .frame-process-body p {
+      opacity: 1;
+      color: var(--cv-ink-faint);
+      font-size: var(--cv-text-xs);
+    }
+    :where(.ds-civic) .frame-process-step--active .frame-process-body h3 {
+      font-weight: var(--cv-weight-bold);
+      color: var(--cv-link);
+    }
+    :where(.ds-civic) .frame-process-step--done .frame-process-body h3 {
+      color: var(--cv-ink-secondary);
+    }
+
+    :where(.ds-civic) .frame-process-detail-head h2 {
+      font-size: var(--cv-text-lg);
+      line-height: var(--cv-leading-lg);
+    }
+    :where(.ds-civic) .frame-process-detail-body p,
+    :where(.ds-civic) .frame-process-detail-body li {
+      font-size: var(--cv-text-md);
+      line-height: var(--cv-leading-md);
+    }
+    :where(.ds-civic) .frame-process-detail-body ul {
+      margin: var(--cv-space-3) 0 var(--cv-space-6);
+      padding-left: var(--cv-space-8);
+    }
+    :where(.ds-civic) .frame-process-detail-body li {
+      margin-bottom: var(--cv-space-2);
+    }
+
+    /* 错误态：5px 左侧红条，复用 civic 的 ds-error-message 语言 */
+    :where(.ds-civic) .frame-process-error {
+      border-left-width: var(--cv-rule);
+      border-left-color: var(--cv-error);
+      background: var(--cv-surface);
+      padding: var(--cv-space-4);
+    }
+    :where(.ds-civic) .frame-process-error strong {
+      color: var(--cv-error);
+      font-weight: var(--cv-weight-bold);
+    }
+    :where(.ds-civic) .frame-process-error p {
+      font-size: var(--cv-text-sm);
+      color: var(--cv-ink);
+    }
+    :where(.ds-civic) .frame-process-error p:last-child { margin-bottom: 0; }
+
+    :where(.ds-civic) .frame-process-actions .ds-btn-secondary { border-radius: var(--cv-radius); }
+    :where(.ds-civic) .frame-process-empty h2 { font-size: var(--cv-text-lg); }
+    :where(.ds-civic) .state-note {
+      color: var(--cv-ink-secondary);
+      font-size: var(--cv-text-xs);
+      padding-top: var(--cv-space-6);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-civic preview-root">
+
+    <nav class="frame-nav">
+      <strong>办理进度</strong>
+      <span>流程推进型骨架 · Civic 风格</span>
+    </nav>
+
+    <div class="frame-process">
+      <header class="frame-process-head">
+        <strong>个体工商户设立登记</strong>
+        <span class="step-counter">第 3 步 / 共 5 步</span>
+      </header>
+
+      <div class="frame-process-shell">
+        <ol class="frame-process-rail" aria-label="办理步骤">
+          <li class="frame-process-step frame-process-step--done">
+            <span class="frame-process-node" aria-hidden="true">✓</span>
+            <div class="frame-process-body">
+              <h3>注册账号</h3>
+              <p>已完成 · 6 月 1 日</p>
+            </div>
+          </li>
+          <li class="frame-process-step frame-process-step--done">
+            <span class="frame-process-node" aria-hidden="true">✓</span>
+            <div class="frame-process-body">
+              <h3>填写基本信息</h3>
+              <p>已完成 · 6 月 2 日</p>
+            </div>
+          </li>
+          <li class="frame-process-step frame-process-step--active" aria-current="step">
+            <span class="frame-process-node" aria-hidden="true">3</span>
+            <div class="frame-process-body">
+              <h3>提交材料</h3>
+              <p>进行中 · 待您操作</p>
+            </div>
+          </li>
+          <li class="frame-process-step frame-process-step--blocked">
+            <span class="frame-process-node" aria-hidden="true">4</span>
+            <div class="frame-process-body">
+              <h3>等待审核</h3>
+              <p>未开始 · 预计 5 个工作日</p>
+            </div>
+          </li>
+          <li class="frame-process-step">
+            <span class="frame-process-node" aria-hidden="true">5</span>
+            <div class="frame-process-body">
+              <h3>领取执照</h3>
+              <p>未开始</p>
+            </div>
+          </li>
+        </ol>
+
+        <main class="frame-process-detail" aria-label="当前步骤详情">
+          <header class="frame-process-detail-head">
+            <h2>提交材料</h2>
+            <span class="ds-tag">进行中</span>
+          </header>
+
+          <div class="frame-process-error" role="alert">
+            <p><strong>材料未通过校验</strong></p>
+            <p>经营场所证明缺少业主签字页。补齐后可继续提交，前面两步无需重做。</p>
+          </div>
+
+          <div class="frame-process-detail-body">
+            <p>请准备以下材料的清晰扫描件，单份不超过 5 MB：</p>
+            <ul>
+              <li>经营者身份证明（正反面在同一页）</li>
+              <li>经营场所使用证明，需业主签字</li>
+              <li>名称预先核准通知书</li>
+            </ul>
+            <p>材料提交后将进入审核，届时可以在本页查看进度；审核期间无需重复操作。</p>
+          </div>
+
+          <div class="frame-process-actions">
+            <button type="button" class="ds-btn-secondary">上一步</button>
+            <button type="button" class="ds-btn">重新上传材料</button>
+            <button type="button" class="ds-btn-secondary" disabled>进入审核</button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <section class="frame-process" aria-label="空态示例">
+      <div class="frame-process-empty">
+        <h2>还没有进行中的办理</h2>
+        <p>空态不显示步骤轴和计数器，只给一句说明与一个起点动作。</p>
+        <button type="button" class="ds-btn">开始办理</button>
+      </div>
+      <p class="state-note">空态：轴列隐藏，详情区居中；错误态就地把红条插进当前步详情，不新起页面。</p>
+    </section>
+
+  </div>
+</body>
+</html>

@@ -695,3 +695,168 @@ time {
   }
 }
 
+/* 流程推进：左侧纵向步骤轴 + 右侧当前步详情。
+   主分隔手段只有贯穿节点的那根轴线，每步之间靠节点 + 留白分行，不画卡片边框。
+   --frame-sep 只画顶栏 / 详情头这类功能边界与节点连线，不画每步的框。 */
+:where(.frame-process) { --frame-sep: 1px solid currentColor; --frame-sep-gap: 1rem; }
+.frame-process {
+  max-width: 70rem;
+  margin: 0 auto;
+}
+.frame-process-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--frame-sep);
+}
+.frame-process-head strong {
+  margin-right: auto;
+}
+.frame-process-shell {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16.25rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+.frame-process-rail {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.frame-process-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+.frame-process-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  bottom: -1.25rem;
+  left: 1.125rem;
+  border-left: var(--frame-sep);
+}
+.frame-process-node {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--frame-sep);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.frame-process-body {
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+.frame-process-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.frame-process-body p {
+  margin: 0.25rem 0 0;
+  opacity: 0.72;
+}
+.frame-process-detail {
+  min-width: 0;
+}
+.frame-process-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--frame-sep);
+}
+.frame-process-detail-head h2 {
+  margin: 0;
+  margin-right: auto;
+}
+.frame-process-detail-body {
+  padding-top: 0.75rem;
+}
+.frame-process-detail-body > :last-child {
+  margin-bottom: 0;
+}
+.frame-process-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: var(--frame-sep);
+}
+.frame-process-empty {
+  padding: clamp(3rem, 10vw, 6rem) 1rem;
+  text-align: center;
+}
+.frame-process-empty p {
+  margin-bottom: 1.25rem;
+}
+.frame-process-error {
+  padding: 0.75rem 0.875rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid currentColor;
+}
+.frame-process-error p {
+  margin: 0 0 0.5rem;
+}
+
+@media (max-width: 64rem) {
+  .frame-process-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .frame-process-rail {
+    display: flex;
+    gap: 0;
+  }
+  .frame-process-step {
+    flex: 1 1 0;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.35rem;
+    text-align: center;
+  }
+  .frame-process-step:not(:last-child)::before {
+    top: 1.125rem;
+    bottom: auto;
+    left: calc(50% + 1.125rem);
+    width: calc(100% - 2.25rem);
+    border-left: 0;
+    border-top: var(--frame-sep);
+  }
+  .frame-process-body {
+    padding-top: 0;
+  }
+  .frame-process-body p {
+    display: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .frame-process-step {
+    gap: 0.25rem;
+  }
+  .frame-process-node {
+    width: 2rem;
+    height: 2rem;
+  }
+  .frame-process-step:not(:last-child)::before {
+    display: none;
+  }
+  .frame-process-body h3 {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+}
+
