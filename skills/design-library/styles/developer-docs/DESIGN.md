@@ -85,16 +85,49 @@ spacing:
   page: 64px
 
 components:
-  panel:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: 24px
-  action:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.control}"
-    padding: 9px 14px
+  panel.backgroundColor: "{colors.surface}"
+  panel.textColor: "{colors.ink}"
+  panel.rounded: "{rounded.panel}"
+  panel.padding: "{spacing.xl}"
+  panel-elevated.shadow: "{elevation.e2}"
+  panel-elevated.topHighlight: "{elevation.topHighlight}"
+  panel-elevated.borderColor: "{elevation.borderLight}"
+  panel-elevated.derived: "推导：仅移动端目录抽屉与搜索浮层抬升，正文代码块不上阴影"
+  panel-empty.backgroundColor: "{colors.surface-soft}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.borderColor: "{elevation.borderDark}"
+  panel-empty.derived: "推导：淡底 + 虚线边界 + 一行说明，不放装饰插画"
+  panel-loading.barColor: "{colors.accent-soft}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：静态 2px 进度线，不用旋转图标"
+  panel-error.backgroundColor: "color-mix(in srgb, {colors.danger} 8%, {colors.surface})"
+  panel-error.borderColor: "{colors.danger}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.derived: "推导：danger 8% 混入 surface，正文仍用 ink，保留可读性"
+  action.backgroundColor: "{colors.accent}"
+  action.textColor: "{colors.surface}"
+  action.rounded: "{rounded.control}"
+  action.padding: "{spacing.sm} {spacing.lg}"
+  action-hover.backgroundColor: "color-mix(in srgb, {colors.accent} 88%, {colors.ink})"
+  action-hover.textColor: "{colors.surface}"
+  action-hover.derived: "推导：accent 混 12% ink，比默认暗一档，不新增色值"
+  action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
+  action-active.textColor: "{colors.surface}"
+  action-active.derived: "推导：比 hover 再暗一档，按下时不靠位移表达"
+  action-disabled.backgroundColor: "{colors.surface-soft}"
+  action-disabled.textColor: "{colors.ink-faint}"
+  action-disabled.borderColor: "{colors.line}"
+  action-disabled.derived: "推导：surface-soft + ink-faint + line，禁用态不保留强调色"
+  action-error.borderColor: "{colors.danger}"
+  action-error.textColor: "{colors.danger}"
+  action-error.derived: "推导：danger 只做边框与文字，不铺满底色，避免抢走主行动"
+  disclosure-open.markerColor: "{colors.accent}"
+  disclosure-open.paddingBottom: "{spacing.sm}"
+  disclosure-open.transition: "{motion.durationFast}"
+  disclosure-open.derived: "推导：目录展开只改标记色与 8px 内边距，不放大整块容器"
+  code-copy.copiedColor: "{colors.accent-strong}"
+  code-copy.idleColor: "{colors.ink-muted}"
+  code-copy.derived: "推导：复制成功改用强调色文字图标，常态与正文同色，不弹气泡"
 
 elevation:
   lightSource: top-left
@@ -106,6 +139,10 @@ elevation:
   borderLight: "{colors.line}"
   borderDark: "{colors.line-strong}"
   separator: border
+  darkStep: "{colors.dark-soft}"
+  darkBorder: "{colors.dark-line}"
+  derived: "推导：darkStep 是 dark-surface 提亮一档；深色上改靠明度与 1px 内描边，不用投影"
+
 media:
   logoType: wordmark
   logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
@@ -113,17 +150,23 @@ media:
   imageRatio: "16:10"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  darkBackground: "纯色 {colors.dark-canvas}，无纹理、无氛围渐变"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
+  drawingRule: "只用内联 SVG 1.6px 单色线稿表达状态与结构示意，颜色取 {colors.ink-muted}；不画正文、按钮和数据标签；与图片同页时统一为线稿语言"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface-soft} 底，不显示碎图标或装饰插画"
 motion:
   easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   durationFast: 120ms
   durationBase: 200ms
   hover: "背景升一档明度，位移 0；有阴影时抬高一级"
   focusRing: "3px solid {colors.accent}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
+  focusRingWidth: 3px
+  openTransition: "opacity 0→1 与 translateY -4px→0，origin top，{motion.durationFast}"
+  loading: "静态 2px 进度线，不使用旋转图标"
   reducedMotion: "全部过渡降到 1ms，去掉位移"
   dragUsesSpring: false
+  derived: "推导：曲线沿用既有声明并与 tokens.css 对齐；位移来自 {spacing.xs}"
 ---
 ## Overview
 
@@ -162,13 +205,36 @@ motion:
 
 控件 6px，代码块和提示块 10px，标签 4px。正文区域不加圆角容器；只有可独立操作的代码、搜索和浮层使用圆角。
 
+## Material & Elevation
+
+光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
+`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
+代码块与提示块用背景和发丝线收边，不上阴影；只有移动端目录抽屉与搜索浮层抬升一级，带顶高光 `{elevation.topHighlight}` 与带偏移的 `{elevation.e2}`。
+深色主题下层级靠 `{elevation.darkStep}` 的明度提升与 `{elevation.darkBorder}` 内描边，不用投影（见 `{elevation.derived}`）。
+主分隔手段是 `{elevation.separator}`，其余只做辅助。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
+浅色背景：`{media.background}`；深色背景：`{media.darkBackground}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
+状态与结构示意只用 `{media.drawingRule}`；未加载的图片 `{media.imageLoading}`。
+只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，代码复制用 `code-copy.copiedColor` 表达成功态。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`；曲线与位移来源见 `{motion.derived}`。
+
 ## Components
 
-- 代码块：语言、文件名、复制、执行状态使用 `{components.panel}`
-- 主操作：使用 `{components.action}`，一页只保留一个主要行动
-- 导航：当前项用文字加粗与强调色，不只用背景色
+- 代码块：语言、文件名、复制、执行状态用面板六态（`panel.*`）；复制成功由 `code-copy.copiedColor` 标记
+- 主操作：使用 `action.*` 六态，一页只保留一个主要行动
+- 导航：当前项用文字加粗与强调色，不只用背景色；目录展开用 `disclosure-open.*`
 - 版本：版本号始终靠近标题或代码示例
-- 警告：先说影响，再给恢复命令
+- 警告：先说影响，再给恢复命令；错误块用 `panel-error.*`
 
 ## Do's and Don'ts
 
@@ -207,25 +273,4 @@ motion:
 ## Known Gaps
 
 未覆盖多语言 API 文档生成器与跨版本自动迁移。搜索需要接入实际索引服务，静态预览不验证结果相关性。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
+深色主题的完整组件六态仅在状态样张里展示，静态预览不覆盖每一处导航组合。

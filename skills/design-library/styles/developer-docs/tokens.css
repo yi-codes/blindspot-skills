@@ -49,9 +49,20 @@
   --dd-radius-control: 6px;
   --dd-radius-panel: 10px;
   --dd-border: 1px solid var(--dd-line);
-  --dd-shadow: 0 18px 44px rgba(25, 35, 32, 0.16);
+  --dd-border-light: var(--dd-line);
+  --dd-border-dark: var(--dd-line-strong);
+  --dd-e1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --dd-e2: 0 4px 12px rgba(15, 23, 42, 0.10);
+  --dd-e3: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --dd-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --dd-shadow: var(--dd-e3);
+  --dd-focus-width: 3px;
+  --dd-focus-offset: 2px;
+  --dd-progress-height: 2px;
   --dd-duration: 160ms;
-  --dd-ease: cubic-bezier(0.2, 0, 0, 1);
+  --dd-duration-fast: 120ms;
+  --dd-duration-base: 200ms;
+  --dd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :where(.ds-developer-docs[data-theme="dark"]) {
@@ -127,17 +138,47 @@
   font-size: var(--dd-text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--dd-duration) var(--dd-ease), border-color var(--dd-duration) var(--dd-ease);
+  transition: background var(--dd-duration-base) var(--dd-ease),
+              color var(--dd-duration-base) var(--dd-ease),
+              border-color var(--dd-duration-base) var(--dd-ease);
 }
-:where(.ds-developer-docs) :where(button, .ds-btn):hover { border-color: var(--dd-accent); }
+:where(.ds-developer-docs) :is(button:hover:not(:disabled), .ds-btn:hover:not(:disabled), .ds-btn.is-hover:not(:disabled)) {
+  border-color: var(--dd-accent);
+}
+:where(.ds-developer-docs) :is(button:active:not(:disabled), .ds-btn:active:not(:disabled), .ds-btn.is-active:not(:disabled)) {
+  border-color: var(--dd-accent-strong);
+  background: var(--dd-surface-soft);
+}
+:where(.ds-developer-docs) :is(button:disabled, .ds-btn:disabled) {
+  border-color: var(--dd-line);
+  background: var(--dd-surface-soft);
+  color: var(--dd-ink-faint);
+  cursor: not-allowed;
+}
 :where(.ds-developer-docs) :where(.ds-btn-primary) {
   border-color: var(--dd-accent);
   background: var(--dd-accent);
   color: var(--dd-surface);
 }
-:where(.ds-developer-docs) :where(button, .ds-btn):focus-visible {
-  outline: 2px solid var(--dd-accent);
-  outline-offset: 2px;
+:where(.ds-developer-docs) :is(.ds-btn-primary:hover:not(:disabled), .ds-btn-primary.is-hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--dd-accent) 88%, var(--dd-ink));
+  color: var(--dd-surface);
+}
+:where(.ds-developer-docs) :is(.ds-btn-primary:active:not(:disabled), .ds-btn-primary.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--dd-accent) 76%, var(--dd-ink));
+  color: var(--dd-surface);
+}
+:where(.ds-developer-docs) :where(.ds-btn-error) {
+  border-color: var(--dd-danger);
+  background: var(--dd-surface);
+  color: var(--dd-danger);
+}
+:where(.ds-developer-docs) :is(.ds-btn-error:hover:not(:disabled), .ds-btn-error.is-hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--dd-danger) 8%, var(--dd-surface));
+}
+:where(.ds-developer-docs) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--dd-focus-width) solid var(--dd-accent);
+  outline-offset: var(--dd-focus-offset);
 }
 
 :where(.ds-developer-docs) :where(.ds-card, .ds-panel) {
@@ -145,6 +186,78 @@
   border: var(--dd-border);
   border-radius: var(--dd-radius-panel);
   background: var(--dd-surface);
+}
+:where(.ds-developer-docs) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--dd-border-light);
+  box-shadow: var(--dd-e2), var(--dd-top-highlight);
+}
+:where(.ds-developer-docs[data-theme="dark"]) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--dd-dark-line);
+  background: var(--dd-dark-soft);
+  box-shadow: none;
+}
+
+:where(.ds-developer-docs) :where(.ds-empty) {
+  padding: var(--dd-space-xl);
+  border: 1px dashed var(--dd-border-dark);
+  border-radius: var(--dd-radius-panel);
+  background: var(--dd-surface-soft);
+  color: var(--dd-ink-muted);
+  font-size: var(--dd-text-sm);
+}
+:where(.ds-developer-docs) :where(.ds-loading) {
+  color: var(--dd-ink-muted);
+  font-size: var(--dd-text-sm);
+}
+:where(.ds-developer-docs) :where(.ds-loading)::before {
+  content: "";
+  display: block;
+  width: var(--dd-space-section);
+  height: var(--dd-progress-height);
+  margin-bottom: var(--dd-space-sm);
+  background: var(--dd-accent-soft);
+}
+:where(.ds-developer-docs) :where(.ds-error) {
+  padding: var(--dd-space-md) var(--dd-space-lg);
+  border: 1px solid var(--dd-danger);
+  border-radius: var(--dd-radius-panel);
+  background: color-mix(in srgb, var(--dd-danger) 8%, var(--dd-surface));
+  color: var(--dd-ink);
+  font-size: var(--dd-text-sm);
+}
+
+:where(.ds-developer-docs) :where(.ds-disclosure) {
+  border-top: var(--dd-border);
+}
+:where(.ds-developer-docs) :where(.ds-disclosure > summary) {
+  padding: var(--dd-space-sm) 0;
+  color: var(--dd-ink);
+  font-size: var(--dd-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+:where(.ds-developer-docs) :where(.ds-disclosure[open] > summary),
+:where(.ds-developer-docs) :where(.ds-disclosure.is-open > summary) {
+  color: var(--dd-accent);
+}
+:where(.ds-developer-docs) :where(.ds-disclosure > summary):focus-visible {
+  outline: var(--dd-focus-width) solid var(--dd-accent);
+  outline-offset: var(--dd-focus-offset);
+}
+:where(.ds-developer-docs) :where(.ds-disclosure > *) {
+  animation: dd-reveal var(--dd-duration-fast) var(--dd-ease) both;
+}
+:where(.ds-developer-docs) :where(.ds-copy) {
+  color: var(--dd-ink-muted);
+  font-size: var(--dd-text-xs);
+}
+:where(.ds-developer-docs) :where(.ds-copy.is-copied) {
+  color: var(--dd-accent-strong);
+}
+
+@keyframes dd-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 :where(.ds-developer-docs) :where(.ds-tag) {
@@ -168,6 +281,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.ds-developer-docs) * { transition-duration: 0.01ms !important; }
+  :where(.ds-developer-docs) * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  :where(.ds-developer-docs) :where(.ds-disclosure > *) { transform: none !important; }
 }
 

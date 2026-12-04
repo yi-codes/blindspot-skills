@@ -145,6 +145,7 @@ const samples = [
   ["neumorphism", "preview/neumorphism.html"],
   ["codex-workbench", "preview/codex-workbench-states.html"],
   ["enterprise-data", "preview/enterprise-data-states.html"],
+  ["developer-docs", "preview/developer-docs-states.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
   ["gallery-matrix", "preview/gallery-matrix.html"],
   ["conversation-stream", "preview/conversation-stream.html"],
