@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="首次引导型骨架的真实 token 渲染预览，使用 Neumorphism 新拟态风格。">
+  <title>Onboarding First Run · Design Library Preview</title>
+  <link rel="stylesheet" href="_frame.css">
+  <link rel="stylesheet" href="../styles/neumorphism/tokens.css">
+  <style>
+    /* 结构层的视觉默认值让位给风格 token，见 compositions/onboarding-first-run.md「与风格的咬合」 */
+    [hidden] { display: none !important; }
+
+    :where(.ds-neumorphism) .frame-onboarding { max-width: var(--ne-page); }
+    :where(.ds-neumorphism) .frame-nav {
+      border-bottom: 0;
+      gap: var(--ne-space-md);
+      padding-bottom: var(--ne-space-lg);
+    }
+    :where(.ds-neumorphism) .frame-nav strong {
+      font-size: var(--ne-text-label);
+      font-weight: var(--ne-weight-bold);
+      letter-spacing: var(--ne-tracking-label);
+    }
+    :where(.ds-neumorphism) .frame-nav span {
+      opacity: 1;
+      color: var(--ne-ink-faint);
+      font-size: var(--ne-text-micro);
+    }
+
+    :where(.ds-neumorphism) .frame-onboarding-shell {
+      min-height: 0;
+      padding: var(--ne-space-xxl) 0 var(--ne-section);
+    }
+
+    /* 第 5 层：主题专属的非交互 SVG。光源固定左上，色值全走 token。 */
+    .onboard-art {
+      padding: var(--ne-space-xxl);
+      border-radius: var(--ne-radius-card);
+      background: var(--ne-surface);
+      box-shadow: var(--ne-e2);
+    }
+    .onboard-art :where(svg) {
+      width: 100%;
+      max-width: 22rem;
+      height: auto;
+      border-radius: 0;
+    }
+    .onboard-art .art-dish { fill: var(--ne-surface-alt); }
+    .onboard-art .art-card { fill: var(--ne-surface); }
+    .onboard-art .art-line { stroke: var(--ne-shadow-dark); }
+    .onboard-art .art-accent { fill: var(--ne-primary); }
+
+    :where(.ds-neumorphism) .frame-onboarding-status {
+      margin-bottom: var(--ne-space-md);
+      color: var(--ne-ink-muted);
+      font-size: var(--ne-text-micro);
+      letter-spacing: var(--ne-tracking-micro);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ne-accent);
+      box-shadow: var(--ne-e1);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-title {
+      margin-bottom: var(--ne-space-md);
+      font-size: var(--ne-text-display);
+      line-height: var(--ne-leading-display);
+      letter-spacing: var(--ne-tracking-display);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-body {
+      max-width: var(--ne-measure);
+      color: var(--ne-ink-muted);
+      font-size: var(--ne-text-body);
+      line-height: var(--ne-leading-body);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-actions {
+      gap: var(--ne-space-md);
+      margin-top: var(--ne-space-xl);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-actions a {
+      color: var(--ne-primary);
+      font-size: var(--ne-text-label);
+      text-decoration-thickness: 2px;
+      text-underline-offset: var(--ne-space-xs);
+    }
+
+    .start-panel {
+      margin-top: var(--ne-space-xl);
+      padding: var(--ne-space-xl);
+      border-radius: var(--ne-radius-card);
+      background: var(--ne-surface-alt);
+      box-shadow: var(--ne-e3);
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ne-space-md);
+      margin-bottom: var(--ne-space-lg);
+    }
+    .panel-head h2 {
+      margin: 0;
+      margin-right: auto;
+      font-size: var(--ne-text-subheading);
+      line-height: var(--ne-leading-subheading);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-checklist {
+      gap: var(--ne-space-md);
+      margin: 0;
+    }
+    :where(.ds-neumorphism) .frame-onboarding-step-mark {
+      background: var(--ne-surface);
+      color: var(--ne-primary);
+      font-size: var(--ne-text-micro);
+      box-shadow: var(--ne-e1);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-step-body h3 {
+      margin: 0;
+      color: var(--ne-ink);
+      font-size: var(--ne-text-body);
+      line-height: var(--ne-leading-body);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-step-body p {
+      margin: 0;
+      color: var(--ne-ink-muted);
+      font-size: var(--ne-text-label);
+      line-height: var(--ne-leading-label);
+    }
+
+    /* 状态分岔区：同一时刻只出现一种；这里并排展示规范，不是真实页面形态。 */
+    .state-card {
+      padding: var(--ne-space-xl);
+      border-radius: var(--ne-radius-card);
+      background: var(--ne-surface);
+      box-shadow: var(--ne-e2);
+    }
+    .state-card h2 {
+      margin-bottom: var(--ne-space-lg);
+      font-size: var(--ne-text-subheading);
+      line-height: var(--ne-leading-subheading);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-empty {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    :where(.ds-neumorphism) .frame-onboarding-empty .frame-onboarding-visual :where(svg) {
+      max-width: 7rem;
+      margin: 0 0 var(--ne-space-lg);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-empty .frame-onboarding-title {
+      font-size: var(--ne-text-body);
+      line-height: var(--ne-leading-body);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-empty p {
+      margin: 0;
+      color: var(--ne-ink-muted);
+      font-size: var(--ne-text-label);
+    }
+    .empty-art .art-dish { fill: var(--ne-surface-alt); }
+    .empty-art .art-line { stroke: var(--ne-shadow-dark); }
+    :where(.ds-neumorphism) .frame-onboarding-error {
+      margin-bottom: var(--ne-space-lg);
+      border-radius: var(--ne-radius-md);
+      background: var(--ne-surface-alt);
+      box-shadow: var(--ne-e3);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-error strong {
+      font-size: var(--ne-text-label);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-error p {
+      margin-bottom: 0;
+      color: var(--ne-ink-muted);
+      font-size: var(--ne-text-label);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-error a {
+      color: var(--ne-primary);
+    }
+    :where(.ds-neumorphism) .frame-onboarding-loading {
+      padding: 0;
+    }
+    :where(.ds-neumorphism) .frame-onboarding-skeleton {
+      color: var(--ne-ink-faint);
+    }
+    .state-caption {
+      margin: var(--ne-space-lg) 0 0;
+      color: var(--ne-ink-faint);
+      font-size: var(--ne-text-micro);
+      line-height: var(--ne-leading-micro);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-neumorphism preview-root">
+
+    <nav class="frame-nav">
+      <strong>项目工作台</strong>
+      <span>首次引导型骨架 · Neumorphism 风格</span>
+    </nav>
+
+    <main class="frame-onboarding">
+      <section class="frame-onboarding-shell" aria-labelledby="onboarding-title">
+        <div class="frame-onboarding-visual onboard-art">
+          <svg viewBox="0 0 320 320" role="img" aria-label="空工作区里的一张待建项目卡">
+            <circle class="art-dish" cx="160" cy="160" r="132"></circle>
+            <rect class="art-card" x="72" y="72" width="176" height="176" rx="24"></rect>
+            <path class="art-line" d="M104 116h112M104 146h84M104 176h96M104 206h60" fill="none" stroke-width="4" stroke-linecap="round"></path>
+            <circle class="art-accent" cx="212" cy="206" r="14"></circle>
+            <path class="art-line" d="M206 206l4 4 8-9" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <div class="frame-onboarding-block">
+          <p class="frame-onboarding-status"><span class="status-dot" aria-hidden="true"></span> 工作区已就绪 · 还没有项目</p>
+          <h1 class="frame-onboarding-title" id="onboarding-title">从第一个项目开始</h1>
+          <p class="frame-onboarding-body">这里会放你的项目、进度和素材。先建一个项目，几分钟后就能看到完整工作台；不想现在设置，也可以先看看示例。</p>
+
+          <div class="frame-onboarding-actions">
+            <button type="button" class="ds-btn">建立第一个项目</button>
+            <a href="#states">查看示例项目 →</a>
+          </div>
+
+          <div class="start-panel" aria-labelledby="start-heading">
+            <div class="panel-head">
+              <h2 id="start-heading">三步就能看到效果</h2>
+              <span class="ds-tag">可跳过</span>
+            </div>
+            <ol class="frame-onboarding-checklist">
+              <li class="frame-onboarding-step">
+                <span class="frame-onboarding-step-mark" aria-hidden="true">1</span>
+                <div class="frame-onboarding-step-body">
+                  <h3>建一个项目</h3>
+                  <p>工作区从一张空卡片变成可编辑的任务板。</p>
+                </div>
+              </li>
+              <li class="frame-onboarding-step">
+                <span class="frame-onboarding-step-mark" aria-hidden="true">2</span>
+                <div class="frame-onboarding-step-body">
+                  <h3>添加三条任务</h3>
+                  <p>进度条与最近动态会自己填起来。</p>
+                </div>
+              </li>
+              <li class="frame-onboarding-step">
+                <span class="frame-onboarding-step-mark" aria-hidden="true">3</span>
+                <div class="frame-onboarding-step-body">
+                  <h3>邀请一位协作者</h3>
+                  <p>能看到评论与分工，才知道这里能一起做事。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="frame-onboarding-state-grid" id="states" aria-label="空态与错误态示例">
+      <div class="state-card">
+        <h2>空搜索结果</h2>
+        <div class="frame-onboarding-inline">
+          <div class="frame-onboarding-empty">
+            <div class="frame-onboarding-visual empty-art">
+              <svg viewBox="0 0 96 96" role="img" aria-label="空结果图标">
+                <circle class="art-dish" cx="48" cy="48" r="42"></circle>
+                <circle class="art-line" cx="43" cy="43" r="17" fill="none" stroke-width="4"></circle>
+                <path class="art-line" d="M56 56l14 14" fill="none" stroke-width="4" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <h3 class="frame-onboarding-title">No results found</h3>
+            <p>Edit your search and try again.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-card">
+        <h2>错误态与加载中</h2>
+        <div class="frame-onboarding-error" role="alert">
+          <strong>还没有权限查看这个工作区</strong>
+          <p>向管理员申请「项目成员」权限即可打开；<a href="#states">查看申请方式</a>。</p>
+        </div>
+        <div class="frame-onboarding-loading" aria-busy="true">
+          <div class="frame-onboarding-skeleton frame-onboarding-skeleton--title"></div>
+          <div class="frame-onboarding-skeleton"></div>
+          <div class="frame-onboarding-skeleton frame-onboarding-skeleton--short"></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="state-caption">同一时刻只出现一种状态：加载中走骨架条，完成后无数据才判空；错误态用普通语言给恢复入口。</p>
+
+  </div>
+</body>
+</html>

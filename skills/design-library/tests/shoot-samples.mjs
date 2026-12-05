@@ -150,6 +150,7 @@ const samples = [
   ["gallery-matrix", "preview/gallery-matrix.html"],
   ["conversation-stream", "preview/conversation-stream.html"],
   ["process-timeline", "preview/process-timeline.html"],
+  ["onboarding-first-run", "preview/onboarding-first-run.html"],
   ["newsprint-grid", "preview/newsprint-grid.html"],
   ["riso-zine", "preview/riso-zine.html"],
   ["sketch-notes", "preview/sketch-notes.html"],

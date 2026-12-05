@@ -860,3 +860,165 @@ time {
   }
 }
 
+/* 首次引导与空态：内容块左对齐、整组在空区里居中；主分隔是留白。
+   结构层不画栏线、不画步骤连线；材质与阴影只由风格 token 承担。 */
+:where(.frame-onboarding) { --frame-sep: none; --frame-sep-gap: 2rem; }
+.frame-onboarding {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+.frame-onboarding-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  min-height: calc(100dvh - 8rem);
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+.frame-onboarding-visual {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.frame-onboarding-visual :where(img, svg) {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 1 / 1;
+}
+.frame-onboarding-block {
+  min-width: 0;
+  max-width: 34rem;
+}
+.frame-onboarding-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+}
+.frame-onboarding-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.frame-onboarding-body {
+  margin: 0;
+  max-width: 32rem;
+}
+.frame-onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.frame-onboarding-checklist {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.frame-onboarding-step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+.frame-onboarding-step-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.frame-onboarding-step-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.frame-onboarding-step-body p {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+}
+.frame-onboarding-empty {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 10vw, 6rem) 0;
+  text-align: left;
+}
+.frame-onboarding-empty .frame-onboarding-visual :where(img, svg) {
+  max-width: 12rem;
+  margin-bottom: 1.5rem;
+}
+.frame-onboarding-inline {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+.frame-onboarding-error {
+  margin-bottom: 1rem;
+  padding: 0.875rem 1rem;
+}
+.frame-onboarding-error p {
+  margin: 0.25rem 0 0;
+}
+.frame-onboarding-loading {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+}
+.frame-onboarding-skeleton {
+  height: 0.875rem;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.12;
+}
+.frame-onboarding-skeleton--title {
+  width: 40%;
+  height: 1.5rem;
+}
+.frame-onboarding-skeleton--short {
+  width: 62%;
+}
+.frame-onboarding-state-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: 2rem;
+}
+
+@media (max-width: 64rem) {
+  .frame-onboarding-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-height: 0;
+  }
+  .frame-onboarding-visual :where(img, svg) {
+    max-width: 20rem;
+  }
+  .frame-onboarding-block {
+    max-width: none;
+  }
+  .frame-onboarding-state-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 48rem) {
+  .frame-onboarding-step {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+  }
+  .frame-onboarding-step-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .frame-onboarding-actions a,
+  .frame-onboarding-actions button {
+    width: 100%;
+  }
+}
+
