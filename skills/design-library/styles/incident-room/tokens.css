@@ -46,8 +46,11 @@
   --ir-radius-panel: 8px;
   --ir-border: 1px solid var(--ir-line);
   --ir-shadow: 0 18px 48px rgba(8, 5, 3, 0.55);
-  --ir-duration: 160ms;
-  --ir-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ir-shadow-e3: inset 0 0 0 1px var(--ir-line-strong), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32);
+  --ir-focus-ring-width: 3px;
+  --ir-duration: 120ms;
+  --ir-duration-base: 200ms;
+  --ir-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :where(.ds-incident-room) {
@@ -91,15 +94,49 @@
   cursor: pointer;
   transition: background var(--ir-duration) var(--ir-ease), border-color var(--ir-duration) var(--ir-ease);
 }
-:where(.ds-incident-room) :where(button, .ds-btn):hover { border-color: var(--ir-line-strong); }
+
+:where(.ds-incident-room) :is(button:hover:not(:disabled), .ds-btn:hover:not(:disabled), .ds-btn.is-hover:not(:disabled)) {
+  border-color: var(--ir-line-strong);
+  background: color-mix(in srgb, var(--ir-raised) 92%, var(--ir-ink));
+}
+
 :where(.ds-incident-room) :where(.ds-btn-primary) {
   border-color: var(--ir-accent);
   background: var(--ir-accent);
   color: var(--ir-canvas);
 }
-:where(.ds-incident-room) :where(button, .ds-btn):focus-visible {
-  outline: 2px solid var(--ir-accent);
+
+:where(.ds-incident-room) :is(.ds-btn-primary:hover:not(:disabled), .ds-btn-primary.is-hover:not(:disabled)) {
+  border-color: var(--ir-accent);
+  background: color-mix(in srgb, var(--ir-accent) 88%, var(--ir-ink));
+  color: var(--ir-canvas);
+}
+
+:where(.ds-incident-room) :is(button:active:not(:disabled), .ds-btn:active:not(:disabled), .ds-btn.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--ir-raised) 84%, var(--ir-ink));
+}
+
+:where(.ds-incident-room) :is(.ds-btn-primary:active:not(:disabled), .ds-btn-primary.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--ir-accent) 76%, var(--ir-ink));
+  color: var(--ir-canvas);
+}
+
+:where(.ds-incident-room) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--ir-focus-ring-width) solid var(--ir-accent);
   outline-offset: 2px;
+}
+
+:where(.ds-incident-room) :where(button:disabled, .ds-btn:disabled) {
+  border-color: var(--ir-line);
+  background: var(--ir-input);
+  color: var(--ir-ink-faint);
+  cursor: not-allowed;
+}
+
+:where(.ds-incident-room) :where(.ds-btn-error) {
+  border-color: var(--ir-danger);
+  background: var(--ir-raised);
+  color: var(--ir-danger);
 }
 
 :where(.ds-incident-room) :where(.ds-card, .ds-panel) {
@@ -108,6 +145,61 @@
   border-radius: var(--ir-radius-panel);
   background: var(--ir-surface);
   color: var(--ir-ink);
+}
+
+:where(.ds-incident-room) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--ir-line-strong);
+  background: var(--ir-raised);
+  box-shadow: var(--ir-shadow-e3);
+  animation: ir-reveal var(--ir-duration) var(--ir-ease) both;
+}
+
+@keyframes ir-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:where(.ds-incident-room) :where(.ds-empty) {
+  padding: var(--ir-space-lg);
+  border: 1px dashed var(--ir-line);
+  border-radius: var(--ir-radius-panel);
+  background: var(--ir-input);
+  color: var(--ir-ink-muted);
+  font-size: var(--ir-text-sm);
+}
+
+:where(.ds-incident-room) :where(.ds-loading) {
+  position: relative;
+  padding: var(--ir-space-lg);
+  color: var(--ir-ink-muted);
+  font-size: var(--ir-text-sm);
+}
+
+:where(.ds-incident-room) :where(.ds-loading)::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--ir-accent-soft);
+  content: "";
+}
+
+:where(.ds-incident-room) :where(.ds-error) {
+  padding: var(--ir-space-lg);
+  border: 1px solid var(--ir-danger);
+  border-radius: var(--ir-radius-panel);
+  background: color-mix(in srgb, var(--ir-danger) 8%, var(--ir-surface));
+  color: var(--ir-ink);
+  font-size: var(--ir-text-sm);
+}
+
+:where(.ds-incident-room) :where(.ds-disclosure) {
+  padding-bottom: var(--ir-space-sm);
+}
+
+:where(.ds-incident-room) :where(.ds-disclosure[open]) > summary {
+  color: var(--ir-accent);
 }
 
 :where(.ds-incident-room) :where(.ds-timeline) {
@@ -132,6 +224,10 @@
   background: var(--ir-accent);
   content: "";
 }
+
+:where(.ds-incident-room) :where(.ds-event[data-severity="ok"])::before { background: var(--ir-ok); }
+:where(.ds-incident-room) :where(.ds-event[data-severity="warning"])::before { background: var(--ir-warning); }
+:where(.ds-incident-room) :where(.ds-event[data-severity="danger"])::before { background: var(--ir-danger); }
 
 :where(.ds-incident-room) :where(.ds-event:last-child) { border-left-color: transparent; }
 :where(.ds-incident-room) :where(.ds-event time) {
@@ -165,6 +261,7 @@
 @media (prefers-reduced-motion: reduce) {
   :where(.ds-incident-room) * {
     transition-duration: 0.01ms !important;
+    animation: none !important;
+    transform: none !important;
   }
 }
-
