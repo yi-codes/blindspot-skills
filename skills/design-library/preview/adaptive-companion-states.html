@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Adaptive Companion 的状态与表现层样本。">
+  <title>Adaptive Companion · 状态样本</title>
+  <link rel="stylesheet" href="../styles/adaptive-companion/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-adaptive-companion.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(74rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--ac2-space-section) 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ac2-space-xl);
+    }
+    .spec-cell {
+      padding: var(--ac2-space-xl);
+      border: var(--ac2-border);
+      border-radius: var(--ac2-radius-panel);
+      background: var(--ac2-surface);
+    }
+    .spec-cell > h2 {
+      margin: 0 0 var(--ac2-space-sm);
+      font-size: var(--ac2-text-lg);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--ac2-space-md);
+      color: var(--ac2-ink-muted);
+      font-size: var(--ac2-text-sm);
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ac2-space-sm);
+      align-items: center;
+    }
+    .spec-caption {
+      margin: var(--ac2-space-md) 0 0 !important;
+      color: var(--ac2-ink-faint) !important;
+      font-size: var(--ac2-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--ac2-space-md); }
+    .spec-nav {
+      display: flex;
+      gap: var(--ac2-space-xl);
+      min-height: 44px;
+      align-items: flex-start;
+      padding-top: var(--ac2-space-sm);
+      border-top: var(--ac2-border);
+    }
+    .spec-nav a { text-decoration: none; }
+    .spec-drawing {
+      width: 10rem;
+      height: 3rem;
+      margin-bottom: var(--ac2-space-md);
+    }
+    .spec-image { max-width: 16rem; }
+    .spec-wide { grid-column: 1 / -1; }
+    .spec-dark {
+      padding: var(--ac2-space-xl);
+      border: 1px solid var(--ac2-dark-line);
+      border-radius: var(--ac2-radius-panel);
+    }
+    .spec-dark-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ac2-space-xl);
+    }
+    @media (max-width: 48rem) {
+      .spec-grid, .spec-dark-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-adaptive-companion preview-root">
+    <main class="spec">
+      <h1>Adaptive Companion · 状态样本</h1>
+      <p>同一套 token 下的触控六态、抽屉抬升、空加载错态与深浅主题。主分隔只用 border，光源固定在左上。</p>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>默认、悬停、焦点、按下、禁用与错误操作</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn">确认行程</button>
+            <button type="button" class="ds-btn is-hover">确认行程</button>
+            <button type="button" class="ds-btn is-focus-visible">确认行程</button>
+            <button type="button" class="ds-btn is-active">确认行程</button>
+            <button type="button" class="ds-btn" disabled>等待同步</button>
+            <button type="button" class="ds-btn ds-btn-error">取消行程</button>
+          </div>
+          <p class="spec-caption">状态钩子只用于复现，真实交互走同一组 hover、focus-visible 与 active 规则。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>只有底部抽屉抬升，其余状态保持贴面。</p>
+          <div class="ds-panel" data-elevated="true">底部抽屉：顶高光加 12px 偏移阴影，细亮边收口。</div>
+          <div class="ds-empty">今天没有待确认事项，可以在任务页查看已归档内容。</div>
+          <div class="ds-loading">正在同步最近一条笔记。</div>
+          <div class="ds-error">同步失败：网络不可用，稍后可重试。</div>
+        </section>
+
+        <section class="spec-cell spec-wide">
+          <h2>深色主题</h2>
+          <p>浮面换 dark-soft，边线换 dark-line，语义色由既有 danger 混 dark-ink 提亮。</p>
+          <div class="ds-adaptive-companion spec-dark" id="sample-main" data-theme="dark">
+            <div class="spec-dark-grid">
+              <div>
+                <div class="spec-row">
+                  <button type="button" class="ds-btn">确认行程</button>
+                  <button type="button" class="ds-btn is-hover">确认行程</button>
+                  <button type="button" class="ds-btn is-focus-visible">确认行程</button>
+                  <button type="button" class="ds-btn" disabled>等待同步</button>
+                  <button type="button" class="ds-btn ds-btn-error">取消行程</button>
+                </div>
+                <p class="spec-caption">深色下焦点环仍是 3px 既有强调色，不被圆角裁切。</p>
+              </div>
+              <div class="spec-stacked">
+                <div class="ds-panel" data-elevated="true">深色抽屉：dark-soft 提亮一档，dark-line 细描边。</div>
+                <div class="ds-empty">没有待同步的笔记。</div>
+                <div class="ds-error">同步失败：请检查网络后重试。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>导航与展开</h2>
+          <p>当前项用文字加形状双重状态，抽屉只做 8px 上移。</p>
+          <nav class="spec-nav" aria-label="样本导航">
+            <a href="#sample-main" class="ds-nav-current">今天</a>
+            <a href="#sample-main">任务</a>
+            <a href="#sample-main">笔记</a>
+          </nav>
+          <details class="ds-disclosure" open>
+            <summary>展开详细设置</summary>
+            <p>先显示摘要和一个主操作，详细项再渐进展开。</p>
+          </details>
+        </section>
+
+        <section class="spec-cell">
+          <h2>媒体降级</h2>
+          <p>单色线稿画状态，图片未加载时保留 16:9 占位。</p>
+          <svg class="ds-drawing" viewBox="0 0 160 48" role="img" aria-label="进度线稿示意">
+            <rect x="1" y="17" width="158" height="14" rx="4"></rect>
+            <path d="M12 24 L58 24 M58 24 L104 24 M104 24 L148 24"></path>
+          </svg>
+          <div class="ds-image-placeholder spec-image">行程图未加载 · 保留 16:9 占位与来源说明</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

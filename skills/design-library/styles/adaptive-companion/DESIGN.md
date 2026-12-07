@@ -86,16 +86,53 @@ spacing:
   page: 48px
 
 components:
-  panel:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: 20px
-  action:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.surface}"
-    rounded: "{rounded.control}"
-    padding: 11px 16px
+  panel.backgroundColor: "{colors.surface}"
+  panel.textColor: "{colors.ink}"
+  panel.rounded: "{rounded.panel}"
+  panel.padding: "{spacing.xl}"
+  panel.derived: "推导：面板沿用 surface / ink 与 20px 圆角，内边距收到既有 spacing.xl，跨设备保持同一档"
+  panel-elevated.backgroundColor: "{colors.raised}"
+  panel-elevated.borderColor: "{colors.line-strong}"
+  panel-elevated.shadow: "{elevation.e3}"
+  panel-elevated.topHighlight: "{elevation.topHighlight}"
+  panel-elevated.derived: "推导：只有底部抽屉与浮层抬升，e3 的 12px 偏移阴影固定左上光源；贴面卡片始终不加阴影"
+  panel-empty.backgroundColor: "{colors.surface-soft}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.borderColor: "{colors.line}"
+  panel-empty.derived: "推导：空态退到 surface-soft 与 1px line，不放装饰插画；指引文字用 ink-muted"
+  panel-loading.barColor: "{colors.accent-soft}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：静态 2px 进度线用 accent-soft，不用旋转图标，也不把加载中报成空结果"
+  panel-error.backgroundColor: "color-mix(in srgb, {colors.danger} 8%, {colors.surface})"
+  panel-error.borderColor: "{colors.danger}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.derived: "推导：danger 只按 8% 混入表面并做 1px 边界，正文仍是 ink，避免整块泛红"
+  action.backgroundColor: "{colors.accent}"
+  action.textColor: "{colors.surface}"
+  action.rounded: "{rounded.control}"
+  action.padding: "{spacing.md} {spacing.lg}"
+  action.minHeight: 44px
+  action-hover.backgroundColor: "color-mix(in srgb, {colors.accent} 88%, {colors.ink})"
+  action-hover.derived: "推导：accent 混 12% ink 压暗一档；触控 hover 不靠位移表达"
+  action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
+  action-active.derived: "推导：按下比 hover 再暗一档，并给 1px 下移作为拇指即时反馈"
+  action-focus-visible.outlineColor: "{colors.accent}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：3px 焦点环 + 2px offset 沿用既有 accent，圆角外不被裁切"
+  action-disabled.backgroundColor: "{colors.surface-soft}"
+  action-disabled.textColor: "{colors.ink-faint}"
+  action-disabled.borderColor: "{colors.line}"
+  action-disabled.derived: "推导：禁用态退到 surface-soft 与 ink-faint，去掉 accent 强调"
+  action-error.borderColor: "{colors.danger}"
+  action-error.textColor: "{colors.danger}"
+  action-error.derived: "推导：错误操作只给 danger 描边与文字，不铺满底色遮住当前任务"
+  nav-current.textColor: "{colors.accent}"
+  nav-current.markerColor: "{colors.accent}"
+  nav-current.derived: "推导：当前目的地文字与 2px 形状标记同时变化，不只靠颜色表达状态"
+  drawer-open.transition: "{motion.durationFast}"
+  drawer-open.offset: "{spacing.sm}"
+  drawer-open.derived: "推导：抽屉展开只走 8px 上移与透明度，原点在底部；文字不缩放，保证触控可读性"
 
 elevation:
   lightSource: top-left
@@ -107,24 +144,34 @@ elevation:
   borderLight: "{colors.line}"
   borderDark: "{colors.line-strong}"
   separator: border
+  darkStep: "{colors.dark-soft}"
+  darkBorder: "{colors.dark-line}"
+  darkShadow: "0 12px 32px rgba(23,29,33,0.32)"
+  derived: "推导：深色主题把 raised 换成 dark-soft、line 换成 dark-line，投影 RGB 取自 dark-canvas；e3 只给底部抽屉，顶高光保持左上光源"
 media:
   logoType: combo
-  logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
+  logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px，深色主题换 {colors.dark-ink}"
   imageRadius: "{rounded.panel}"
   imageRatio: "16:9"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  darkBackground: "纯色 {colors.dark-canvas}，无纹理、无氛围渐变；深色下浮面换 {colors.dark-soft}、边线换 {colors.dark-line}"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
+  drawingRule: "只用内联 SVG 1.6px 单色线稿画进度与状态图形，颜色取 {colors.ink-muted}；不画正文与按钮，与触控目标同页时统一为线稿语言"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface-soft} 底，并在占位内写一行图片来源，不显示碎图标"
 motion:
   easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   durationFast: 120ms
   durationBase: 200ms
   hover: "背景升一档明度，位移 0；有阴影时抬高一级"
   focusRing: "3px solid {colors.accent}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
+  focusRingWidth: 3px
+  openTransition: "opacity 0→1 与 translateY {spacing.sm}→0，transform-origin bottom，{motion.durationFast}；抽屉从底部升起，文字不缩放"
+  loading: "静态 2px 进度线，不使用旋转图标"
   reducedMotion: "全部过渡降到 1ms，去掉位移"
   dragUsesSpring: true
+  derived: "推导：曲线与快慢档沿用既有声明并与 tokens.css 对齐；8px 位移来自 {spacing.sm}，展开只滚出内容不做 scaleY 缩放"
 ---
 ## Overview
 
@@ -162,13 +209,34 @@ motion:
 
 面板 20px、控件 10px、标签 4px，药丸只用于导航状态和极短标签。同一嵌套层级只使用一种圆角。
 
+## Material & Elevation
+
+光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
+`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
+浅色上靠带方向偏移的接触投影；深色上靠 `{elevation.darkStep}` 提亮一档与 `{elevation.darkBorder}` 细描边，高光是 `{elevation.topHighlight}`，深色抽屉投影是 `{elevation.darkShadow}`——不做居中发光。
+主分隔手段是 `{elevation.separator}`，其余只做辅助。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`；未加载时按 `{media.imageLoading}` 降级。
+背景：浅色用 `{media.background}`；深色用 `{media.darkBackground}`。
+图标：`{media.iconRule}`。线稿：`{media.drawingRule}`。空态：`{media.emptyState}`。
+只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，面板另有空 / 加载 / 错态。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
+
 ## Components
 
-- 主面板：使用 `{components.panel}`
-- 主操作：使用 `{components.action}`，触控高度至少 44px
-- 底部栏：3–5 个目的地，当前项使用文字和形状双重状态
-- 底部抽屉：先显示摘要和一个主操作，详细设置渐进展开
-- 空态：说明下一步能做什么，不给装饰性插图
+- 主面板与主操作的状态取值见 `components.panel.*` / `components.action.*`；触控高度至少 44px，焦点环 3px
+- 底部栏：3–5 个目的地，当前项按 `components.nav-current.*` 同时改文字与形状标记
+- 底部抽屉：先显示摘要和一个主操作，详细设置按 `components.drawer-open.*` 渐进展开；只有抽屉使用 `components.panel-elevated.*`
+- 空 / 加载 / 错态分别按 `components.panel-empty.*` / `components.panel-loading.*` / `components.panel-error.*` 挂载，不互相替代
 
 ## Do's and Don'ts
 
@@ -207,25 +275,3 @@ motion:
 ## Known Gaps
 
 未覆盖原生手势冲突、平板分屏的手写笔输入和复杂离线同步。桌面端仍需使用同一 token，不另造一套主题。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。

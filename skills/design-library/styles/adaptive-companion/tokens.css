@@ -19,7 +19,8 @@
   --ac2-accent-soft: #DCEAF0;
   --ac2-ok: #3F8068;
   --ac2-warning: #9A6B2A;
-  --ac2-danger: #A64C47;
+  --ac2-danger-source: #A64C47;
+  --ac2-danger: var(--ac2-danger-source);
   --ac2-dark-canvas: #171D21;
   --ac2-dark-surface: #20282C;
   --ac2-dark-soft: #293338;
@@ -52,9 +53,13 @@
   --ac2-radius-panel: 20px;
   --ac2-radius-pill: 9999px;
   --ac2-border: 1px solid var(--ac2-line);
-  --ac2-shadow: 0 18px 48px rgba(24, 34, 38, 0.16);
-  --ac2-duration: 180ms;
-  --ac2-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ac2-shadow-e3: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --ac2-shadow-dark-e3: 0 12px 32px rgba(23, 29, 33, 0.32);
+  --ac2-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --ac2-focus-ring-width: 3px;
+  --ac2-duration: 120ms;
+  --ac2-duration-base: 200ms;
+  --ac2-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 :where(.ds-adaptive-companion[data-theme="dark"]) {
@@ -70,6 +75,8 @@
   --ac2-accent: var(--ac2-dark-accent);
   --ac2-accent-strong: var(--ac2-dark-accent);
   --ac2-accent-soft: var(--ac2-dark-soft);
+  --ac2-danger: color-mix(in srgb, var(--ac2-danger-source) 70%, var(--ac2-dark-ink));
+  --ac2-shadow-e3: var(--ac2-shadow-dark-e3);
 }
 
 :where(.ds-adaptive-companion) {
@@ -100,7 +107,7 @@
 :where(.ds-adaptive-companion) :where(button, .ds-btn) {
   min-height: 44px;
   padding: var(--ac2-space-md) var(--ac2-space-lg);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--ac2-radius-control);
   background: var(--ac2-accent);
   color: var(--ac2-surface);
@@ -108,14 +115,33 @@
   font-size: var(--ac2-text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background var(--ac2-duration) var(--ac2-ease), transform var(--ac2-duration) var(--ac2-ease);
+  transition: background var(--ac2-duration) var(--ac2-ease),
+              border-color var(--ac2-duration) var(--ac2-ease),
+              transform var(--ac2-duration) var(--ac2-ease);
 }
-:where(.ds-adaptive-companion) :where(button, .ds-btn):hover { background: var(--ac2-accent-strong); }
-:where(.ds-adaptive-companion) :where(button, .ds-btn):active { transform: translateY(1px); }
-:where(.ds-adaptive-companion) :where(button, .ds-btn):focus-visible {
-  outline: 2px solid var(--ac2-accent);
-  outline-offset: 3px;
+:where(.ds-adaptive-companion) :is(button:hover:not(:disabled), .ds-btn:hover:not(:disabled), .ds-btn.is-hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--ac2-accent) 88%, var(--ac2-ink));
 }
+:where(.ds-adaptive-companion) :is(button:active:not(:disabled), .ds-btn:active:not(:disabled), .ds-btn.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--ac2-accent) 76%, var(--ac2-ink));
+  transform: translateY(1px);
+}
+:where(.ds-adaptive-companion) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--ac2-focus-ring-width) solid var(--ac2-accent);
+  outline-offset: 2px;
+}
+:where(.ds-adaptive-companion) :where(button:disabled, .ds-btn:disabled) {
+  border-color: var(--ac2-line);
+  background: var(--ac2-surface-soft);
+  color: var(--ac2-ink-faint);
+  cursor: not-allowed;
+}
+:where(.ds-adaptive-companion) :where(.ds-btn-error) {
+  border-color: var(--ac2-danger);
+  background: var(--ac2-surface);
+  color: var(--ac2-danger);
+}
+:where(.ds-adaptive-companion) [hidden] { display: none !important; }
 
 :where(.ds-adaptive-companion) :where(.ds-card, .ds-panel) {
   padding: var(--ac2-space-xl);
@@ -145,7 +171,93 @@
   font-size: var(--ac2-text-xs);
 }
 
+:where(.ds-adaptive-companion) :where(.ds-panel[data-elevated="true"]) {
+  border-color: var(--ac2-line-strong);
+  background: var(--ac2-raised);
+  box-shadow: var(--ac2-top-highlight), var(--ac2-shadow-e3);
+  animation: ac2-drawer-open var(--ac2-duration) var(--ac2-ease) both;
+}
+
+@keyframes ac2-drawer-open {
+  from { opacity: 0; transform: translateY(var(--ac2-space-sm)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:where(.ds-adaptive-companion) :where(.ds-empty) {
+  padding: var(--ac2-space-lg);
+  border: 1px dashed var(--ac2-line);
+  border-radius: var(--ac2-radius-panel);
+  background: var(--ac2-surface-soft);
+  color: var(--ac2-ink-muted);
+  font-size: var(--ac2-text-sm);
+}
+
+:where(.ds-adaptive-companion) :where(.ds-loading) {
+  position: relative;
+  padding: var(--ac2-space-lg);
+  color: var(--ac2-ink-muted);
+  font-size: var(--ac2-text-sm);
+}
+
+:where(.ds-adaptive-companion) :where(.ds-loading)::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--ac2-accent-soft);
+  content: "";
+}
+
+:where(.ds-adaptive-companion) :where(.ds-error) {
+  padding: var(--ac2-space-lg);
+  border: 1px solid var(--ac2-danger);
+  border-radius: var(--ac2-radius-panel);
+  background: color-mix(in srgb, var(--ac2-danger-source) 8%, var(--ac2-surface));
+  color: var(--ac2-ink);
+  font-size: var(--ac2-text-sm);
+}
+
+:where(.ds-adaptive-companion) :where(.ds-disclosure) { padding-bottom: var(--ac2-space-sm); }
+:where(.ds-adaptive-companion) :where(.ds-disclosure) > summary {
+  min-height: 44px;
+  cursor: pointer;
+}
+:where(.ds-adaptive-companion) :where(.ds-disclosure[open]) > summary { color: var(--ac2-accent); }
+
+:where(.ds-adaptive-companion) :where(.ds-nav-current) { color: var(--ac2-accent); }
+:where(.ds-adaptive-companion) :where(.ds-nav-current)::after {
+  display: block;
+  width: var(--ac2-space-lg);
+  height: 2px;
+  margin-top: var(--ac2-space-xs);
+  background: var(--ac2-accent);
+  content: "";
+}
+
+:where(.ds-adaptive-companion) :where(.ds-drawing) {
+  display: block;
+  fill: none;
+  stroke: var(--ac2-ink-muted);
+  stroke-width: 1.6;
+}
+
+:where(.ds-adaptive-companion) :where(.ds-image-placeholder) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: var(--ac2-border);
+  border-radius: var(--ac2-radius-panel);
+  background: var(--ac2-surface-soft);
+  color: var(--ac2-ink-muted);
+  font-size: var(--ac2-text-xs);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :where(.ds-adaptive-companion) * { transition-duration: 0.01ms !important; }
+  :where(.ds-adaptive-companion) * {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
