@@ -93,6 +93,10 @@ metadata:
 4. **交互真实可用无坏点**：所有交互元素有清晰的 `:focus-visible`、按压与展开态；避免 `[hidden]` 被 `display` 覆盖等幽灵 Bug；动效支持 `prefers-reduced-motion`。
 5. **眼见为实**：页面交付必须看真实浏览器截图；若改动或新增了本风格库资产（`styles/`），交付前运行 `python3 scripts/designlib.py check`。
 
+这 5 条里，第 3 条有一半是机器查的（紫蓝渐变、默认色板、三列等宽、无光源发光），
+第 4 条的 `:focus-visible` / `prefers-reduced-motion` 有 lint 兜底，第 5 条的"看真图"没有机器替代品。
+**机器只是兜底，不是审美判断**——它挡不住平庸，只挡得住廉价。
+
 ---
 
 ## 常用动作与命令
@@ -116,6 +120,26 @@ python3 scripts/designlib.py build
 python3 scripts/designlib.py check
 ```
 
+### 机器检查层（`check` 跑的全部内容）
+
+`designlib check` 现在是七步。创作模式默认只兜底，所以除了产物层的 4 种廉价套路是 E，
+其余都是 W/I 提示；严谨工程模式用 `--strict` 把 token 纪律升成 E。
+
+```bash
+python3 scripts/lint.py [slug]              # 文档层：六层字段、token 引用、对比度、章节
+python3 scripts/similar.py                  # 库内撞色（Specificity 的机器代理）
+python3 scripts/slop.py <html...>           # 产物层：4 种廉价套路 + 若干提示级痕迹
+python3 scripts/consistency.py <html...>    # 跨页面：token 纪律 / 数值阶 / 多风格混用
+node scripts/overflow.mjs <html...>         # 真实浏览器：375 / 768 / 1280px 横向溢出
+python3 scripts/stress.py <html...>         # 真实数据：长文案 / 长串 / 缺图 / 空列表
+```
+
+后两个要起 headless Chrome，没有 Chrome 时用 `CHROME_PATH` 指定路径。
+`designlib check --skip-browser` 跳过这两步（全量约 2 分钟，跳过后约 1 秒）。
+
+**这些脚本查不到、必须靠看真图的部分**：留白节奏、视觉重心、缺图空态看起来对不对、
+字体是否真的加载、Specificity（`similar.py` 只能查色板撞车）。见 [`docs/REVIEW.md`](docs/REVIEW.md)。
+
 ---
 
 ## 按需加载
@@ -129,3 +153,6 @@ python3 scripts/designlib.py check
 | 选风格原料或生图视觉基调 | [`styles/INDEX.md`](styles/INDEX.md) + 所选风格 `DESIGN.md` / `tokens.css` / `prompt.md` |
 | 做传统 B 端/文档需要标准骨架参考 | [`compositions/INDEX.md`](compositions/INDEX.md) |
 | 把新视觉沉淀进风格库 | [`docs/ADDING-A-STYLE.md`](docs/ADDING-A-STYLE.md) + [`docs/CURATION.md`](docs/CURATION.md) |
+| 想知道机器能查到什么程度 | `principles.md` §11.3 / §11.4 + 本页"机器检查层" |
+| 手机上撑破 / 布局溢出 | 运行 `node scripts/overflow.mjs <页面>` |
+| 怕一上真数据就崩 | 运行 `python3 scripts/stress.py <页面>`，再看 `docs/REVIEW.md` |

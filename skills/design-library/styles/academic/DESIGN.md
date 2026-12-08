@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Academic
 description: >-
   论文体。两端对齐、首行缩进、段间不留空行、标题自动编号、定理带计数器、

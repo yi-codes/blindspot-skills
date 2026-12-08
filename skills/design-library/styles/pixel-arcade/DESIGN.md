@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Pixel Arcade｜像素街机
 description: >-
   面向复古游戏与轻量互动 demo 的 8-bit 界面。4px 阶梯边框、8px 网格、

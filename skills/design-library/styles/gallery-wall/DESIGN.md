@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Gallery Wall｜展陈画廊
 description: >-
   让作品而不是界面成为主角的展陈系统。12 列网格、24px 槽沟、64px 轻字重大标题，

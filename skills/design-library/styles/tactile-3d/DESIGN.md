@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Tactile 3D
 description: >-
   会动的卡片。透视 800px，倾角 12°，弹簧 ω=7.6/ζ=0.82——数值全部来自两个

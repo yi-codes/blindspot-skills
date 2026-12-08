@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Soft Pastel
 description: >-
   低对比柔色界面。浅色是 Latte（灰紫纸 + 墨水紫），深色是 Mocha（暖夜色 +

@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Newsprint Grid｜新闻纸网格
 description: >-
   给真正拥有多条新闻的编辑首页：12 列、细线分栏、衬线标题与无衬线元信息，

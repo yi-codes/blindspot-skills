@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Enterprise Data
 description: >-
   面向真实业务操作的数据界面。表格、筛选、批量动作、权限与审计信息共用一套稳定尺度，

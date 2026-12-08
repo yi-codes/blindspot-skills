@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Developer Docs
 description: >-
   现代产品文档的清晰工作区。浅色正文、稳定的侧栏、可直接执行的代码块和明确的版本状态，

@@ -379,13 +379,14 @@ def command_build(_: argparse.Namespace) -> int:
     return 0
 
 
-def command_check(_: argparse.Namespace) -> int:
+def command_check(args: argparse.Namespace) -> int:
     print("1/4 重建生成物")
     if command_build(argparse.Namespace()) != 0:
         return 1
 
     print("\n2/4 文档层检查")
     run_script("lint.py")
+    run_script("similar.py")
 
     print("3/4 产物层检查")
     preview_files = sorted(str(path) for path in (ROOT / "preview").glob("*.html"))
@@ -395,6 +396,36 @@ def command_check(_: argparse.Namespace) -> int:
     showcase_files = sorted(str(path) for path in (ROOT / "showcase" / "ops-ai-console").glob("*.html"))
     if showcase_files:
         run_script("slop.py", *showcase_files)
+
+    print("\n3.5/4 跨页面一致性（token 纪律 / 数值阶 / 多风格混用）")
+    consistency_files = sorted(str(path) for path in (ROOT / "preview").glob("*.html"))
+    consistency_files += sorted(str(path) for path in (ROOT / "showcase").glob("*.html"))
+    consistency_files += sorted(str(path) for path in (ROOT / "showcase" / "pages").glob("*.html"))
+    if consistency_files:
+        run_script("consistency.py", *consistency_files, "--quiet")
+
+    if not getattr(args, "skip_browser", False):
+        print("\n3.6/4 真实浏览器横向溢出（375 / 768 / 1280px）")
+        overflow_files = sorted(str(path) for path in (ROOT / "preview").glob("*.html"))
+        overflow_files += sorted(str(path) for path in (ROOT / "showcase").glob("*.html"))
+        overflow_files += sorted(str(path) for path in (ROOT / "showcase" / "pages").glob("*.html"))
+        if overflow_files:
+            subprocess.run(["node", str(ROOT / "scripts" / "overflow.mjs"), *overflow_files, "--quiet"],
+                           cwd=ROOT)
+        print("\n3.7/4 真实数据压力测试（长文案 / 长串 / 缺图 / 空列表）")
+        stress_files = sorted(str(path) for path in (ROOT / "preview").glob("*.html"))
+        stress_files += sorted(str(path) for path in (ROOT / "showcase" / "pages").glob("*.html"))
+        if stress_files:
+            # 不让 stress 打断整个 check：压力数据下崩掉是页面自己的问题，
+            # 应该报出来让人修，而不是让整条流水线停摆。
+            stress_result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "stress.py"), *stress_files, "--quiet"],
+                cwd=ROOT)
+            if stress_result.returncode != 0:
+                print("  ! 有页面在压力数据下崩了 —— 见上面的输出。"
+                      "修法通常是给容器加 overflow-wrap: anywhere，别用豁免绕过。")
+    else:
+        print("\n3.6/4 真实浏览器横向溢出 + 3.7/4 压力测试 —— 已跳过（--skip-browser）")
 
     print("4/4 项目自洽与测试")
     problems = validate_catalog()
@@ -441,6 +472,8 @@ def build_parser() -> argparse.ArgumentParser:
     build_parser_cmd.set_defaults(func=command_build)
 
     check_parser = subparsers.add_parser("check", help="运行完整资产库检查")
+    check_parser.add_argument("--skip-browser", action="store_true",
+                              help="跳过真实浏览器溢出检查（每个页面要起一次 Chrome，全量约 50 秒）")
     check_parser.set_defaults(func=command_check)
 
     new_parser = subparsers.add_parser("new", help="创建新风格骨架")

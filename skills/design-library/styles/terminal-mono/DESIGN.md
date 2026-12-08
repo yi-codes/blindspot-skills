@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Terminal Mono
 description: >-
   把命令行搬进正文。深灰蓝画布、等宽为骨架、语义四色只用来标记状态。

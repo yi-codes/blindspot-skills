@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>压力夹具：长文案必崩</title>
+<style>
+  body { margin: 0; }
+  .card { width: 320px; padding: 16px; border: 1px solid #ccc; }
+  /* 故意写死：标题不换行、不截断，长文案一定撑破 */
+  .card h2 { white-space: nowrap; margin: 0 0 8px; font-size: 18px; }
+  @media (max-width: 600px) { .card { padding: 12px; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>短标题</h2>
+  <p>一段正文。</p>
+  <ul><li>一项</li><li>两项</li></ul>
+  <img src="nope.png" alt="图">
+</div>
+</body>
+</html>

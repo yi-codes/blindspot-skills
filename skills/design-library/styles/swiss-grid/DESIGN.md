@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Swiss Grid
 description: >-
   理性的秩序感。纯白画布、无衬线一族到底、只留一个电蓝强调色，

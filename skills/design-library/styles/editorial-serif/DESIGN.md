@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Editorial Serif
 description: >-
   冷灰白纸上的编辑体。标题走衬线、正文走黑体，全系统只有一个赭红强调色，

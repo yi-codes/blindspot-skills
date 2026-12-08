@@ -9,6 +9,10 @@
 import re
 
 
+class FrontMatterError(ValueError):
+    """front matter 的分隔符写坏了。与其静默吞掉字段，不如直接炸。"""
+
+
 # ------------------------------------------------------------------ 切 front matter
 
 def split_front_matter(text):
@@ -16,6 +20,14 @@ def split_front_matter(text):
     if not text.startswith("---"):
         return None, text
     lines = text.split("\n")
+    # 首行必须是**恰好** `---`。写成 `---version: alpha` 时 startswith("---") 仍然成立，
+    # 于是第一行会被整行吞掉、字段静默消失，而没有任何检查会响。
+    # 2026-12-08 之前 31 套风格里有 23 套是这么坏的，`version` 字段全部丢失。
+    if lines[0].strip() != "---":
+        raise FrontMatterError(
+            f"front matter 首行是 {lines[0][:40]!r}，不是单独的 `---`。"
+            f"首行会被整行吞掉，字段静默丢失 —— 在 `---` 后面补一个换行。"
+        )
     end = None
     for i in range(1, len(lines)):
         if lines[i].strip() == "---":

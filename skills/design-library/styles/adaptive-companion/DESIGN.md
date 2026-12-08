@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Adaptive Companion
 description: >-
   跨手机、平板和桌面的陪伴型工作界面。触控目标优先，信息按使用节奏渐进展开，

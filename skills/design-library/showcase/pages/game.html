@@ -9,6 +9,8 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; }
+  /* 长串（URL / 哈希 / 路径 / 邮箱）必须能断行，否则会把整页撑破 */
+  body { overflow-wrap: anywhere; }
   body.ds-tactile-3d { min-height: 100vh; }
   .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 

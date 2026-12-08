@@ -5,7 +5,7 @@
    ============================================================ */
 
 :where(.ds-liquid-glass) {
-  --lg-canvas: #F1F4F7;
+  --lg-canvas: #F3F6F9;
   --lg-canvas-low: #E4E9EF;
   --lg-surface: #FAFBFD;
   --lg-surface-glass: #D9E2EC;
@@ -55,6 +55,9 @@
   --lg-blur: blur(20px) saturate(1.2);
   --lg-duration: 180ms;
   --lg-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* 双环境光晕：冷蓝自右上、青自左下，光源对角固定；参数即复现方式 */
+  --lg-glow-a: radial-gradient(60% 55% at 82% -8%, rgba(131, 168, 207, 0.10), transparent 62%);
+  --lg-glow-b: radial-gradient(48% 45% at 4% 108%, rgba(144, 202, 205, 0.07), transparent 64%);
 }
 
 :where(.ds-liquid-glass[data-theme="dark"]) {

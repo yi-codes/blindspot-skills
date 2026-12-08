@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Liquid Glass
 description: >-
   克制的半透明工作台。近中性纸面上浮着偏实的玻璃面板，只用一个沉静蓝指路；
@@ -14,7 +15,7 @@ register: tool
 status: stable
 
 colors:
-  canvas: "#F1F4F7"
+  canvas: "#F3F6F9"
   canvas-low: "#E4E9EF"
   surface: "#FAFBFD"
   surface-glass: "#D9E2EC"
@@ -101,7 +102,7 @@ media:
   imageRadius: "{rounded.panel}"
   imageRatio: "16:9"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
-  background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  background: "底色 {colors.canvas}，叠双环境光晕：冷蓝 10% 自右上（60%×55% at 82% -8%）、青 7% 自左下（48%×45% at 4% 108%），光源对角固定即参数本身；无纹理"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
 motion:
@@ -120,7 +121,7 @@ motion:
 
 **Key Characteristics**
 
-- 画布 `{colors.canvas}` 是冷灰蓝纸，不使用纯白
+- 画布 `{colors.canvas}` 是冷灰蓝白纸，不使用纯白；双环境光晕提供空气感，透明度不超过 10%
 - 面板以 `{colors.surface}` 为主，半透明只作为传统一层的办法
 - 唯一强调色 `{colors.accent}` 只标记主操作、当前视图和焦点
 - 正文 15px、行高 1.55，信息密集但保持可扫读

@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Civic
 description: >-
   公共服务的界面。纯白纸、近黑墨、一个黄色焦点环，零圆角零阴影。

@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: 夜色舞台
 description: >-
   一盏灯，一圈黑。深度不来自投影，来自**离灯有多远**——四档底色就是四个距离。

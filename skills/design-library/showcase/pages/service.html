@@ -8,6 +8,8 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; }
+  /* 长串（URL / 哈希 / 路径 / 邮箱）必须能断行，否则会把整页撑破 */
+  body { overflow-wrap: anywhere; }
 
   .site-head {
     background: var(--cv-ink);

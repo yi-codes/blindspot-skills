@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Signal Console
 description: >-
   日常运维信号台。先回答哪里不对劲、证据是什么、下一步是否安全，

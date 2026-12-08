@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Neobrutalist
 description: >-
   新粗野。2px 实黑边、4px 零模糊硬阴影、5px 圆角、浅蓝底。

@@ -203,7 +203,11 @@ def patch_style(path, slug):
         body = body.rstrip() + "\n" + SECTIONS
         changed.append("body: +3 sections")
 
-    new_text = "---" + fm + "---" + body
+    # 两个分隔符都要自己带换行。`fm` 既不带前导换行、也不保证有尾随换行：
+    #   写成 "---" + fm + "---"  → 开头变成 `---version: alpha`，第一行被整行吞掉、`version` 静默消失
+    #   写成 "---\n" + fm + "---" → 结尾变成 `dragUsesSpring: false---`，front matter 直接解析不了
+    # 2026-12-08 之前 31 套里有 23 套是前一种坏的。解析器现在会直接报错，但脚本本身也要对。
+    new_text = "---\n" + fm.strip("\n") + "\n---\n" + body.lstrip("\n")
     if new_text != text:
         path.write_text(new_text, encoding="utf-8")
     return "; ".join(changed) or "unchanged"

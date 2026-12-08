@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Deco Ceremony｜装饰艺术典礼
 description: >-
   给精品酒店、晚宴、珠宝与颁奖典礼用的 Art Deco 页面。严格中轴对称、

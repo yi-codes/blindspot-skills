@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Sketch Notes｜手绘笔记
 description: >-
   面向解释、教学和工作坊的纸上草图风格。不规则双描边、20px 笔记字号、

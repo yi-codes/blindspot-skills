@@ -1,4 +1,5 @@
----version: beta
+---
+version: beta
 name: Incident Room
 description: >-
   重大事故响应台。用一条连续时间线把发现、判断、动作、验证和回执串起来，

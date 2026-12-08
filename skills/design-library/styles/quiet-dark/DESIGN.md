@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Quiet Dark
 description: >-
   原生桌面应用的深色界面，附一套同源的浅色。纯灰阶、无彩色相，靠明度差和 8% 白的

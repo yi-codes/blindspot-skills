@@ -1,4 +1,5 @@
----version: alpha
+---
+version: alpha
 name: Riso Zine｜孔版独立志
 description: >-
   用两种专色、1–3px 套印错位和可见纸纹做独立出版物。8 列不对称网格，

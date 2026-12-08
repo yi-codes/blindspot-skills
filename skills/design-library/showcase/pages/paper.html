@@ -11,6 +11,8 @@
     margin: 0;
     background: #E7E7E4;
     font-family: -apple-system, "PingFang SC", system-ui, sans-serif;
+    /* 长串（URL / 哈希 / 路径 / 邮箱）必须能断行，否则会把整页撑破 */
+    overflow-wrap: anywhere;
   }
   .sheet {
     max-width: 1000px;
