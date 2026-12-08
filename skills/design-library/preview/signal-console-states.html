@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Signal Console 的状态与表现层样本。">
+  <title>Signal Console · 状态样本</title>
+  <link rel="stylesheet" href="../styles/signal-console/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-signal-console.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(74rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--sc-space-section) 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sc-space-xl);
+    }
+    .spec-cell {
+      padding: var(--sc-space-xl);
+      border: var(--sc-border);
+      border-radius: var(--sc-radius-panel);
+      background: var(--sc-surface);
+    }
+    .spec-cell > h2 {
+      margin: 0 0 var(--sc-space-sm);
+      font-size: var(--sc-text-lg);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--sc-space-md);
+      color: var(--sc-ink-muted);
+      font-size: var(--sc-text-sm);
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sc-space-sm);
+      align-items: center;
+    }
+    .spec-caption {
+      margin: var(--sc-space-md) 0 0 !important;
+      color: var(--sc-ink-faint) !important;
+      font-size: var(--sc-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--sc-space-md); }
+    .spec-signal {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: var(--sc-space-sm) 0;
+      border-bottom: var(--sc-border);
+      font-size: var(--sc-text-sm);
+    }
+    .spec-signal:last-child { border-bottom: 0; }
+    .spec-signal time {
+      color: var(--sc-ink-muted);
+      font-size: var(--sc-text-xs);
+    }
+    .spec-drawing {
+      display: block;
+      width: 9rem;
+      height: 2.5rem;
+      margin-bottom: var(--sc-space-md);
+      fill: none;
+      stroke: var(--sc-ink-muted);
+      stroke-width: 1.6;
+    }
+    .spec-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      border: var(--sc-border);
+      border-radius: var(--sc-radius-panel);
+      background: var(--sc-input);
+      color: var(--sc-ink-muted);
+      font-size: var(--sc-text-xs);
+    }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-signal-console preview-root">
+    <main class="spec">
+      <h1>信号台 · 状态样本</h1>
+      <p>同一套 token 下的六态、面板挂载、严重度方点与媒体降级。主分隔只用 border，光源固定在左上，只有命令浮层带带偏移的顶高光阴影。</p>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>默认、悬停、焦点、按下、禁用、危险操作</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn ds-btn-primary">批准变更</button>
+            <button type="button" class="ds-btn ds-btn-primary is-hover">批准变更</button>
+            <button type="button" class="ds-btn ds-btn-primary is-focus-visible">批准变更</button>
+            <button type="button" class="ds-btn ds-btn-primary is-active">批准变更</button>
+            <button type="button" class="ds-btn" disabled>等待证据</button>
+            <button type="button" class="ds-btn ds-btn-error">隔离服务</button>
+          </div>
+          <p class="spec-caption">状态钩子只用于复现，真实交互走同一组 hover / focus-visible / active 规则。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>只有命令浮层抬升；空态、加载、错误各有自己的形状。</p>
+          <div class="ds-panel" data-elevated="true">命令浮层：顶高光 + 8px 偏移阴影，亮边收口。</div>
+          <div class="ds-empty">时间窗内没有匹配信号，请放宽过滤条件。</div>
+          <div class="ds-loading">正在拉取最近五分钟的指标。</div>
+          <div class="ds-error">指标查询失败：上游返回 502，请稍后重试。</div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>当前信号与严重度</h2>
+          <p>7px 方点 + 文字双重标记，颜色只作辅助。</p>
+          <div class="ds-signal" data-severity="current">
+            <span><span class="ds-signal-mark"></span>当前信号 · 支付回调延迟升高</span>
+            <time>09:42</time>
+          </div>
+          <div class="ds-signal" data-severity="warning">
+            <span><span class="ds-signal-mark"></span>待观察 · 队列积压未收敛</span>
+            <time>09:38</time>
+          </div>
+          <div class="ds-signal" data-severity="ok">
+            <span><span class="ds-signal-mark"></span>已验证 · 网关错误率回落</span>
+            <time>09:31</time>
+          </div>
+          <div class="ds-signal" data-severity="danger">
+            <span><span class="ds-signal-mark"></span>故障 · 订单写入失败</span>
+            <time>09:12</time>
+          </div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>证据展开与媒体降级</h2>
+          <p>单色线稿画拓扑，截图未加载时保留 16:9 占位。</p>
+          <details class="ds-disclosure" open>
+            <summary>延迟升高的依据</summary>
+            <p>p95 从 180ms 升到 920ms，时间窗五分钟；来源为网关指标。</p>
+          </details>
+          <svg class="spec-drawing" viewBox="0 0 144 40" role="img" aria-label="服务拓扑线稿示意">
+            <rect x="1" y="1" width="142" height="38" rx="2"></rect>
+            <path d="M12 20 L44 20 M44 20 L44 12 L78 12 M44 20 L78 20 M78 28 L132 28"></path>
+          </svg>
+          <div class="spec-photo">截图未加载 · 保留 16:9 占位</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
