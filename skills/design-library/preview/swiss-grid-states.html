@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Swiss Grid 的状态与表现层样本。">
+  <title>Swiss Grid · 状态样本</title>
+  <link rel="stylesheet" href="../styles/swiss-grid/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-swiss-grid.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--sw-space-7) 0 var(--sw-space-8);
+    }
+    .spec-head {
+      border-top: 2px solid var(--sw-line-strong);
+      padding-top: var(--sw-space-4);
+      margin-bottom: var(--sw-space-7);
+    }
+    .spec-head h1 { margin-bottom: var(--sw-space-3); }
+    .spec-head p { color: var(--sw-ink-muted); max-width: var(--sw-measure); }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sw-space-5);
+    }
+    .spec-cell {
+      padding: var(--sw-space-5);
+      border: var(--sw-border);
+      border-radius: var(--sw-radius);
+      background: var(--sw-bg);
+    }
+    .spec-cell > h2 {
+      margin: 0 0 var(--sw-space-2);
+      padding-bottom: var(--sw-space-3);
+      border-bottom: var(--sw-border);
+      font-size: var(--sw-text-lg);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--sw-space-4);
+      color: var(--sw-ink-muted);
+      font-size: var(--sw-text-sm);
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sw-space-3);
+      align-items: center;
+    }
+    .spec-caption {
+      margin: var(--sw-space-4) 0 0 !important;
+      color: var(--sw-ink-faint) !important;
+      font-size: var(--sw-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--sw-space-4); }
+    .spec-stat-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: var(--sw-space-4);
+    }
+    .spec-drawing {
+      display: block;
+      width: 9rem;
+      height: 2.5rem;
+      margin-bottom: var(--sw-space-4);
+      fill: none;
+      stroke: var(--sw-ink-muted);
+      stroke-width: 1.6;
+    }
+    .spec-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 3 / 2;
+      border: var(--sw-border);
+      border-radius: var(--sw-radius);
+      background: var(--sw-surface);
+      color: var(--sw-ink-muted);
+      font-size: var(--sw-text-xs);
+    }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+      .spec-stat-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-swiss-grid preview-root">
+    <main class="spec">
+      <header class="spec-head">
+        <h1>Swiss Grid · 状态样本</h1>
+        <p>同一套 token 下的六态、面板挂载、指标压边与媒体降级。主分隔手段只有一个——1px 边框；光源固定左上，浮层带偏移阴影与顶高光，卡片不上阴影。</p>
+      </header>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>默认、悬停、焦点、按下、禁用、错误</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn">确认发布</button>
+            <button type="button" class="ds-btn is-hover">确认发布</button>
+            <button type="button" class="ds-btn is-focus-visible">确认发布</button>
+            <button type="button" class="ds-btn is-active">确认发布</button>
+            <button type="button" class="ds-btn" disabled>无权限</button>
+            <button type="button" class="ds-btn ds-btn-error">驳回</button>
+          </div>
+          <p class="spec-caption">is-* 钩子只用于复现，真实交互走同一组 hover / focus-visible / active 规则。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>只有下拉与弹层抬升；空态、加载、错误各有自己的形状。</p>
+          <div class="ds-elevated" style="padding: var(--sw-space-5); border-radius: var(--sw-radius);">命令浮层：顶高光 + 12px 偏移阴影，墨线收口。</div>
+          <div class="ds-empty">本筛选条件下没有匹配的数据。</div>
+          <div class="ds-loading">正在拉取最近五分钟的数据。</div>
+          <div class="ds-error">数据查询失败：上游返回 502，请稍后重试。</div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>指标与标签</h2>
+          <p>顶部 2px 墨线压边，数值等宽，标签全大写</p>
+          <div class="spec-stat-row">
+            <div class="ds-stat" style="border-top: 2px solid var(--sw-line-strong); padding-top: var(--sw-space-2);">
+              <div class="ds-stat-value">18,429</div>
+              <div class="ds-stat-label">总请求</div>
+            </div>
+            <div class="ds-stat" style="border-top: 2px solid var(--sw-line-strong); padding-top: var(--sw-space-2);">
+              <div class="ds-stat-value">99.2%</div>
+              <div class="ds-stat-label">可用率</div>
+            </div>
+            <div class="ds-stat" style="border-top: 2px solid var(--sw-line-strong); padding-top: var(--sw-space-2);">
+              <div class="ds-stat-value">142ms</div>
+              <div class="ds-stat-label">P95</div>
+            </div>
+          </div>
+          <div class="spec-row" style="margin-top: var(--sw-space-5);">
+            <span class="ds-tag">已发布</span>
+            <span class="ds-tag">进行中</span>
+            <button type="button" class="ds-btn ds-btn-ghost">次级操作</button>
+          </div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>展开与媒体降级</h2>
+          <p>单色线稿画结构示意，图片未加载时保留 3:2 占位</p>
+          <details class="ds-disclosure" open>
+            <summary>指标口径</summary>
+            <p>请求数按网关入口统计，可用率分母含计划内维护窗口，P95 取五分钟滑动窗口。</p>
+          </details>
+          <svg class="spec-drawing" viewBox="0 0 144 40" role="img" aria-label="数据结构线稿示意">
+            <rect x="1" y="1" width="142" height="38"></rect>
+            <path d="M12 20 L44 20 M44 20 L44 12 L78 12 M44 20 L78 20 M78 28 L132 28"></path>
+          </svg>
+          <div class="spec-photo">图片未加载 · 保留 3:2 占位</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

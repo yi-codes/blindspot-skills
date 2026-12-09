@@ -89,41 +89,71 @@ spacing:
   gutter: 24px
   measure: 38em
 components:
-  card:
-    backgroundColor: "{colors.canvas}"
-    borderColor: "{colors.hairline}"
-    rounded: "{rounded.sm}"
-    padding: 24px
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.canvas}"
-    typography: "{typography.label-caps}"
-    rounded: "{rounded.sm}"
-    padding: 12px 24px
-  button-primary-hover:
-    backgroundColor: "{colors.primary}"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.hairline-strong}"
-    rounded: "{rounded.sm}"
-  tag:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.primary}"
-    typography: "{typography.label-caps}"
-    rounded: "{rounded.sm}"
-    padding: 4px 10px
-  stat:
-    borderColor: "{colors.hairline-strong}"
-  stat-value:
-    typography: "{typography.stat-numeral}"
-    textColor: "{colors.ink}"
-  stat-label:
-    typography: "{typography.label-caps}"
-    textColor: "{colors.ink-muted}"
-  overlay-pop:
-    backgroundColor: "{colors.canvas}"
-    rounded: "{rounded.sm}"
+  card.backgroundColor: "{colors.canvas}"
+  card.borderColor: "{colors.hairline}"
+  card.rounded: "{rounded.sm}"
+  card.padding: 24px
+  card.derived: "推导：白底 + 1px hairline + 2px 圆角 + spacing.lg 内边距；卡片不投影，靠对齐与留白呼吸"
+  card-elevated.backgroundColor: "{colors.canvas}"
+  card-elevated.borderColor: "{colors.hairline-strong}"
+  card-elevated.shadow: "{elevation.e3}"
+  card-elevated.topHighlight: "{elevation.topHighlight}"
+  card-elevated.derived: "推导：只有下拉与弹层抬升，e3 的固定左上偏移阴影配 60% 白顶高光；贴面卡片保持无阴影"
+  panel-empty.backgroundColor: "{colors.surface}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.borderColor: "{colors.hairline}"
+  panel-empty.derived: "推导：空结果退到 surface 底与 1px 虚线 hairline，不放装饰插画；说明文字用 ink-muted"
+  panel-loading.barColor: "{colors.primary-soft}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：静态 2px 进度线走 primary-soft，刷新中不把无数据报成空白"
+  panel-error.borderColor: "{colors.hairline-strong}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.derived: "推导：本风格不设第三个色族，错误靠 2px 墨线 + 文字标记表达，不用红色铺底"
+  action.backgroundColor: "{colors.ink}"
+  action.textColor: "{colors.canvas}"
+  action.typography: "{typography.label-caps}"
+  action.rounded: "{rounded.sm}"
+  action.padding: 12px 24px
+  action.derived: "推导：实心按钮沿用 ink/canvas，字距 0.06em；一屏最多一个主按钮"
+  action-hover.backgroundColor: "{colors.primary}"
+  action-hover.textColor: "{colors.canvas}"
+  action-hover.derived: "推导：悬停底色换成唯一电蓝 primary，白字对 primary 5.49:1"
+  action-active.backgroundColor: "color-mix(in srgb, {colors.ink} 82%, {colors.canvas})"
+  action-active.textColor: "{colors.canvas}"
+  action-active.derived: "推导：按下比默认略浅，不靠位移强调；白字对推导底仍 ≥7:1"
+  action-focus-visible.outlineColor: "{colors.primary}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：3px focus ring + 2px offset 走电蓝，2px 圆角外不被裁切"
+  action-disabled.backgroundColor: "{colors.surface-alt}"
+  action-disabled.textColor: "{colors.ink-faint}"
+  action-disabled.borderColor: "{colors.hairline}"
+  action-disabled.derived: "推导：禁用退到 surface-alt 底与 ink-faint，去掉电蓝强调"
+  action-error.borderColor: "{colors.hairline-strong}"
+  action-error.textColor: "{colors.ink}"
+  action-error.backgroundColor: "{colors.canvas}"
+  action-error.derived: "推导：错误操作只给 2px 墨线与文字标记，不引入红色，保持两色族纪律"
+  action-ghost.backgroundColor: "transparent"
+  action-ghost.textColor: "{colors.ink}"
+  action-ghost.borderColor: "{colors.hairline-strong}"
+  action-ghost.derived: "推导：次按钮透明底 + 墨边，和主按钮并排时拉开层级"
+  tag.backgroundColor: "{colors.primary-soft}"
+  tag.textColor: "{colors.primary}"
+  tag.typography: "{typography.label-caps}"
+  tag.rounded: "{rounded.sm}"
+  tag.padding: 4px 10px
+  tag.derived: "推导：标签走 primary-soft/primary，12px 全大写，是唯一允许彩色的静态元素"
+  stat.borderColor: "{colors.hairline-strong}"
+  stat.derived: "推导：指标块顶部 2px 墨线压边，是网格风的重力锚点"
+  stat-value.typography: "{typography.stat-numeral}"
+  stat-value.textColor: "{colors.ink}"
+  stat-value.derived: "推导：数值 31px/700 + tabular-nums，表格与指标行对齐"
+  stat-label.typography: "{typography.label-caps}"
+  stat-label.textColor: "{colors.ink-muted}"
+  stat-label.derived: "推导：标签 12px 全大写走 ink-muted，与数值拉开字重与字号"
+  detail-open.transition: "{motion.durationFast}"
+  detail-open.offset: "-4px"
+  detail-open.derived: "推导：展开只走 4px 上移与透明度，原点在顶部；网格风不做 scaleY 缩放"
 
 elevation:
   lightSource: top-left
@@ -135,13 +165,16 @@ elevation:
   borderLight: "{colors.hairline}"
   borderDark: "{colors.hairline-strong}"
   separator: border
+  derived: "推导：本风格是浅色纯白画布，不定义深色阶梯，深底会变成 terminal-mono 的劣化版；层级靠 1px 边框 + canvas→surface→surface-alt 明度差 + 关键处 2px 墨线。阴影只给浮层，e1/e2/e3 都带固定左上偏移，顶高光是 60% 白，绝不做居中发光"
 media:
   logoType: combo
-  logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
+  logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px；纯白底上不描边不投影"
   imageRadius: "{rounded.sm}"
   imageRatio: "3:2"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  drawingRule: "只用内联 SVG 1.6px 单色线稿画结构示意与图表，颜色取 {colors.ink-muted}；不画正文、不画数字，与 8px 网格对齐"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface} 底，并在占位内写一行来源，不显示碎图标"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
 motion:
@@ -150,9 +183,12 @@ motion:
   durationBase: 200ms
   hover: "背景升一档明度，位移 0；有阴影时抬高一级"
   focusRing: "3px solid {colors.primary}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
+  focusRingWidth: 3px
+  openTransition: "opacity 0→1 与 translateY -4px→0，transform-origin top，{motion.durationFast}；展开只滚出内容不做 scaleY 缩放"
+  loading: "静态 2px 进度线，不使用旋转图标"
   reducedMotion: "全部过渡降到 1ms，去掉位移"
   dragUsesSpring: false
+  derived: "推导：曲线与快慢档沿用既有声明并与 tokens.css 对齐；-4px 位移来自 {spacing.micro}，网格风用克制位移替代缩放"
 ---
 ## Overview
 
@@ -239,37 +275,33 @@ Swiss Grid 是这套库里唯一一个**为信息而生**的风格。原型是 1
 
 不要在同一个页面里混用 2px 和 8px。**要么统一 2px，要么统一 pill，没有中间派。**
 
+## Material & Elevation
+
+光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
+`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
+本风格是浅色纯白画布，不定义深色阶梯（`{elevation.derived}`）；浅色上靠带固定偏移的柔和接触投影、1px 边框与 2px 硬线表达层级，高光是 `{elevation.topHighlight}`——绝不做居中发光。
+主分隔手段是 `{elevation.separator}`，其余只做辅助。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`；未加载时按 `{media.imageLoading}` 降级。
+背景：`{media.background}`。图标：`{media.iconRule}`。线稿：`{media.drawingRule}`。空态：`{media.emptyState}`。
+只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（环宽 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，面板另有空 / 加载 / 错态。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
+
 ## Components
 
-### card
-
-白底 + 1px `{colors.hairline}` 边 + 2px 圆角 + 24px 内边距。无阴影。
-
-卡片之间靠 `{spacing.lg}` 的间距和对齐呼吸，不靠浮起。
-
-### button-primary
-
-墨色实底 + 白字 + 2px 圆角，字距 0.06em。悬停时底色换成 `{colors.primary}`（电蓝）。
-
-实心按钮一屏最多一个。两个就分不出主次。
-
-### button-ghost
-
-透明底 + 1px 墨色边 + 墨色字。用于次级操作，跟主按钮并排出现。
-
-### tag
-
-`{colors.primary-soft}` 底 + `{colors.primary}` 文字，12px，字距 0.06em，全大写。
-
-### stat / stat-value / stat-label
-
-指标块。顶部 2px 墨线 `{components.stat}`，数值 `{components.stat-value}`（31px / 700 / 等宽数字），标签 `{components.stat-label}`（12px / 全大写 / 灰色）。
-
-这个组合是网格风里最能体现"专业"的组件——数字对齐、基线一致、顶线压边。
-
-### overlay-pop
-
-浮层唯一允许用阴影的地方。
+- 卡片与抬升浮层的取值见 `components.card.*` 与 `components.card-elevated.*`；贴面卡片无阴影，只有浮层带偏移阴影 + 顶高光。
+- 主操作一屏最多一个；六态见 `components.action.*` 与 `components.action-hover/active/focus-visible/disabled/error.*`，次按钮见 `components.action-ghost.*`。
+- 面板的空 / 加载 / 错态见 `components.panel-empty/loading/error.*`；错误靠 2px 墨线 + 文字，不引入红色。
+- 标签、指标见 `components.tag.*` 与 `components.stat/stat-value/stat-label.*`；详情展开按 `components.detail-open.*`，只做 4px 位移与透明度。
 
 ## Do's and Don'ts
 
@@ -320,29 +352,7 @@ Swiss Grid 是这套库里唯一一个**为信息而生**的风格。原型是 1
 
 ## Known Gaps
 
-- 没有定义表单控件（输入框、下拉、复选框）的完整状态。后台界面需要补 error/disabled/focus 三态。
 - 没有定义图表配色。做数据可视化时建议只用电蓝的单色明度阶，不要引入图表库默认的多色。
-- 深色模式未定义。这个风格是白底性格，硬做深色会变成 terminal-mono 的劣化版。
+- 深色模式未定义，也没有深色 token；这个风格是白底性格，硬做深色会变成 terminal-mono 的劣化版。
+- 状态色（成功/警告/错误）不设 token，错误态靠 2px 墨线 + 文字标记表达；需要红黄绿语义时应换风格，不要在这里破例。
 - 生图侧说明在 `prompt.md`。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。

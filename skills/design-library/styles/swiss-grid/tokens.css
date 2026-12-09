@@ -62,15 +62,20 @@
 
   /* ---- 阴影：只给浮层，且要浅到几乎看不见 ---- */
   --sw-shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --sw-shadow-e3: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --sw-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
 
   /* ---- 网格 ---- */
   --sw-columns: 12;
   --sw-gutter: 1.5rem;
   --sw-measure: 38em;
 
-  /* ---- 动效：短、线性偏缓出 ---- */
-  --sw-duration: 160ms;
-  --sw-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  /* ---- 动效：短、缓出；曲线与 DESIGN.md 对齐 ---- */
+  --sw-duration: 200ms;
+  --sw-duration-fast: 120ms;
+  --sw-duration-base: 200ms;
+  --sw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sw-focus-ring-width: 3px;
 }
 
 :where(.ds-swiss-grid) {
@@ -109,7 +114,7 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* 按钮：实心主按钮 + 描边次按钮，圆角 2px */
+/* 按钮：实心主按钮 + 描边次按钮，圆角 2px；六态完整 */
 :where(.ds-swiss-grid) :where(button, .ds-btn) {
   font-family: var(--sw-font-body);
   font-size: var(--sw-text-sm);
@@ -121,16 +126,50 @@
   background: var(--sw-ink);
   color: var(--sw-bg);
   cursor: pointer;
-  transition: background var(--sw-duration) var(--sw-ease);
+  transition: background var(--sw-duration-base) var(--sw-ease),
+              border-color var(--sw-duration-base) var(--sw-ease),
+              color var(--sw-duration-base) var(--sw-ease);
 }
-:where(.ds-swiss-grid) :where(button, .ds-btn):hover { background: var(--sw-accent); border-color: var(--sw-accent); }
+/* hover：唯一电蓝，白字对比 5.49:1 */
+:where(.ds-swiss-grid) :is(button:not(:disabled):hover, .ds-btn:not(:disabled):hover, .ds-btn.is-hover:not(:disabled)) {
+  background: var(--sw-accent);
+  border-color: var(--sw-accent);
+  color: var(--sw-bg);
+}
+/* focus-visible：3px 电蓝环 + 2px offset，2px 圆角外不被裁切 */
+:where(.ds-swiss-grid) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--sw-focus-ring-width) solid var(--sw-accent);
+  outline-offset: 2px;
+}
+/* active：墨色压一档明度，不靠位移 */
+:where(.ds-swiss-grid) :is(button:not(:disabled):active, .ds-btn:not(:disabled):active, .ds-btn.is-active:not(:disabled)) {
+  background: color-mix(in srgb, var(--sw-ink) 82%, var(--sw-bg));
+  border-color: var(--sw-ink);
+}
+/* disabled：退到 surface-alt + ink-faint，去掉电蓝 */
+:where(.ds-swiss-grid) :where(button:disabled, .ds-btn:disabled) {
+  background: var(--sw-surface-alt);
+  color: var(--sw-ink-faint);
+  border-color: var(--sw-line);
+  cursor: not-allowed;
+}
+/* error：2px 墨线 + 墨字，不引入红色，守住两色族 */
+:where(.ds-swiss-grid) :where(.ds-btn-error) {
+  border: 2px solid var(--sw-line-strong);
+  background: var(--sw-bg);
+  color: var(--sw-ink);
+}
 
 :where(.ds-swiss-grid) :where(.ds-btn-ghost) {
   background: transparent;
   color: var(--sw-ink);
   border: var(--sw-border-strong);
 }
-:where(.ds-swiss-grid) :where(.ds-btn-ghost):hover { background: var(--sw-surface-alt); border-color: var(--sw-ink); }
+:where(.ds-swiss-grid) :is(.ds-btn-ghost:not(:disabled):hover, .ds-btn-ghost.is-hover:not(:disabled)) {
+  background: var(--sw-surface-alt);
+  border-color: var(--sw-ink);
+}
+:where(.ds-swiss-grid) :where([hidden]) { display: none !important; }
 
 /* 卡片：白底 + 1px 边，靠留白呼吸，不靠阴影 */
 :where(.ds-swiss-grid) :where(.ds-card) {
@@ -152,7 +191,7 @@
   font-variant-numeric: tabular-nums;
   line-height: var(--sw-leading-tight);
 }
-/* slop-ok S3: 瑞士网格的指标眉题使用小号大写是原生排版语法 */
+/* slop-ok S3: ds-stat-label 指标眉题用 12px 全大写配 0.06em 字距，是瑞士网格 figure label 的原生排版语法，不是装饰性大写字 */
 :where(.ds-swiss-grid) :where(.ds-stat-label) {
   font-size: var(--sw-text-xs);
   letter-spacing: var(--sw-tracking-caps);
@@ -160,7 +199,7 @@
   color: var(--sw-ink-muted);
 }
 
-/* slop-ok S3: 栏目标签使用小号大写与细字距符合瑞士平面传统 */
+/* slop-ok S3: ds-group-label 栏目名用 12px 全大写配 0.06em 字距，是国际主义平面设计里分组标签的固定职能写法 */
 :where(.ds-swiss-grid) :where(.ds-group-label) {
   display: inline-block;
   font-size: var(--sw-text-xs);
@@ -171,7 +210,7 @@
   margin-bottom: var(--sw-space-3);
 }
 
-/* slop-ok S3: 标签采用小号大写以匹配系统中的标题编排 */
+/* slop-ok S3: ds-tag 状态标签用 12px 全大写配 0.06em 字距，与 label-caps 编排一致，表达状态分类而非装饰排版 */
 :where(.ds-swiss-grid) :where(.ds-tag) {
   display: inline-block;
   font-size: var(--sw-text-xs);
@@ -187,4 +226,81 @@
   border: 0;
   border-top: var(--sw-border);
   margin: var(--sw-space-6) 0;
+}
+
+/* 抬升浮层：e3 偏移阴影 + 顶高光，只给下拉/弹层，卡片不上 */
+:where(.ds-swiss-grid) :where(.ds-elevated) {
+  border: var(--sw-border-strong);
+  box-shadow: var(--sw-top-highlight), var(--sw-shadow-e3);
+  animation: sw-open var(--sw-duration-fast) var(--sw-ease) both;
+}
+@keyframes sw-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 面板挂载点：空 / 加载 / 错态，错误靠 2px 墨线不靠红色 */
+:where(.ds-swiss-grid) :where(.ds-empty) {
+  padding: var(--sw-space-5);
+  border: 1px dashed var(--sw-line);
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  color: var(--sw-ink-muted);
+  font-size: var(--sw-text-sm);
+}
+:where(.ds-swiss-grid) :where(.ds-loading) {
+  position: relative;
+  padding: var(--sw-space-5);
+  color: var(--sw-ink-muted);
+  font-size: var(--sw-text-sm);
+}
+:where(.ds-swiss-grid) :where(.ds-loading)::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--sw-accent-weak);
+  content: "";
+}
+:where(.ds-swiss-grid) :where(.ds-error) {
+  padding: var(--sw-space-5);
+  border: 2px solid var(--sw-line-strong);
+  border-radius: var(--sw-radius);
+  background: var(--sw-bg);
+  color: var(--sw-ink);
+  font-size: var(--sw-text-sm);
+}
+
+/* 展开态：透明度 + 4px 位移，不缩放数值 */
+:where(.ds-swiss-grid) :where(.ds-disclosure) { padding-bottom: var(--sw-space-3); }
+:where(.ds-swiss-grid) :where(.ds-disclosure) > summary { cursor: pointer; }
+:where(.ds-swiss-grid) :where(.ds-disclosure[open]) > summary { color: var(--sw-accent); }
+
+/* 媒体：1.6px 单色线稿 + 3:2 图片占位 */
+:where(.ds-swiss-grid) :where(.ds-drawing) {
+  display: block;
+  fill: none;
+  stroke: var(--sw-ink-muted);
+  stroke-width: 1.6;
+}
+:where(.ds-swiss-grid) :where(.ds-image-placeholder) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  border: var(--sw-border);
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  color: var(--sw-ink-muted);
+  font-size: var(--sw-text-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-swiss-grid) :where(*),
+  :where(.ds-swiss-grid) :where(::before),
+  :where(.ds-swiss-grid) :where(::after) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    transform: none !important;
+  }
 }

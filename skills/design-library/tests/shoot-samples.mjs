@@ -149,6 +149,7 @@ const samples = [
   ["incident-room", "preview/incident-room-states.html"],
   ["adaptive-companion", "preview/adaptive-companion-states.html"],
   ["signal-console", "preview/signal-console-states.html"],
+  ["swiss-grid", "preview/swiss-grid-states.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
   ["gallery-matrix", "preview/gallery-matrix.html"],
   ["conversation-stream", "preview/conversation-stream.html"],
