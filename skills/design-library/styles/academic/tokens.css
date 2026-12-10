@@ -310,3 +310,210 @@
   margin: var(--ac-space-md) 0;
   width: 30%;
 }
+
+/* ============================================================
+   表现层回填（第 3–6 层）：组件六态 / 浮层高光 / 媒体降级 / 动效
+   以下取值全部由本风格既有 token 推导，不引入新的色值、字号或圆角。
+   ------------------------------------------------------------
+   光源固定左上；论文正文不投影，阴影只给引用浮层这类瞬时挂载。
+   ============================================================ */
+:where(.ds-academic), :where(.ds-academic-dark) {
+  /* 阴影阶梯：e1/e2 留作贴面档，e3 给浮层；均带固定左上偏移 */
+  --ac-e1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ac-e2: 0 4px 12px rgba(15, 23, 42, 0.10);
+  --ac-e3: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --ac-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+
+  /* 焦点环与动效：与 DESIGN.md 的 motion 声明对齐 */
+  --ac-focus-width: 3px;
+  --ac-focus-offset: 2px;
+  --ac-duration-fast: 120ms;
+  --ac-duration-base: 200ms;
+  --ac-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 状态色：由既有 token 推导，不新增色相 */
+  --ac-action-active: color-mix(in srgb, var(--ac-ink) 82%, var(--ac-canvas));
+  --ac-border-error: var(--ac-link-visited);
+  --ac-surface-error: color-mix(in srgb, var(--ac-link-visited) 8%, var(--ac-canvas));
+  --ac-dark-step: var(--ac-surface-code);
+  --ac-dark-border: var(--ac-rule);
+}
+
+/* ---- 隐藏态不被 display 覆盖 ---- */
+:where(.ds-academic, .ds-academic-dark) [hidden] { display: none !important; }
+
+/* ---- 交互元素统一过渡 ---- */
+:where(.ds-academic, .ds-academic-dark) :is(a, button, .ds-btn, summary) {
+  transition: background-color var(--ac-duration-fast) var(--ac-ease),
+              color var(--ac-duration-fast) var(--ac-ease),
+              border-color var(--ac-duration-fast) var(--ac-ease),
+              outline-color var(--ac-duration-fast) var(--ac-ease);
+}
+
+/* ---- 焦点环：3px 焦点蓝 + 2px offset ---- */
+:where(.ds-academic, .ds-academic-dark)
+  :is(a:focus-visible, a.is-focus-visible,
+      button:focus-visible, button.is-focus-visible,
+      .ds-btn:focus-visible, .ds-btn.is-focus-visible,
+      summary:focus-visible, summary.is-focus-visible) {
+  outline: var(--ac-focus-width) solid var(--ac-link);
+  outline-offset: var(--ac-focus-offset);
+}
+
+/* ---- 按钮六态：default 见基础规则；hover 沿用反色 ---- */
+:where(.ds-academic, .ds-academic-dark)
+  :is(button:not(:disabled):hover, .ds-btn:not(:disabled):hover, .ds-btn.is-hover:not(:disabled)) {
+  background: var(--ac-ink);
+  color: var(--ac-canvas);
+}
+:where(.ds-academic, .ds-academic-dark)
+  :is(button:not(:disabled):active, .ds-btn:not(:disabled):active, .ds-btn.is-active:not(:disabled)) {
+  background: var(--ac-action-active);
+  color: var(--ac-canvas);
+}
+:where(.ds-academic, .ds-academic-dark)
+  :is(button:disabled, .ds-btn:disabled, .ds-btn.is-disabled) {
+  background: var(--ac-canvas);
+  color: var(--ac-ink-muted);
+  border-color: var(--ac-border-kbd);
+  cursor: not-allowed;
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-btn-error) {
+  border: var(--ac-border-thick) solid var(--ac-border-error);
+}
+
+/* ---- 链接六态：visited 用既有 link-visited，disabled 退到 ink-muted ---- */
+:where(.ds-academic, .ds-academic-dark) :is(a:hover, a.is-hover) {
+  border-bottom-width: 2px;
+}
+:where(.ds-academic, .ds-academic-dark) :is(a:active, a.is-active, a.is-visited) {
+  color: var(--ac-link-visited);
+}
+:where(.ds-academic, .ds-academic-dark) :is(a.is-disabled, a[aria-disabled="true"]) {
+  color: var(--ac-ink-muted);
+  border-bottom-color: var(--ac-border-kbd);
+  pointer-events: none;
+}
+
+/* ---- 浮层：只有引用浮层抬升，e3 左上偏移阴影 + 顶高光 ---- */
+:where(.ds-academic, .ds-academic-dark) :where(.ds-elevated) {
+  background: var(--ac-canvas);
+  color: var(--ac-ink);
+  border: 1px solid var(--ac-ink-muted);
+  border-radius: var(--ac-radius);
+  padding: var(--ac-space-md);
+  box-shadow: var(--ac-e3), var(--ac-top-highlight);
+  text-align: left;
+  text-indent: 0;
+}
+
+/* ---- 空态 / 加载 / 错误：各有形状，不共用一块灰底 ---- */
+:where(.ds-academic, .ds-academic-dark) :where(.ds-empty) {
+  background: var(--ac-surface-code);
+  color: var(--ac-ink-muted);
+  border: 1px solid var(--ac-border-kbd);
+  border-radius: var(--ac-radius);
+  padding: var(--ac-space-md);
+  text-align: left;
+  text-indent: 0;
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-loading) {
+  position: relative;
+  padding: var(--ac-space-sm) var(--ac-space-md) var(--ac-space-lg);
+  background: var(--ac-surface-code);
+  color: var(--ac-ink-muted);
+  font-size: var(--ac-text-sm);
+  line-height: 1.5;
+  text-align: left;
+  text-indent: 0;
+  border-radius: var(--ac-radius);
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-loading)::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--ac-ink-muted);
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-loading)::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: var(--ac-mark);
+  animation: ac-progress var(--ac-duration-base) var(--ac-ease) infinite alternate;
+}
+@keyframes ac-progress {
+  from { transform: translateX(0); }
+  to   { transform: translateX(150%); }
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-error) {
+  background: var(--ac-surface-error);
+  color: var(--ac-ink);
+  border-left: var(--ac-border-thick) solid var(--ac-border-error);
+  padding: var(--ac-space-sm) var(--ac-space-md);
+  text-align: left;
+  text-indent: 0;
+  border-radius: var(--ac-radius);
+}
+
+/* ---- 展开：透明度 + 4px 上移，不做 scaleY ---- */
+:where(.ds-academic, .ds-academic-dark) :where(.ds-disclosure) > summary {
+  cursor: pointer;
+  text-align: left;
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-disclosure[open]) > summary {
+  color: var(--ac-link);
+}
+:where(.ds-academic, .ds-academic-dark) :where(.ds-disclosure) > :not(summary) {
+  animation: ac-open var(--ac-duration-fast) var(--ac-ease) both;
+}
+@keyframes ac-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- 图片未加载：保留 16:10 占位，不显示碎图标 ---- */
+:where(.ds-academic, .ds-academic-dark) :where(.ds-figure-loading) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background: var(--ac-surface-code);
+  border: 1px solid var(--ac-border-kbd);
+  color: var(--ac-ink-muted);
+  font-size: var(--ac-text-sm);
+  line-height: 1.5;
+  text-align: center;
+  text-indent: 0;
+  border-radius: var(--ac-radius);
+}
+
+/* ---- 边注降级：窄屏不再挂到版心外，改为段内注释 ---- */
+@media (max-width: 64rem) {
+  :where(.ds-academic, .ds-academic-dark) :where(.ds-sidenote) {
+    float: none;
+    width: auto;
+    margin-right: 0;
+    padding-left: var(--ac-space-sm);
+    border-left: var(--ac-border-thin) solid var(--ac-ink-muted);
+  }
+}
+
+/* ---- 深色纸张：图表底明度微升，细线换白，仍无纹理 ---- */
+:where(.ds-academic-dark) :where(.ds-figure-loading, .ds-empty) {
+  background: var(--ac-dark-step);
+  border-color: var(--ac-dark-border);
+}
+
+/* ---- reduced-motion：全部降到 1ms，去掉位移 ---- */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-academic, .ds-academic-dark) *,
+  :where(.ds-academic, .ds-academic-dark) *::before,
+  :where(.ds-academic, .ds-academic-dark) *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transform: none !important;
+  }
+}

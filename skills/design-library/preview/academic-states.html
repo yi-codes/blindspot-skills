@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic 的表现层与组件状态样本。">
+  <title>Academic · 状态样本</title>
+  <link rel="stylesheet" href="../styles/academic/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    .spec {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--ac-space-2xl) 0 var(--ac-space-section);
+    }
+    .spec-head {
+      border-top: var(--ac-border-thick) solid var(--ac-rule);
+      padding-top: var(--ac-space-md);
+      margin-bottom: var(--ac-space-xl);
+    }
+    .spec-head h1 { margin-bottom: var(--ac-space-sm); }
+    .spec-head > p {
+      color: var(--ac-ink-muted);
+      max-width: var(--ac-measure);
+      text-indent: 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--ac-space-lg);
+    }
+    .spec-cell {
+      padding-top: var(--ac-space-sm);
+      border-top: var(--ac-border-thin) solid var(--ac-ink-muted);
+    }
+    .spec-cell > h2 {
+      margin: 0 0 var(--ac-space-sm);
+      font-size: var(--ac-text-h3);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--ac-space-md);
+      color: var(--ac-ink-muted);
+      font-size: var(--ac-text-sm);
+      text-indent: 0;
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ac-space-sm);
+      align-items: center;
+    }
+    .spec-caption {
+      margin: var(--ac-space-sm) 0 0 !important;
+      color: var(--ac-ink-muted) !important;
+      font-size: var(--ac-text-sm) !important;
+      text-indent: 0;
+    }
+    .spec-full { grid-column: 1 / -1; }
+    .paper { max-width: var(--ac-measure); }
+    .spec-drawing {
+      display: block;
+      width: 9rem;
+      height: 2.5rem;
+      margin-bottom: var(--ac-space-sm);
+      fill: none;
+      stroke: var(--ac-ink-muted);
+      stroke-width: 1.6;
+    }
+    .spec-dark { clear: both; padding: var(--ac-space-md); margin-top: var(--ac-space-md); }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-academic preview-root">
+    <main class="spec">
+      <header class="spec-head">
+        <h1>Academic · 表现层状态样本</h1>
+        <p>同一套 token 下的按钮六态、引用浮层、空加载错误与媒体降级。正文依然是平面的：主分隔只有分数墨线，阴影只给浮层，光源固定左上。</p>
+      </header>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>透明底、直角边框、悬停反色；焦点环用焦点蓝。</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn">确认引用</button>
+            <button type="button" class="ds-btn is-hover">确认引用</button>
+            <button type="button" class="ds-btn is-focus-visible">确认引用</button>
+            <button type="button" class="ds-btn is-active">确认引用</button>
+            <button type="button" class="ds-btn" disabled>无权限</button>
+            <button type="button" class="ds-btn ds-btn-error">驳回引用</button>
+          </div>
+          <p class="spec-caption">is-* 钩子只用于静态复现，真实交互走同一组伪类规则。</p>
+        </section>
+
+        <section class="spec-cell">
+          <h2>链接与强调</h2>
+          <p>已访问链接用色板里唯一的红，禁用链接退到次要墨色。</p>
+          <p><a href="#links">未访问链接</a>　<a href="#links" class="is-visited">已访问链接</a>　<a href="#links" class="is-hover">悬停链接</a>　<a href="#links" class="is-focus-visible">焦点链接</a>　<a href="#links" class="is-disabled" aria-disabled="true">禁用链接</a></p>
+          <p><mark>荧光笔标记</mark> 沿用的是边注标记色的提亮版本，不新增色相。</p>
+        </section>
+
+        <section class="spec-cell">
+          <h2>浮层与挂载点</h2>
+          <p>只有引用浮层抬升，e3 偏移阴影配顶高光。</p>
+          <div class="ds-elevated">引用 [3]：Knuth 1984, The TeXbook, Addison-Wesley.</div>
+          <div class="ds-empty">本条件下没有匹配的引文。</div>
+          <div class="ds-loading">正在重新编号脚注。</div>
+          <div class="ds-error">编号失败：第 4 节缺少引用源，请补齐后重试。</div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>展开与媒体降级</h2>
+          <p>展开只做 4px 上移；图表是单色线稿，缺图保留比例。</p>
+          <details class="ds-disclosure" open>
+            <summary>统计口径</summary>
+            <p>引用编号按章节计数，脚注在文末汇总。</p>
+          </details>
+          <svg class="spec-drawing" viewBox="0 0 144 40" role="img" aria-label="章节与引用关系线稿">
+            <rect x="1" y="1" width="142" height="38"></rect>
+            <path d="M12 20 L48 20 M48 20 L48 10 L92 10 M48 20 L92 20 M92 30 L132 30"></path>
+          </svg>
+          <div class="ds-figure-loading">图 2 未加载，保留 16:10 占位</div>
+        </section>
+
+        <section class="spec-cell spec-full">
+          <h2>论文体组件与深色纸张</h2>
+          <p>定理无框，边注在宽屏挂到版心外；深色版靠明度微升与白色细线分层。</p>
+          <div class="paper">
+            <p class="ds-theorem">若级数收敛，则其通项趋于零。</p>
+            <p class="ds-proof">由柯西准则，取充分大的下标即得当项长度小于任意给定正数。</p>
+            <p class="ds-sidenote">边注在宽屏挂到版心外 64px，窄屏降级为段内注释。</p>
+          </div>
+          <div class="ds-academic-dark spec-dark">
+            <p>深色纸张：正文墨色提亮，图表底用明度微升档，细线转白。</p>
+            <div class="ds-elevated">深色引用浮层：顶高光仍在，阴影不发光。</div>
+            <div class="ds-empty">深色空态：明度微升，无纹理。</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

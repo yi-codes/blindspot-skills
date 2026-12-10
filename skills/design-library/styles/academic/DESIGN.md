@@ -96,26 +96,71 @@ spacing:
   measure: 80ch
 
 components:
-  table:
-    textColor: "{colors.ink}"
-    typography: "{typography.caption-sm}"
-    padding: 8px
-  code-block:
-    backgroundColor: "{colors.surface-code}"
-    textColor: "{colors.ink}"
-    typography: "{typography.code-md}"
-    rounded: "{rounded.none}"
-    padding: 16px
-  button:
-    backgroundColor: "{colors.canvas}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.none}"
-    padding: 4px 12px
-  sidenote:
-    textColor: "{colors.ink-muted}"
-    typography: "{typography.caption-sm}"
-    width: 30%
+  table.textColor: "{colors.ink}"
+  table.typography: "{typography.caption-sm}"
+  table.padding: 8px
+  table.derived: "推导：沿用 table 原定义，booktabs 三横线不加竖线；表头斜体不加粗"
+  code-block.backgroundColor: "{colors.surface-code}"
+  code-block.textColor: "{colors.ink}"
+  code-block.typography: "{typography.code-md}"
+  code-block.rounded: "{rounded.none}"
+  code-block.padding: 16px
+  code-block.derived: "推导：代码块保持直角、16px 内边距与左对齐，避免两端对齐拉开字距"
+  sidenote.textColor: "{colors.ink-muted}"
+  sidenote.typography: "{typography.caption-sm}"
+  sidenote.width: 30%
+  sidenote.derived: "推导：边注宽 30% 挂在版心外 64px，字号 15px、次要色；窄屏降级为段内注释"
+  theorem.labelColor: "{colors.ink}"
+  theorem.typography: "{typography.body-md}"
+  theorem.derived: "推导：定理标签加粗由 counter 生成，正文沿用 body-md；无框无底色是 amsthm plain 的定义"
+  proof.typography: "{typography.body-md}"
+  proof.derived: "推导：证明标签斜体、末尾右浮 □，不引入新色或新字号"
+  action.backgroundColor: "transparent"
+  action.textColor: "{colors.ink}"
+  action.typography: "{typography.body-md}"
+  action.rounded: "{rounded.none}"
+  action.padding: 4px 12px
+  action.derived: "推导：按钮沿用原 button 的参考文献条目形态——透明底、1px 墨边、直角"
+  action-hover.backgroundColor: "{colors.ink}"
+  action-hover.textColor: "{colors.canvas}"
+  action-hover.derived: "推导：悬停反色沿用既有 hover 规则，墨底纸字与纸底墨字都留在两色族内"
+  action-active.backgroundColor: "color-mix(in srgb, {colors.ink} 82%, {colors.canvas})"
+  action-active.textColor: "{colors.canvas}"
+  action-active.derived: "推导：按下比纯墨浅一档，避免出现第二块纯黑；纸字对推导底仍高于 7:1"
+  action-focus-visible.outlineColor: "{colors.link}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：焦点环取 latex.css 原本的焦点蓝 {colors.link}，3px + 2px offset 与 motion.focusRing 对齐"
+  action-disabled.backgroundColor: "{colors.canvas}"
+  action-disabled.textColor: "{colors.ink-muted}"
+  action-disabled.borderColor: "{colors.border-kbd}"
+  action-disabled.derived: "推导：禁用退到纸底与 ink-muted，边框用既有 kbd 灰，不新增灰阶"
+  action-error.borderColor: "{colors.link-visited}"
+  action-error.textColor: "{colors.ink}"
+  action-error.backgroundColor: "{colors.canvas}"
+  action-error.derived: "推导：错误只用色板里唯一偏红的 link-visited 画 2.27px 墨线级边框，不铺红底"
+  panel-elevated.backgroundColor: "{colors.canvas}"
+  panel-elevated.borderColor: "{colors.ink-muted}"
+  panel-elevated.shadow: "{elevation.e3}"
+  panel-elevated.topHighlight: "{elevation.topHighlight}"
+  panel-elevated.rounded: "{rounded.none}"
+  panel-elevated.derived: "推导：只有引用浮层抬升——纸底 + 1px 细线 + e3 左上偏移阴影；论文正文永不投影"
+  panel-empty.backgroundColor: "{colors.surface-code}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.borderColor: "{colors.border-kbd}"
+  panel-empty.derived: "推导：空结果用代码底 + 一行说明，不用大图标；色值全部来自既有 token"
+  panel-loading.barColor: "{colors.mark}"
+  panel-loading.trackColor: "{colors.ink-muted}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：加载走 2px 荧光笔色进度线，轨道用 ink-muted 才看得见（surface-code 底上 mark 对比不足）；不用旋转图标；刷新中不把无数据报成空"
+  panel-error.borderColor: "{colors.link-visited}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.backgroundColor: "color-mix(in srgb, {colors.link-visited} 8%, {colors.canvas})"
+  panel-error.derived: "推导：错误面板底色由 link-visited 混 8% 纸底得到，正文仍是 ink，避免整页泛红"
+  detail-open.transition: "{motion.durationFast}"
+  detail-open.offset: "-4px"
+  detail-open.derived: "推导：展开只做 4px 上移与透明度，不做 scaleY；120ms 快档来自既有 motion 声明"
+
 
 elevation:
   lightSource: top-left
@@ -126,13 +171,19 @@ elevation:
   topHighlight: "inset 0 1px 0 rgba(255,255,255,0.60)"
   borderLight: "{colors.canvas}"
   borderDark: "{colors.ink-muted}"
+  darkStep: "{colors.dark-surface-code}"
+  darkBorder: "{colors.dark-rule}"
   separator: border
+  derived: "推导：论文正文是平面的，e1–e3 只给引用浮层这类瞬时挂载；浅色层级靠 1.36px/2.27px 分数墨线，深色靠 dark-canvas→dark-surface-code 明度差与 dark-rule 白色细线。阴影固定左上偏移、顶高光 60% 白，不做居中发光"
 media:
   logoType: wordmark
   logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
   imageRadius: "{rounded.none}"
   imageRatio: "16:10"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
+  drawingRule: "图表用 1.6px 单色 SVG 线稿，颜色取 {colors.ink-muted}，不画正文与数字，与 8px 网格对齐；深色下换 {colors.dark-ink-muted}"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface-code} 底，占位内写一行来源，不显示碎图标"
+  darkBackground: "{colors.dark-canvas} 纯色，图表底用 {colors.dark-surface-code}；无纹理、无氛围渐变"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
@@ -140,11 +191,14 @@ motion:
   easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   durationFast: 120ms
   durationBase: 200ms
-  hover: "背景升一档明度，位移 0；有阴影时抬高一级"
+  hover: "按钮反色、链接下划线加粗；正文不位移"
   focusRing: "3px solid {colors.link}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
-  reducedMotion: "全部过渡降到 1ms，去掉位移"
+  focusRingWidth: 3px
+  openTransition: "opacity 0→1 与 translateY -4px→0，transform-origin top，{motion.durationFast}；展开只滚出内容不做 scaleY"
+  loading: "静态 2px 进度线走 {colors.mark}，轨道用 {colors.ink-muted}；不使用旋转图标"
+  reducedMotion: "全部过渡降到 1ms，去掉位移与进度线动画"
   dragUsesSpring: false
+  derived: "推导：曲线与快慢档沿用既有声明并与 tokens.css 对齐；-4px 位移来自 {spacing.xs} 的一半，论文体不做弹性动效"
 ---
 ## Overview
 
@@ -228,9 +282,11 @@ Academic 是这套库里**唯一一个不把网页当网页**的风格。
 
 ## Elevation & Depth
 
-**没有。** 论文是平面的。没有卡片、没有阴影、没有浮层。
+**论文正文仍然是平面的**：没有卡片、没有投影、没有常驻浮层。一个 h2 之所以是 h2，靠的是字号 + 缩进 + 编号 + 上方 48px 空白，不靠任何装饰。
 
-唯一的"层级"是**字号 + 缩进 + 编号**：一个 h2 之所以是 h2，因为它更大、有编号、上面有 48px 空白。这三件事一起工作，不需要任何装饰。
+补的是**瞬时挂载点的层级契约**：`{elevation.e1}` / `{elevation.e2}` / `{elevation.e3}` 只给引用浮层这类临时出现的物体，且都带固定左上偏移；顶高光 `{elevation.topHighlight}` 是 60% 白，光源 `{elevation.lightSource}` 固定。浅色的主分隔仍是分数墨线（1.36px / 2.27px），深色换 `{elevation.darkStep}` 明度差与 `{elevation.darkBorder}` 白色细线。
+
+主分隔手段只有 `{elevation.separator}` 一个；阴影退到浮层辅助位，不做居中发光。
 
 ## Shapes
 
@@ -244,6 +300,28 @@ Academic 是这套库里**唯一一个不把网页当网页**的风格。
 这两个数来自 `0.4pt` 和 `0.8pt` 的 pt→px 折算。**不要取整成 1px 和 2px**——在大字号下能看出区别，而"看着像印的"正是这套风格要的。
 
 代码块里 kbd 的圆角是 2px，这是唯一的例外（kbd 本来就是个按键的样子）。
+
+## Material & Elevation
+
+光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
+`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
+**论文正文不消费这些级**——它们只给引用浮层；正文层级靠分数墨线与字号。深色上靠 `{elevation.darkStep}` 明度差与 `{elevation.darkBorder}` 细线，不做居中发光。
+主分隔手段是 `{elevation.separator}`，其余只做辅助。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
+图表：`{media.drawingRule}`；未加载：`{media.imageLoading}`；深色底：`{media.darkBackground}`。
+背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
+只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
 
 ## Components
 
@@ -269,9 +347,25 @@ Booktabs 风格：顶线 2.27px、表头下中线 1.36px、底线 2.27px，**没
 
 边注是论文体最重要的"高级感"来源，也是最容易被做错的地方：**它必须真的在版心外面**，否则就只是一个"旁白段落"。
 
-### button
+### button（action 六态）
 
-论文里没有按钮。但网页需要，所以做成"参考文献条目"的样子：透明底、1px 直角边框、悬停时反色。**不加圆角、不加阴影、不填色块**。
+论文里没有按钮。但网页需要，所以做成"参考文献条目"的样子：透明底、1px 直角边框。**不加圆角、不加阴影、不填色块**。
+
+- `default` 纸底墨字直角；`hover` 反色为墨底纸字（沿用原规则）；`focus-visible` 用焦点蓝 `{colors.link}` 画 3px 环 + 2px offset。
+- `active` 按下用 ink 混 18% 纸底，比纯墨浅一档但不出现第二块纯黑。
+- `disabled` 退到纸底 + ink-muted + kbd 灰描边；`error` 只用 link-visited 画 2.27px 边框，不铺红底。
+- 六态全部由 `tokens.css` 的 `:is(...)` 钩子复现，`.is-hover` / `.is-active` / `.is-focus-visible` 只用于静态样本。
+
+### panel-elevated / empty / loading / error
+
+- 抬升浮层：仅引用浮层用 `{elevation.e3}` 偏移阴影 + 顶高光 + 1px 细线，正文永不投影。
+- 空态：`{colors.surface-code}` 淡底 + 一行说明，不放装饰插画。
+- 加载：2px 荧光笔色进度线走 `{colors.mark}`，刷新中不把无数据报成空。
+- 错误：`{colors.link-visited}` 混 8% 纸底做底，正文仍是 ink，避免整页泛红。
+
+### detail-open
+
+脚注/附录展开用 `{motion.openTransition}`：4px 上移 + 透明度，不做 scaleY；120ms 快档。
 
 ## Do's and Don'ts
 
@@ -331,25 +425,3 @@ Booktabs 风格：顶线 2.27px、表头下中线 1.36px、底线 2.27px，**没
 - 边注在窄屏（<1024px）会跑到屏幕外。需要一套"边注降级为脚注"的规则，暂未做。
 - 深色版的 `mark` 颜色是我按色相推的，不是源码值。
 - 生图侧说明在 `prompt.md`——但这套风格的配图应该是图表，不是照片。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
