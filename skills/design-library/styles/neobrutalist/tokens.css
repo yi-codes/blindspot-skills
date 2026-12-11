@@ -70,7 +70,11 @@
   /* ---- 硬阴影：位移 4px，模糊 0。模糊一出现就不粗野了 ---- */
   --nb-shadow-offset: 4px;
   --nb-shadow: var(--nb-shadow-offset) var(--nb-shadow-offset) 0 0 var(--nb-border);
+  --nb-shadow-e1: calc(var(--nb-shadow-offset) / 2) calc(var(--nb-shadow-offset) / 2) 0 0 var(--nb-border);
+  --nb-shadow-e3: calc(2 * var(--nb-shadow-offset)) calc(2 * var(--nb-shadow-offset)) 0 0 var(--nb-border);
   --nb-shadow-reverse: calc(-1 * var(--nb-shadow-offset)) calc(-1 * var(--nb-shadow-offset)) 0 0 var(--nb-border);
+  --nb-focus-ring-width: 2px;
+  --nb-progress-height: 4px;
 
   /* ---- 版心 ---- */
   --nb-container: 1300px;
@@ -140,16 +144,17 @@
   transition: transform var(--nb-duration) var(--nb-ease),
               box-shadow var(--nb-duration) var(--nb-ease);
 }
-:where(.ds-neobrutalist) :where(button, .ds-btn):hover {
+/* is-* 钩子只用来在静态样张里复现同一套规则，真实交互走伪类 */
+:where(.ds-neobrutalist) :is(button:not(:disabled):hover, .ds-btn:not(:disabled):hover, .ds-btn.is-hover:not(:disabled)) {
   transform: translate(var(--nb-shadow-offset), var(--nb-shadow-offset));
   box-shadow: none;
 }
-:where(.ds-neobrutalist) :where(button, .ds-btn):active {
+:where(.ds-neobrutalist) :is(button:not(:disabled):active, .ds-btn:not(:disabled):active, .ds-btn.is-active:not(:disabled)) {
   transform: translate(calc(var(--nb-shadow-offset) / 2), calc(var(--nb-shadow-offset) / 2));
-  box-shadow: calc(var(--nb-shadow-offset) / 2) calc(var(--nb-shadow-offset) / 2) 0 0 var(--nb-border);
+  box-shadow: var(--nb-shadow-e1);
 }
-:where(.ds-neobrutalist) :where(button, .ds-btn):focus-visible {
-  outline: 2px solid var(--nb-ring);
+:where(.ds-neobrutalist) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
+  outline: var(--nb-focus-ring-width) solid var(--nb-ring);
   outline-offset: 2px;
 }
 :where(.ds-neobrutalist) :where(button, .ds-btn):disabled {
@@ -172,6 +177,12 @@
   background: var(--nb-surface);
   box-shadow: var(--nb-shadow);
 }
+/* error：沿用 chart-2 换边与影，不铺红底 */
+:where(.ds-neobrutalist) :where(.ds-btn-error) {
+  border-color: var(--nb-chart-2);
+  box-shadow: var(--nb-shadow-offset) var(--nb-shadow-offset) 0 0 var(--nb-chart-2);
+}
+:where(.ds-neobrutalist) :where([hidden]) { display: none !important; }
 
 /* ---- 卡片：白底 + 2px 黑边 + 4px 硬阴影。它看起来就是一块贴上去的纸板 ---- */
 :where(.ds-neobrutalist) :where(.ds-card) {
@@ -208,7 +219,7 @@
   box-shadow: var(--nb-shadow);
 }
 :where(.ds-neobrutalist) :where(textarea) { height: auto; padding: var(--nb-space-md); }
-:where(.ds-neobrutalist) :where(input, textarea):focus {
+:where(.ds-neobrutalist) :is(input:focus, textarea:focus, input.is-focus-visible, textarea.is-focus-visible) {
   box-shadow: var(--nb-shadow), 0 0 0 2px var(--nb-surface), 0 0 0 4px var(--nb-ring);
 }
 :where(.ds-neobrutalist) :where(input, textarea)[aria-invalid="true"] {
@@ -284,4 +295,111 @@
   border: 0;
   border-top: var(--nb-border-w) solid var(--nb-border);
   margin: var(--nb-space-xl) 0;
+}
+
+/* ---- 浮层：e3 双倍硬影。只给对话框与下拉，普通卡片停在 e2 ---- */
+:where(.ds-neobrutalist) :where(.ds-elevated) {
+  border: var(--nb-border-style);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  box-shadow: var(--nb-shadow-e3);
+  padding: var(--nb-space-xl);
+  animation: nb-open var(--nb-duration) var(--nb-ease) both;
+}
+@keyframes nb-open {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- 面板挂载点：空 / 加载 / 错，都是同一块纸板的变体 ---- */
+:where(.ds-neobrutalist) :where(.ds-empty) {
+  border: var(--nb-border-style);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow);
+  padding: var(--nb-space-xl);
+  color: var(--nb-ink-weak);
+  font-size: var(--nb-text-sm);
+}
+:where(.ds-neobrutalist) :where(.ds-loading) {
+  border: var(--nb-border-style);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow);
+  padding: var(--nb-space-xl);
+  color: var(--nb-ink-weak);
+  font-size: var(--nb-text-sm);
+}
+:where(.ds-neobrutalist) :where(.ds-loading-track) {
+  position: relative;
+  height: var(--nb-progress-height);
+  margin-bottom: var(--nb-space-sm);
+  border: var(--nb-border-style);
+  background: var(--nb-canvas);
+  overflow: hidden;
+}
+:where(.ds-neobrutalist) :where(.ds-loading-track)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 25%;
+  background: var(--nb-chart-1);
+  animation: nb-progress calc(var(--nb-duration) * 6) var(--nb-ease) infinite;
+}
+@keyframes nb-progress {
+  from { transform: translateX(0); }
+  to   { transform: translateX(300%); }
+}
+:where(.ds-neobrutalist) :where(.ds-error) {
+  border: var(--nb-border-style);
+  border-color: var(--nb-chart-2);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow-offset) var(--nb-shadow-offset) 0 0 var(--nb-chart-2);
+  padding: var(--nb-space-xl);
+  color: var(--nb-ink);
+  font-size: var(--nb-text-sm);
+}
+
+/* ---- 展开态：没有 scaleY，只有纸板突然出现 ---- */
+:where(.ds-neobrutalist) :where(.ds-disclosure) {
+  border: var(--nb-border-style);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow);
+  padding: var(--nb-space-lg);
+}
+:where(.ds-neobrutalist) :where(.ds-disclosure[open]) {
+  animation: nb-open var(--nb-duration) var(--nb-ease) both;
+}
+:where(.ds-neobrutalist) :where(.ds-disclosure > summary) {
+  font-weight: var(--nb-weight-bold);
+  cursor: pointer;
+}
+:where(.ds-neobrutalist) :where(.ds-disclosure > summary:focus-visible) {
+  outline: var(--nb-focus-ring-width) solid var(--nb-ring);
+  outline-offset: 2px;
+}
+
+/* ---- 缺图降级：4:3 纸板 + chart-1 实色块，不用破图图标 ---- */
+:where(.ds-neobrutalist) :where(.ds-image-fallback) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: var(--nb-border-style);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow);
+  color: var(--nb-ink);
+  font-size: var(--nb-text-sm);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-neobrutalist) :where(*) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

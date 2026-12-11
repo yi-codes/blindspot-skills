@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Neobrutalist 的状态与表现层样本：六态、三档硬影、面板挂载点与媒体降级。">
+  <title>Neobrutalist · 状态样本</title>
+  <link rel="stylesheet" href="../styles/neobrutalist/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-neobrutalist.preview-root) { min-height: 100vh; }
+    .nb-spec {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--nb-space-2xl) 0 var(--nb-space-section);
+    }
+    .nb-head {
+      border: var(--nb-border-style);
+      border-radius: var(--nb-radius);
+      background: var(--nb-surface);
+      box-shadow: var(--nb-shadow);
+      padding: var(--nb-space-xl);
+      margin-bottom: var(--nb-space-2xl);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .nb-head h1 { margin: 0 0 var(--nb-space-sm); }
+    .nb-head p { margin: 0; }
+    .nb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--nb-space-xl);
+    }
+    .nb-cell {
+      border: var(--nb-border-style);
+      border-radius: var(--nb-radius);
+      background: var(--nb-surface);
+      box-shadow: var(--nb-shadow);
+      padding: var(--nb-space-xl);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .nb-cell h2 {
+      margin: 0 0 var(--nb-space-sm);
+      padding-bottom: var(--nb-space-sm);
+      border-bottom: var(--nb-border-style);
+      font-size: var(--nb-text-xl);
+    }
+    .nb-cell > p { margin: 0 0 var(--nb-space-lg); }
+    .nb-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nb-space-sm);
+      align-items: center;
+    }
+    .nb-row > * { max-width: 100%; }
+    .nb-cap {
+      margin: var(--nb-space-lg) 0 0 !important;
+      color: var(--nb-ink-weak);
+      font-size: var(--nb-text-xs);
+    }
+    .nb-stack > * + * { margin-top: var(--nb-space-lg); }
+    .nb-steps {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      gap: var(--nb-space-lg);
+    }
+    .nb-step {
+      border: var(--nb-border-style);
+      border-radius: var(--nb-radius);
+      background: var(--nb-surface);
+      padding: var(--nb-space-lg);
+      font-size: var(--nb-text-sm);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .nb-step-e1 { box-shadow: var(--nb-shadow-e1); }
+    .nb-step-e2 { box-shadow: var(--nb-shadow); }
+    .nb-step-e3 { box-shadow: var(--nb-shadow-e3); }
+    .nb-drawing {
+      display: block;
+      width: 100%;
+      height: 3rem;
+      margin-bottom: var(--nb-space-lg);
+      fill: none;
+      stroke: var(--nb-ink);
+      stroke-width: 2;
+    }
+    .nb-drawing-fill { fill: var(--nb-chart-1); stroke: var(--nb-ink); }
+    @media (max-width: 48rem) {
+      .nb-grid { grid-template-columns: 1fr; }
+      .nb-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-neobrutalist preview-root">
+    <main class="nb-spec">
+      <header class="nb-head">
+        <h1>Neobrutalist · 状态样本</h1>
+        <p>六态与三档硬影都来自同一套 token。这里没有光源：4px 右下实色块是纸板本身，不是被照出的投影。主分隔手段只有硬影，块与块不靠大留白分开。</p>
+      </header>
+
+      <div class="nb-grid">
+        <section class="nb-cell">
+          <h2>主操作六态</h2>
+          <p>默认纸板浮着，悬停平移进自己的影子，按下停在中途，禁用不动，错误换红影。</p>
+          <div class="nb-row">
+            <button type="button" class="ds-btn">确认发布</button>
+            <button type="button" class="ds-btn is-hover">确认发布</button>
+            <button type="button" class="ds-btn is-focus-visible">确认发布</button>
+            <button type="button" class="ds-btn is-active">确认发布</button>
+            <button type="button" class="ds-btn" disabled>无权限</button>
+            <button type="button" class="ds-btn ds-btn-error">驳回</button>
+          </div>
+          <p class="nb-cap">is-* 钩子用于静态复现；真实交互走同一组伪类规则，100ms linear 硬切。</p>
+        </section>
+
+        <section class="nb-cell nb-stack">
+          <h2>面板挂载点</h2>
+          <p>浮层比卡片厚一倍；空、加载、错各是同一块纸板的变体。</p>
+          <div class="ds-elevated">命令浮层：8px 零模糊硬影，边界仍是 2px 墨线。</div>
+          <div class="ds-empty">当前筛选下没有匹配的项目，清空条件即可重新查看。</div>
+          <div class="ds-loading">
+            <div class="ds-loading-track" aria-hidden="true"></div>
+            正在读取最近五分钟的记录，完成后会替换这块纸板。
+          </div>
+          <div class="ds-error">提交失败：网络返回 502，请检查连接后重试，已填内容仍保留。</div>
+        </section>
+
+        <section class="nb-cell">
+          <h2>三档纸板厚度</h2>
+          <p>2px 是按下，4px 是常态，8px 才给对话框。</p>
+          <div class="nb-steps">
+            <div class="nb-step nb-step-e1">e1 · 按压</div>
+            <div class="nb-step nb-step-e2">e2 · 卡片</div>
+            <div class="nb-step nb-step-e3">e3 · 浮层</div>
+          </div>
+          <div class="nb-row" style="margin-top: var(--nb-space-xl);">
+            <span class="ds-tag">草稿</span>
+            <span class="ds-tag">待确认</span>
+            <button type="button" class="ds-btn ds-btn-neutral">次级操作</button>
+          </div>
+        </section>
+
+        <section class="nb-cell">
+          <h2>展开与媒体降级</h2>
+          <p>线稿用 2px 墨描边，缺图保留 4:3 纸板，不用破图图标。</p>
+          <details class="ds-disclosure" open>
+            <summary>纸板规则</summary>
+            <p>可点的东西才平移。不可点的卡片保持原位，因为它没有"按下去"这回事。</p>
+          </details>
+          <svg class="nb-drawing" viewBox="0 0 240 48" role="img" aria-label="三块纸板的线稿示意">
+            <rect x="1" y="1" width="70" height="36"></rect>
+            <rect x="85" y="1" width="70" height="36"></rect>
+            <rect x="169" y="1" width="70" height="36"></rect>
+            <path d="M8 38 L70 38 M92 42 L154 42 M176 46 L238 46"></path>
+            <rect class="nb-drawing-fill" x="12" y="10" width="24" height="14"></rect>
+          </svg>
+          <div class="ds-image-fallback">图片未加载<br>保留 4:3 纸板占位</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

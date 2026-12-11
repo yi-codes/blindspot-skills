@@ -80,66 +80,127 @@ spacing:
   measure: 38em
 
 components:
-  button:
-    backgroundColor: "{colors.main}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.base}"
-    height: 40px
-    padding: 0 16px
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.base}"
-    padding: 24px
-  field:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.base}"
-    height: 40px
-    padding: 0 12px
-  tag:
-    backgroundColor: "{colors.chart-3}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.base}"
-    padding: 4px 8px
-  dialog:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.base}"
-    width: 440px
-    padding: 24px
-
+  action.backgroundColor: "{colors.main}"
+  action.textColor: "{colors.ink}"
+  action.borderColor: "{colors.ink}"
+  action.typography: "{typography.body-sm}"
+  action.rounded: "{rounded.base}"
+  action.height: 40px
+  action.padding: 0 16px
+  action.shadow: "{elevation.e2}"
+  action.derived: "推导：既有按钮规格 main 底 + ink 字（7.05:1），2px 墨边、5px 圆角、4px 零模糊硬影"
+  action-hover.transform: "translate(4px, 4px)"
+  action-hover.shadow: "none"
+  action-hover.derived: "推导：位移量与 --nb-shadow-offset 同为 4px，纸板压进自己的影子；不换底色"
+  action-active.transform: "translate(2px, 2px)"
+  action-active.shadow: "{elevation.e1}"
+  action-active.derived: "推导：2px 是 4px 的一半，按下停在中途；保留半格硬影表示已按到底"
+  action-focus-visible.outlineColor: "{colors.ink}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：沿用 tokens.css 既有的 2px 墨环 + 2px offset；浅蓝与白底上都看得见，不引入第三色"
+  action-disabled.opacity: "0.5"
+  action-disabled.shadow: "{elevation.e2}"
+  action-disabled.derived: "推导：保留既有 0.5 透明度与纸板原位，不平移、不变亮，一眼看出按不动"
+  action-error.borderColor: "{colors.chart-2}"
+  action-error.shadow: "4px 4px 0 0 {colors.chart-2}"
+  action-error.derived: "推导：错误把 chart-2 换进 2px 边与硬影，色相来自既有五色，不新增红色"
+  card.backgroundColor: "{colors.surface}"
+  card.textColor: "{colors.ink}"
+  card.borderColor: "{colors.ink}"
+  card.rounded: "{rounded.base}"
+  card.padding: 24px
+  card.shadow: "{elevation.e2}"
+  card.derived: "推导：白纸板 + 2px 墨边 + 4px 硬影；不可点的卡不平移，动的一定能点"
+  card-interactive.hoverTransform: "translate(4px, 4px)"
+  card-interactive.derived: "推导：与 action-hover 同一物理叙事；e2 到 none 的切换只给可点卡片"
+  field.backgroundColor: "{colors.surface}"
+  field.textColor: "{colors.ink}"
+  field.borderColor: "{colors.ink}"
+  field.typography: "{typography.body-sm}"
+  field.rounded: "{rounded.base}"
+  field.height: 40px
+  field.padding: 0 12px
+  field.derived: "推导：既有 field 规格；聚焦不撤影，改在影外加白/墨双环"
+  field-hover.borderColor: "{colors.ink}"
+  field-hover.derived: "推导：字段悬停不换色，2px 墨边保持原状；这里没有第二级灰可用"
+  field-focus-visible.ringOuter: "0 0 0 2px {colors.surface}, 0 0 0 4px {colors.ink}"
+  field-focus-visible.derived: "推导：沿用既有聚焦双环：先白 2px 隔出纸板，再墨 2px 收口，4px 硬影留在最外层"
+  field-disabled.opacity: "0.5"
+  field-disabled.derived: "推导：与 action-disabled 同语义，输入框保持原位与硬影"
+  field-error.borderColor: "{colors.chart-2}"
+  field-error.shadow: "4px 4px 0 0 {colors.chart-2}"
+  field-error.derived: "推导：既有 [aria-invalid] 实现；红影替换墨影，零模糊不变"
+  tag.backgroundColor: "{colors.chart-3}"
+  tag.textColor: "{colors.ink}"
+  tag.typography: "{typography.label-md}"
+  tag.rounded: "{rounded.base}"
+  tag.padding: 4px 8px
+  tag.derived: "推导：贴纸语义——实色黄底 + 2px 墨边 + 12px/700；黄底配墨字远高于 4.5:1"
+  table.borderColor: "{colors.ink}"
+  table.headerBackgroundColor: "{colors.canvas}"
+  table.rowBorderColor: "{colors.ink}"
+  table.derived: "推导：2px 外框 + 2px 行线 + canvas 表头，沿用既有表格；不做斑马纹"
+  dialog.backgroundColor: "{colors.surface}"
+  dialog.textColor: "{colors.ink}"
+  dialog.borderColor: "{colors.ink}"
+  dialog.rounded: "{rounded.base}"
+  dialog.width: 440px
+  dialog.padding: 24px
+  dialog.shadow: "{elevation.e3}"
+  dialog.derived: "推导：8px 零模糊硬影是 4px 纸板的两倍厚度，沿用既有 .ds-dialog；遮罩仍是 --nb-overlay"
+  dialog-open.transition: "{motion.durationFast} linear opacity"
+  dialog-open.derived: "推导：只让透明度走 100ms 硬切，不做缩放或位移，避免软化纸板边缘"
+  panel-elevated.shadow: "{elevation.e3}"
+  panel-elevated.derived: "推导：只有对话框与浮层抬到 e3，普通卡片停在 e2；层级靠纸板厚度而非模糊光"
+  panel-empty.backgroundColor: "{colors.surface}"
+  panel-empty.borderColor: "{colors.ink}"
+  panel-empty.shadow: "{elevation.e2}"
+  panel-empty.derived: "推导：空态是一块没有内容的纸板，保留 2px 墨边与 4px 硬影；文案用 --nb-ink-weak"
+  panel-loading.trackColor: "{colors.surface}"
+  panel-loading.barColor: "{colors.chart-1}"
+  panel-loading.derived: "推导：4px 高的 chart-1 实色块在白轨道上平移，100ms 硬切步进；不用旋转指示器"
+  panel-error.borderColor: "{colors.chart-2}"
+  panel-error.shadow: "4px 4px 0 0 {colors.chart-2}"
+  panel-error.textColor: "{colors.ink}"
+  panel-error.derived: "推导：错误不改整块底色，只用 chart-2 替换边与影；正文仍为墨色，遵守不铺红底"
+  detail-open.transform: "none"
+  detail-open.derived: "推导：展开态只切透明度，不做 scaleY；纸板边缘在打开前后保持同一形状"
 elevation:
-  lightSource: top-left
+  lightSource: "none —— 阴影恒为右下 4px 实色块，不模拟光"
   steps: 3
-  e1: "0 1px 2px rgba(15,23,42,0.06)"
-  e2: "0 4px 12px rgba(15,23,42,0.10)"
-  e3: "0 12px 32px rgba(15,23,42,0.14)"
-  topHighlight: "inset 0 1px 0 rgba(255,255,255,0.60)"
+  e1: "2px 2px 0 0 {colors.ink}"
+  e2: "4px 4px 0 0 {colors.ink}"
+  e3: "8px 8px 0 0 {colors.ink}"
+  topHighlight: "none —— 纸板不反光，禁止 inset 高光"
   borderLight: "{colors.surface}"
-  borderDark: "{colors.canvas}"
+  borderDark: "{colors.ink}"
   separator: shadow
+  derived: "推导：e2 从 tokens.css 既有 --nb-shadow 原样折出（4px/0 模糊）；e1 是 active 的半程 2px，e3 是 dialog 双倍 8px；不定义深色阶梯（Known Gaps）"
 media:
   logoType: wordmark
-  logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
+  logoRule: "字标用 {typography.headline-md} 700 与正文同族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px，不加投影与渐变"
   imageRadius: "{rounded.base}"
   imageRatio: "4:3"
-  imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
-  background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
-  iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
-  emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
+  imageTreatment: "去饱和 6%，不加投影；与底色相接处用 2px {colors.ink} 实边收口，禁止圆角之外的柔化"
+  drawingRule: "定制 SVG 统一用 2px {colors.ink} 描边，实色填充只取 {colors.chart-1} 至 {colors.chart-5}，零模糊零渐变"
+  background: "纯色 {colors.canvas}，无纹理、无氛围渐变；层次只由白色纸板与墨色硬影给出"
+  iconRule: "2px 描边，20px 基准，与正文同色 {colors.ink}，不使用彩色图标"
+  emptyState: "{colors.surface} 纸板 + 2px 墨边 + 4px 硬影，一行说明文字；不放装饰插画和大号图标"
+  imageLoading: "缺图时保留 4:3 白底纸板 + 2px 墨边，中央放 {colors.chart-1} 实色几何占位，不出现破图图标"
+  darkBackground: "不定义深色背景（Known Gaps）：浅蓝画布是唯一底色，深色版会变成霓虹赛博，属于另一套语言"
 motion:
-  easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
-  durationFast: 120ms
-  durationBase: 200ms
-  hover: "背景升一档明度，位移 0；有阴影时抬高一级"
-  focusRing: "3px solid {colors.main}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
-  reducedMotion: "全部过渡降到 1ms，去掉位移"
+  easing: "linear"
+  durationFast: 100ms
+  durationBase: 100ms
+  hover: "整体平移 4px 进自己的硬影，阴影归零；不靠变色，不抬高一档"
+  focusRing: "2px solid {colors.ink}，offset 2px，焦点双环不被 5px 圆角裁切"
+  openTransition: "对话框与浮层以 100ms linear 透明度切入，硬影同时出现；不做 scaleY 或位移"
+  reducedMotion: "平移与透明度过渡降到 1ms；2px 墨边与 4px 硬影保留，它们承担结构而不是动效"
   dragUsesSpring: false
+  focusRingWidth: 2px
+  loading: "进度块 100ms linear 步进平移，不旋转、不发光；加载文案用 --nb-ink-weak"
+  derived: "推导：easing 与时长取 tokens.css 既有 --nb-ease=linear / --nb-duration=100ms；改变原模板的 0.2/0.8/0.2/1 与 120/200ms，因为正文已明确要求硬切"
 ---
 ## Overview
 
@@ -217,14 +278,13 @@ Neobrutalist 是从**网页的粗野主义**（brutalist web）进化来的一�
 
 ## Elevation & Depth
 
-**只有一层深度，而且是假的。**
+**深度只有三档，而且都是假的。**
 
-`4px 4px 0 0` 的黑色实块 —— 它不是阴影，是一块偏移的色块。所以：
+- `{elevation.e1}`：2px 右下硬影，只出现在 active 的半程按压。
+- `{elevation.e2}`：4px 右下硬影，按钮、卡片、输入框、空态的默认厚度。
+- `{elevation.e3}`：8px 右下硬影，对话框与浮层才用，表示"更厚一块纸板"。
 
-- **模糊半径恒为 0。** 一旦有模糊，它就从"纸板"变成"投影"，整套语言的物理逻辑崩了。
-- **阴影方向恒为右下。** 不随光源变，因为这里没有光源。
-- **悬停时元素平移到阴影的位置、阴影消失。** 这是唯一允许的"动"，它表达的是"被按下去"。
-- 对话框用 8px（双倍）阴影，因为它"更厚"。
+三档都不带模糊、不带高光。阴影方向恒为右下，不随光源变——这里没有光源。唯一允许的"动"是悬停时元素平移进自己的影子，见 `{components.action-hover.transform}`。
 
 ## Shapes
 
@@ -234,44 +294,64 @@ Neobrutalist 是从**网页的粗野主义**（brutalist web）进化来的一�
 
 线宽只有 **2px**。不用 1px（在浅蓝底上像铅笔线），不用 3px（会抢字）。
 
+## Material & Elevation
+
+`{elevation.lightSource}`；共 `{elevation.steps}` 级——`{elevation.e1}` 贴面按压、`{elevation.e2}` 纸板、`{elevation.e3}` 浮层。
+
+所有值都是对既有 `tokens.css` 的推导，不是新材质：`--nb-shadow` 本来就是 `4px 4px 0 0`，`--nb-shadow-offset` 是 4px，对话框本来就写死 `calc(2 * var(--nb-shadow-offset))`。`{elevation.topHighlight}` 明确拒绝 inset 高光——纸板不反光。主分隔手段只有 `{elevation.separator}`：块与块靠那 4px 墨色实块分开，不靠 48px 留白，也不靠第二级灰线。
+
+不定义深色阶梯：`{elevation.derived}`。浅色上也不做居中发光，任何 `0 0 Npx` 的投影都会把这风格变成廉价塑料。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
+
+新增两条可复现降级：**线稿** `{media.drawingRule}`，**缺图** `{media.imageLoading}`。`{media.darkBackground}` 说明为什么这里不存在深色背景规则。所有图像规则都从既有 token 推导，不引入第二套色板；只写规则不写品牌资产。
+
+## Motion & States
+
+曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`；这里刻意推翻模板里的 0.2/0.8/0.2/1 与 120/200ms，因为正文早就写明"硬切，不用缓动"。
+
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`；加载：`{motion.loading}`。交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，逐项定义见下一节。`prefers-reduced-motion` 时 `{motion.reducedMotion}`；`{motion.derived}` 记录了每个值的来源。
+
 ## Components
 
-### button
+组件字段按扁平点号键列出，便于 agents 直接查到单个状态；每条 `.derived` 都说明它从哪里推导。来源只有两类：`tokens.css` 里已经存在的声明，以及 `{colors.*}` / `{elevation.*}` / `{motion.*}` 的组合。
 
-`{colors.main}` 底 + **黑字** + 2px 黑边 + 5px 圆角 + 4px 硬阴影。高度 40px，左右内边距 16px。
+### 主操作 action
 
-悬停：`translate(4px, 4px)` + `box-shadow: none`。按钮整体移到阴影原来的位置。
-按下：平移 2px，阴影缩到 2px。
-禁用：透明度 50%，不平移。
+`{components.action.backgroundColor}` 底、`{components.action.textColor}` 字、2px 墨边、`{components.action.rounded}` 圆角、`{components.action.shadow}` 硬影，高 `{components.action.height}`。
 
-**这三个状态是一条连续的物理叙事**：纸板浮着 → 被按下去 → 按到底 → 不能按。不要改成变色。
+| 状态 | 值 | 物理含义 |
+|---|---|---|
+| default | `{components.action.derived}` | 纸板浮着 |
+| hover | `{components.action-hover.transform}`，影归零 | 整体压进自己的影子，不换底色 |
+| focus-visible | `{components.action-focus-visible.outlineWidth}` 墨环，offset `{components.action-focus-visible.outlineOffset}` | 纸板还在，多一圈焦点标记 |
+| active | `{components.action-active.transform}`，影缩到 `{components.action-active.shadow}` | 按到底，停在中途 |
+| disabled | `{components.action-disabled.opacity}`，影保留 | 看得见但按不动 |
+| error | `{components.action-error.borderColor}` 边 + `{components.action-error.shadow}` 影 | 错误换影色，不铺红底 |
 
-### card
+**这五态是一条连续的物理叙事**，改成变色就散了。
 
-白底 + 2px 黑边 + 5px 圆角 + 4px 硬阴影 + 24px 内边距。
+### 卡片 card 与可点卡片 card-interactive
 
-可点的卡片用同一个交互（平移到阴影位置）。不可点的卡片**不动**——动的东西一定是能点的。
+`{components.card.backgroundColor}` + 2px 墨边 + `{components.card.rounded}` + `{components.card.shadow}` + `{components.card.padding}` 内边距。可点版本才继承 `{components.card-interactive.hoverTransform}`；不可点的卡片不动——动的东西一定能点。
 
-### field
+### 输入框 field
 
-白底 + 2px 黑边 + 5px 圆角 + 4px 硬阴影，高 40px，左右 12px。
+`{components.field.backgroundColor}` + 2px 墨边 + 4px 硬影，高 `{components.field.height}`。聚焦时不撤影，而是叠 `{components.field-focus-visible.ringOuter}`；错误态换成 `{components.field-error.borderColor}` 边与 `{components.field-error.shadow}` 影；禁用态 `{components.field-disabled.opacity}`。悬停态 `{components.field-hover.derived}`——这套风格没有第二级灰，不能靠淡化表达可交互。
 
-聚焦时**不移除阴影**，而是在阴影外面加一圈 2px 白 + 2px 黑的环。这样"纸板"还在，只是多了一圈聚焦标记。
-错误时**阴影变红**（`{colors.chart-2}` 的 4px 实块），边线也变红。
+### 标签 tag 与表格 table
 
-### tag
+标签是贴纸：`{components.tag.backgroundColor}` 实底 + 墨边 + `{components.tag.typography}`，不透明、不淡、不加圆角超过 5px。表格是 `{components.table.borderColor}` 外框 + `{components.table.rowBorderColor}` 行线 + `{components.table.headerBackgroundColor}` 表头，不做斑马纹。
 
-实色块（默认黄 `{colors.chart-3}`）+ 2px 黑边 + 12px 700 字重 + 4px/8px 内边距。
+### 对话框 dialog 与展开态 dialog-open
 
-**不透明、不淡、不加圆角超过 5px。** 标签在这套风格里是一个"贴纸"，不是一个"提示"。
+`{components.dialog.backgroundColor}` + 2px 墨边 + `{components.dialog.shadow}` + `{components.dialog.padding}`，宽 `{components.dialog.width}`；遮罩用既有的 `--nb-overlay`。展开是 `{components.dialog-open.transition}`，`{components.detail-open.derived}`——不做 scaleY，纸板边缘在打开前后保持同一形状。
 
-### table
+### 面板挂载点
 
-2px 外框 + 行间 2px 黑线 + 表头浅蓝底。**不用斑马纹**——斑马纹是柔和的替代品，这里不需要柔和。
-
-### dialog
-
-白底 + 2px 黑边 + **8px 硬阴影**（比卡片厚一倍）+ 遮罩 `rgba(0,0,0,0.8)`（0.8 是原值，比常见的 0.5 重得多，因为这套风格的遮罩要真的把后面压暗）。
+空：`{components.panel-empty.derived}`。加载：`{components.panel-loading.derived}`。错误：`{components.panel-error.derived}`。三者都是同一块纸板的变体，不引入新形状；没有"加载中却报没有结果"的歧义。
 
 ## Do's and Don'ts
 
@@ -325,29 +405,7 @@ Neobrutalist 是从**网页的粗野主义**（brutalist web）进化来的一�
 - **DM Sans 需要自托管或走 Google Fonts**，离线环境会退到系统无衬线，几何感会掉一半。
 - 没有定义暗色版。粗野主义的暗色版很容易变成"霓虹赛博"，那不是同一套语言，所以暂不做。
 - 没有定义移动端。1300px 版心和小屏的适配需要重排成单列，规则未写。
-- 没有定义表单校验的错误文案层级（只有红色阴影，没有错误文字样式）。
-- 没有定义空状态和加载态。
+- 错误态现在有边、影与文字色的层级（`{components.panel-error.derived}`），但**错误文案句式**仍未规定：一句话说清"哪里错了、怎么改"，不要只写"输入无效"。
+- 空态与加载态已作为纸板变体补齐（`{components.panel-empty.derived}` / `{components.panel-loading.derived}`），但仍缺真实长文案压力测试：长句会把 4px 硬影的视觉重量压垮，需在具体页面里再验。
 - 图表五色里有三个（红 #FF4D50、黄 #FACC00、绿 #05E17A）**对白底对比度不足 3:1**，只能做填充块、不能做文字。要用它们做文字时必须配黑边。
 - 生图侧说明在 `prompt.md`——这套风格的配图应该像"印刷品"，不像照片。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
