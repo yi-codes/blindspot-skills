@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Civic 的组件六态、线宽层级与媒体降级样本。">
+  <title>Civic · 状态样本</title>
+  <link rel="stylesheet" href="../styles/civic/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-civic.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(60rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--cv-space-6) 0 var(--cv-space-9);
+    }
+    .spec-head {
+      border-top: var(--cv-rule-narrow) solid var(--cv-line-strong);
+      padding-top: var(--cv-space-4);
+      margin-bottom: var(--cv-space-7);
+    }
+    .spec-head h1 { margin-bottom: var(--cv-space-3); }
+    .spec-head p { color: var(--cv-ink-secondary); max-width: var(--cv-measure); }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--cv-space-6);
+    }
+    .spec-cell {
+      padding: var(--cv-space-4);
+      border: var(--cv-border);
+      overflow-wrap: anywhere;
+    }
+    .spec-head, .spec-rule { overflow-wrap: anywhere; }
+    .spec-cell > h2 {
+      margin: 0 0 var(--cv-space-2);
+      padding-bottom: var(--cv-space-3);
+      border-bottom: var(--cv-border);
+      font-size: var(--cv-text-md1);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--cv-space-4);
+      color: var(--cv-ink-secondary);
+      font-size: var(--cv-text-sm);
+    }
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cv-space-2);
+      align-items: flex-start;
+    }
+    .spec-caption {
+      margin: var(--cv-space-4) 0 0 !important;
+      color: var(--cv-ink-faint) !important;
+      font-size: var(--cv-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--cv-space-4); }
+    .spec-field { margin-bottom: 0; max-width: none; }
+    .spec-rules {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--cv-space-2);
+    }
+    .spec-rule {
+      padding-left: var(--cv-space-2);
+      background: var(--cv-canvas);
+    }
+    .spec-rule-1 { border-left: 1px solid var(--cv-line); }
+    .spec-rule-2 { border-left: var(--cv-border-form); }
+    .spec-rule-4 { border-left: var(--cv-rule-narrow) solid var(--cv-line-strong); }
+    .spec-rule-5 { border-left: var(--cv-rule) solid var(--cv-error); }
+    .spec-rule-10 { border-left: var(--cv-rule-wide) solid var(--cv-link); }
+    .spec-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 3 / 2;
+      border: var(--cv-border);
+      background: var(--cv-surface);
+      color: var(--cv-ink-secondary);
+      font-size: var(--cv-text-sm);
+      text-align: center;
+    }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-civic preview-root">
+    <main class="spec">
+      <header class="spec-head">
+        <h1>Civic · 状态样本</h1>
+        <p>同一套 token 下的六态、线宽层级与媒体降级。零阴影、零圆角：层级只靠 1 / 2 / 4 / 5 / 10px 线宽与 surface 淡底，没有一处投影。</p>
+      </header>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>默认、悬停、焦点、按下、禁用、错误</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn">确认提交</button>
+            <button type="button" class="ds-btn is-hover">确认提交</button>
+            <button type="button" class="ds-btn is-focus-visible">确认提交</button>
+            <button type="button" class="ds-btn is-active">确认提交</button>
+            <button type="button" class="ds-btn" disabled>无权限</button>
+            <button type="button" class="ds-btn ds-btn-error">驳回</button>
+          </div>
+          <p class="spec-caption">is-* 钩子只用于复现；真实交互走同一组 hover / focus-visible / active 规则，按下时底部 2px 厚度消失。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>线宽即层级</h2>
+          <p>本风格没有 z 轴，五档线宽承担全部分层</p>
+          <div class="spec-rules">
+            <div class="spec-rule spec-rule-1">1px · 表格行线与装饰分隔</div>
+            <div class="spec-rule spec-rule-2">2px · 表单边框与按钮边</div>
+            <div class="spec-rule spec-rule-4">4px · 区块分隔（narrow rule）</div>
+            <div class="spec-rule spec-rule-5">5px · 错误框与错误左条</div>
+            <div class="spec-rule spec-rule-10">10px · 提示条与警告左条</div>
+          </div>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>空态、加载、错态与抬升区各有自己的形状</p>
+          <div class="ds-elevated">抬升区：2px 墨边 + 白底，绝不投影。</div>
+          <div class="ds-empty">本筛选条件下没有匹配的记录。</div>
+          <div class="ds-loading">正在读取最近五分钟的办理进度。</div>
+          <div class="ds-error">提交失败：证件号码格式有误，请返回修改。</div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>表单与链接</h2>
+          <p>标签在框上方、加粗、19px；链接悬停靠下划线加粗</p>
+          <div class="spec-field ds-field">
+            <label class="ds-label" for="civic-id">证件号码</label>
+            <span class="ds-hint">请填写 18 位居民身份证号码。</span>
+            <input id="civic-id" type="text" value="11010119900307****" aria-invalid="true">
+            <span class="ds-error-message">证件号码位数不足，请重新填写。</span>
+          </div>
+          <p><a href="#sample">查看办理说明</a> · <a href="#sample">下载申请表（PDF）</a></p>
+          <div class="spec-row" style="margin-top: var(--cv-space-4);">
+            <span class="ds-tag">已完成</span>
+            <button type="button" class="ds-btn ds-btn-secondary">返回上一步</button>
+          </div>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>展开与媒体降级</h2>
+          <p>展开即时显隐；线稿单色，缺图保留 3:2 占位</p>
+          <details class="ds-disclosure" open>
+            <summary>材料清单</summary>
+            <p>身份证原件、申请表一份、近期一寸照片两张。</p>
+          </details>
+          <svg class="ds-drawing" viewBox="0 0 144 40" role="img" aria-label="办理流程线稿示意" style="width: 9rem; height: 2.5rem;">
+            <rect x="1" y="1" width="142" height="38"></rect>
+            <path d="M12 20 L44 20 M44 20 L44 12 L78 12 M44 20 L78 20 M78 28 L132 28"></path>
+          </svg>
+          <div class="spec-photo">图片未加载 · 保留 3:2 占位与一行来源</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
