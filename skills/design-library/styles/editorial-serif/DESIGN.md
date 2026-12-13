@@ -90,46 +90,91 @@ spacing:
   section: 104px
   measure: 34em
 components:
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.none}"
-    padding: 24px
-  card-divider:
-    backgroundColor: "{colors.ink}"
-    height: 2px
-  button-primary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    borderColor: "{colors.ink}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.none}"
-    padding: 12px 28px
-  button-primary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.canvas}"
-  eyebrow:
-    textColor: "{colors.primary}"
-    typography: "{typography.label-caps}"
-  tag:
-    backgroundColor: "{colors.primary-soft}"
-    textColor: "{colors.primary-active}"
-    typography: "{typography.label-caps}"
-    rounded: "{rounded.none}"
-    padding: 4px 8px
-  figure:
-    textColor: "{colors.ink}"
-    typography: "{typography.figure-numeral}"
+  card.backgroundColor: "{colors.surface}"
+  card.borderTop: "2px solid {colors.ink}"
+  card.rounded: "{rounded.none}"
+  card.padding: 24px
+  card.derived: "推导：沿用既有 card —— surface 底 + 2px 墨顶线（原 card-divider）+ 24px 内边距；卡片之间靠 {spacing.lg} 留白分隔，不用投影，与 Elevation & Depth 的纸面约束一致"
+  action.backgroundColor: "transparent"
+  action.textColor: "{colors.ink}"
+  action.borderColor: "{colors.ink}"
+  action.typography: "{typography.body-sm}"
+  action.rounded: "{rounded.none}"
+  action.padding: 12px 28px
+  action.derived: "推导：沿用 button-primary —— 透明底 + 1px 墨边 + 墨字 + 0.08em 字距；反色是它的辨识点，不靠加色"
+  action-hover.backgroundColor: "{colors.ink}"
+  action-hover.textColor: "{colors.canvas}"
+  action-hover.derived: "推导：悬停沿用既有 button-primary:hover 反色 —— 墨底纸字；无位移、无缩放、无阴影，纸面不做光学抬升"
+  action-active.backgroundColor: "{colors.ink}"
+  action-active.textColor: "{colors.canvas}"
+  action-active.transform: "translateY(1px)"
+  action-active.derived: "推导：按下保持反色并整体下移 1px（hairline 的一半）作为行程反馈；本风格零阴影，1px 位移是唯一可用的物理按压信号"
+  action-focus-visible.outline: "{motion.focusRingWidth} solid {colors.primary}，offset 2px"
+  action-focus-visible.derived: "推导：焦点环取 motion.focusRing —— 3px 赭红实线 + 2px offset；赭红是全站唯一暖色，用它标记'键盘在这里'不引入第二色相"
+  action-disabled.opacity: 0.5
+  action-disabled.cursor: "not-allowed"
+  action-disabled.derived: "推导：禁用退到 50% 透明 + 禁止光标；纸面上不用灰底填充，避免和 {colors.surface-alt} 区块底混淆"
+  action-error.borderColor: "{colors.primary-active}"
+  action-error.textColor: "{colors.primary-active}"
+  action-error.derived: "推导：错误操作换 primary-active 深赭边 + 同色字（对 canvas 约 9:1），不铺红底、不加第二个色相；'被红笔圈出'是编辑体的语义"
+  action-ghost.backgroundColor: "transparent"
+  action-ghost.textColor: "{colors.ink-muted}"
+  action-ghost.borderColor: "{colors.hairline}"
+  action-ghost.derived: "推导：次要动作用 hairline 边 + ink-muted 字退一档；仍零圆角零阴影，靠线宽与字色分级，不新增色值"
+  link.textColor: "{colors.primary-active}"
+  link.textDecoration: "underline 1px，offset 0.2em"
+  link.derived: "推导：正文链接沿用 tokens.css a 规则 —— primary-active 字 + 1px 下划线 + 0.2em offset；赭红只落在链接与栏目名上"
+  link-hover.textColor: "{colors.primary}"
+  link-hover.textDecoration: "underline 2px"
+  link-hover.derived: "推导：悬停由深赭提到 {colors.primary} 并把下划线 1px 加粗到 2px —— 变色之外再加粗，色觉障碍下也读得出"
+  link-active.textColor: "{colors.primary-active}"
+  link-active.derived: "推导：按下回到 primary-active 深赭，与默认同色但配合 2px 下划线保留按压痕迹；不位移、不缩放"
+  link-focus-visible.outline: "{motion.focusRingWidth} solid {colors.primary}，offset 2px"
+  link-focus-visible.derived: "推导：链接焦点同主操作 —— 3px 赭红环 + 2px offset；同一套焦点语法贯穿全站，不用改为虚线"
+  link-disabled.opacity: 0.5
+  link-disabled.derived: "推导：禁用链接退到 50% 透明并去掉下划线，仍是可读的 ink-muted 语义，不用假色"
+  link-error.textColor: "{colors.primary-active}"
+  link-error.textDecoration: "underline 2px dotted"
+  link-error.derived: "推导：错误 / 失效链接用深赭 + 2px 点线下划线，语义来自线型而非第二个色相"
+  eyebrow.textColor: "{colors.primary}"
+  eyebrow.typography: "{typography.label-caps}"
+  eyebrow.derived: "推导：栏目名沿用 eyebrow —— label-caps + primary；每个区块最多一次，多了就成了装饰"
+  tag.backgroundColor: "{colors.primary-soft}"
+  tag.textColor: "{colors.primary-active}"
+  tag.typography: "{typography.label-caps}"
+  tag.rounded: "{rounded.none}"
+  tag.padding: 4px 8px
+  tag.derived: "推导：标签沿用既有 tag —— primary-soft 底 + primary-active 字 + 直角；唯一的浅暖斑，面积要小"
+  figure.typography: "{typography.figure-numeral}"
+  figure.derived: "推导：数字沿用 figure —— 衬线 oldstyle-nums；用字号和字形做强调，不用色块"
+  panel-elevated.backgroundColor: "{colors.surface}"
+  panel-elevated.borderColor: "{colors.hairline}"
+  panel-elevated.borderTop: "2px solid {colors.ink}"
+  panel-elevated.derived: "推导：本风格无 z 轴，所谓'抬升'仅是 surface 底 + 1px hairline 四边 + 2px 墨顶线（card-divider）；绝不投影，这是本风格对 elevation 的反定义"
+  panel-empty.backgroundColor: "{colors.surface-alt}"
+  panel-empty.textColor: "{colors.ink-muted}"
+  panel-empty.derived: "推导：空态退到 surface-alt 淡底 + 一行 ink-muted 说明；不放装饰插画和大号图标（media.emptyState）"
+  panel-loading.barColor: "{colors.primary}"
+  panel-loading.textColor: "{colors.ink-muted}"
+  panel-loading.derived: "推导：加载用 2px primary 进度线走 hairline 轨道，配 ink-muted 文案；刷新中不把'还没查完'报成'没有结果'"
+  panel-error.borderLeft: "2px solid {colors.primary-active}"
+  panel-error.textColor: "{colors.primary-active}"
+  panel-error.derived: "推导：错误面板用 2px 深赭左条 + 同色字，不铺红底；'红笔批注'是编辑体里唯一的错误语言"
+  detail-open.borderColor: "{colors.hairline}"
+  detail-open.summaryTextColor: "{colors.ink}"
+  detail-open.derived: "推导：展开态即时显隐，不做 scaleY —— 纸面没有体积；只把 summary 从 ink-muted 提到 ink 并保留 hairline 顶线标记已展开"
 
 elevation:
-  lightSource: top-left
+  lightSource: "none —— 纸面不模拟光；层级靠 hairline 1px 线与墨顶线 2px"
   steps: 3
-  e1: "0 1px 2px rgba(15,23,42,0.06)"
-  e2: "0 4px 12px rgba(15,23,42,0.10)"
-  e3: "0 12px 32px rgba(15,23,42,0.14)"
-  topHighlight: "inset 0 1px 0 rgba(255,255,255,0.60)"
+  e1: "border-bottom 1px solid {colors.hairline} —— 表格行线 / 装饰分隔"
+  e2: "border-top 2px solid {colors.ink} —— 卡片与上文的分隔（card-divider）"
+  e3: "底色差 {colors.surface-alt} —— 引文 / 注释 / 边栏，靠明度不靠投影"
+  topHighlight: "none —— 纸面无高光；唯一的'实体感'是卡片顶部 2px 墨线，不是投影"
   borderLight: "{colors.hairline}"
-  borderDark: "{colors.ink-faint}"
-  separator: shadow
+  borderDark: "{colors.ink}"
+  separator: border
+  derived: "推翻模板投影阶梯：模板的 e1/e2/e3 rgba 模糊投影、白色 inset 顶高光与 separator: shadow 正面违反本风格 Overview / Elevation & Depth / Shapes 三节的'零阴影、hairline 唯一分隔、没有高度概念'硬约束，tokens.css 也从未实现。以既有实现为准，把阶梯改写为 1px 线 / 2px 墨顶线 / 一档底色差；阴影与居中发光都不参与分层，不定义深色阶梯（Known Gaps：深色会失去纸感）"
 media:
   logoType: wordmark
   logoRule: "字标沿用显示字族，右侧留 0.5em；图形标只用单色 {colors.ink}，最小 24px"
@@ -137,17 +182,23 @@ media:
   imageRatio: "4:3"
   imageTreatment: "去饱和 6%，不加投影；与底色相接处用 1px 描边收口"
   background: "纯色 {colors.canvas}，无纹理、无氛围渐变"
+  drawingRule: "正文不放装饰插画；如用线稿，1.6px 单色 {colors.ink-faint} 细线只画结构示意，不画正文、不用彩色图标，与 hairline 分隔语言一致"
+  imageLoading: "未加载时保留 {media.imageRatio} 占位与 {colors.surface-alt} 底，占位内写一行来源；不显示碎图标、不用转圈动画假装有内容"
   iconRule: "1.6px 描边，20px 基准，与正文同色，不使用彩色图标"
   emptyState: "淡底 + 一行说明文字，不放装饰插画和大号图标"
+  darkBackground: "不定义深色背景：本风格靠冷灰白纸 {colors.canvas} 与墨色 {colors.ink} 的对比基线成立，硬改深色会失去编辑感（Known Gaps）"
 motion:
   easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
   durationFast: 120ms
   durationBase: 200ms
-  hover: "背景升一档明度，位移 0；有阴影时抬高一级"
+  hover: "背景反色或升一档明度，位移 0；本风格零阴影，不抬高层级"
   focusRing: "3px solid {colors.primary}，offset 2px，不被圆角裁切"
-  openTransition: "scaleY 0→1，transform-origin top，120ms"
+  focusRingWidth: 3px
+  openTransition: "即时显隐，不做 scaleY —— 纸面没有体积；只把 summary 从 ink-muted 提到 ink 标记已展开"
+  loading: "静态 2px {colors.primary} 进度线走 hairline 轨道，不使用旋转图标；刷新中不把无数据报成空"
   reducedMotion: "全部过渡降到 1ms，去掉位移"
   dragUsesSpring: false
+  derived: "曲线与快慢档沿用既有声明；展开态推翻模板的 scaleY 120ms —— 与正文'零阴影纸面'和 tokens.css 无展开动画的实现一致；focusRingWidth 3px 对齐焦点环；hover 去掉模板'抬高一级'（本风格无层级可抬）"
 ---
 ## Overview
 
@@ -228,25 +279,52 @@ Editorial Serif 是这套库里唯一一个**为阅读而生**的风格。它的
 形状语言是**利落**：所有矩形都是直角，`{rounded.none}` = 0px。
 
 - 按钮：直角描边，1px 实线 `{colors.ink}`。
-- 卡片：直角，靠 2px 顶部实线（`{components.card-divider}`）与上方内容分隔。
+- 卡片：直角，靠 2px 顶部实线（`card.borderTop`）与上方内容分隔。
 - 标签：直角，`{colors.primary-soft}` 底。
 - 图片：直角，不加边框，不加圆角。宁可裁切，不要圆角。
 
 `border-radius` 在这个风格里是禁用属性。需要"软化"的时候，用留白，不用圆角。
 
+## Material & Elevation
+
+光源为 `{elevation.lightSource}`。共 `{elevation.steps}` 级：`{elevation.e1}` 贴面、`{elevation.e2}` 卡片分隔、`{elevation.e3}` 区块底差。
+`{elevation.topHighlight}`；主分隔手段是 `{elevation.separator}`。
+这是对模板投影阶梯的推翻——纸面没有体积，层级只靠线宽与一档明度差，不做居中发光。
+
+## Mark & Media
+
+标识：`{media.logoRule}`（`{media.logoType}`）。
+图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
+线稿：`{media.drawingRule}`。缺图：`{media.imageLoading}`。背景：`{media.background}`。
+图标：`{media.iconRule}`。空态：`{media.emptyState}`。深色：`{media.darkBackground}`。
+只写规则不写品牌资产；图片处理都是可复现参数。
+
+## Motion & States
+
+过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（环宽 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
+`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
+
 ## Components
 
-### card
-
-纸白色底、直角、24px 内边距，顶部一条 2px 墨线 `{components.card-divider}`。
-
-卡片之间**不用阴影区分**，用间距（`{spacing.lg}` = 24px）和顶线。
-
-### button-primary
+### action（主操作）
 
 描边按钮：透明底 + `{colors.ink}` 1px 边 + 墨色文字，字距 0.08em（小字加宽字距，显得郑重）。
 
-悬停时**反色**：墨色底 + 纸色文字。不做位移、不做缩放、不做阴影。
+六态：默认描边墨字；悬停反色为墨底纸字；按下反色并下移 1px（hairline 的一半，唯一的按压反馈，零阴影）；
+焦点是 3px 赭红环 + 2px offset；禁用退到 50% 透明 + 禁止光标；错误换深赭边 + 同色字，不铺红底。
+另有 `{colors.hairline}` 边的次要操作（action-ghost）用于"取消 / 返回"。
+
+### card
+
+纸白色底、直角、24px 内边距，顶部一条 2px 墨线（`card.borderTop`）。
+
+卡片之间**不用阴影区分**，用间距（`{spacing.lg}` = 24px）和顶线。抬升面板同理：surface 底 + hairline 四边 + 2px 墨顶线，绝不投影。
+
+### link
+
+正文链接走 `{colors.primary-active}` + 1px 下划线（offset 0.2em）。悬停提到 `{colors.primary}` 并把下划线加粗到 2px——变色之外再加粗，色觉障碍下也读得出；按下回深赭并保留 2px 线；焦点同主操作的 3px 赭红环；禁用退 50% 透明；错误用点线下划线。六态全而不靠第二种色相。
 
 ### eyebrow
 
@@ -261,6 +339,10 @@ Editorial Serif 是这套库里唯一一个**为阅读而生**的风格。它的
 ### figure
 
 数字大字。衬线 + `oldstyle-nums`。用于"12 分钟""3,400 字"这类需要被读到的数字。
+
+### 面板挂载点
+
+空态（panel-empty）退到 `{colors.surface-alt}` 淡底 + 一行说明；加载（panel-loading）用 2px 赭红进度线走 hairline 轨道，不把"没查完"报成"没有结果"；错态（panel-error）用 2px 深赭左条 + 同色字，不铺红底。折叠展开（detail-open）即时显隐，只把 summary 从 ink-muted 提到 ink，不做 scaleY——纸面没有体积。
 
 ## Do's and Don'ts
 
@@ -318,25 +400,4 @@ Editorial Serif 是这套库里唯一一个**为阅读而生**的风格。它的
 - 这个风格没有定义表单控件（输入框、下拉、复选）的样式。用于纯阅读页面足够，用于后台界面需要补。
 - 没有定义表格样式。数据表格建议直接用 `swiss-grid`。
 - 生图侧的对应说明在 `prompt.md`，不在本文件内——DESIGN.md 规范只覆盖 UI，不覆盖摄影/插画方向。
-
-
-## Material & Elevation
-
-光从 `{elevation.lightSource}` 来，固定这一个方位。共 `{elevation.steps}` 级：
-`{elevation.e1}` 贴面、`{elevation.e2}` 卡片、`{elevation.e3}` 浮层。
-深色上层级靠明度与内描边，浅色上靠带偏移的阴影——不做居中发光。
-主分隔手段是 `{elevation.separator}`，其余只做辅助。
-
-## Mark & Media
-
-标识：`{media.logoRule}`（`{media.logoType}`）。
-图片：比例 `{media.imageRatio}`、圆角 `{media.imageRadius}`、处理 `{media.imageTreatment}`。
-背景：`{media.background}`。图标：`{media.iconRule}`。空态：`{media.emptyState}`。
-只写规则不写品牌资产；图片处理都是可复现参数。
-
-## Motion & States
-
-过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
-`prefers-reduced-motion` 时 `{motion.reducedMotion}`。
+- 第 3–6 层的六态 / 材质 / 媒体 / 动效参数均为既有 token 与正文硬约束的推导回填（见 front matter 各组 `.derived`），未新增色相、未定义深色阶梯、未引入第二个彩色。

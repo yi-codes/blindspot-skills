@@ -153,6 +153,7 @@ const samples = [
   ["academic", "preview/academic-states.html"],
   ["neobrutalist", "preview/neobrutalist-states.html"],
   ["civic", "preview/civic-states.html"],
+  ["editorial-serif", "preview/editorial-serif-states.html"],
   ["gallery-wall", "preview/gallery-wall.html"],
   ["gallery-matrix", "preview/gallery-matrix.html"],
   ["conversation-stream", "preview/conversation-stream.html"],

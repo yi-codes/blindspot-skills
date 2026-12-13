@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Editorial Serif 的组件六态、纸面分层与媒体降级样本。">
+  <title>Editorial Serif · 状态样本</title>
+  <link rel="stylesheet" href="../styles/editorial-serif/tokens.css">
+  <style>
+    html, body { margin: 0; }
+    :where(.ds-editorial-serif.preview-root) { min-height: 100vh; }
+    .spec {
+      width: min(58rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--ed-space-6) 0 var(--ed-space-7);
+    }
+    .spec, .spec *, .spec-head, .spec-head * { overflow-wrap: anywhere; }
+    .spec-head {
+      border-top: 2px solid var(--ed-ink);
+      padding-top: var(--ed-space-3);
+      margin-bottom: var(--ed-space-5);
+    }
+    .spec-head h1 { margin-bottom: var(--ed-space-2); }
+    .spec-head p { color: var(--ed-ink-muted); max-width: var(--ed-measure); }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.85fr;
+      gap: var(--ed-space-5);
+    }
+    .spec-cell { padding-top: var(--ed-space-3); border-top: var(--ed-border); overflow-wrap: anywhere; }
+    .spec-cell > h2 {
+      margin: 0 0 var(--ed-space-2);
+      padding-bottom: var(--ed-space-2);
+      border-bottom: var(--ed-border);
+      font-size: var(--ed-text-lg);
+    }
+    .spec-cell > p {
+      margin: 0 0 var(--ed-space-4);
+      color: var(--ed-ink-muted);
+      font-size: var(--ed-text-sm);
+    }
+    .spec-row { display: flex; flex-wrap: wrap; gap: var(--ed-space-2); align-items: flex-start; }
+    .spec-caption {
+      margin: var(--ed-space-4) 0 0 !important;
+      color: var(--ed-ink-faint) !important;
+      font-size: var(--ed-text-xs) !important;
+    }
+    .spec-stacked > * + * { margin-top: var(--ed-space-4); }
+    .spec-lines { display: grid; grid-template-columns: 1fr; gap: var(--ed-space-2); }
+    .spec-line { padding: var(--ed-space-1) var(--ed-space-2); background: var(--ed-bg); }
+    .spec-line-1 { border-bottom: 1px solid var(--ed-line); }
+    .spec-line-2 { border-top: 2px solid var(--ed-ink); }
+    .spec-line-3 { background: var(--ed-surface-alt); }
+    .spec-photo {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      border: var(--ed-border);
+      background: var(--ed-surface-alt);
+      color: var(--ed-ink-muted);
+      font-size: var(--ed-text-sm);
+      text-align: center;
+      padding: var(--ed-space-3);
+    }
+    @media (max-width: 48rem) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-editorial-serif preview-root">
+    <main class="spec">
+      <header class="spec-head">
+        <p class="ds-group-label">Editorial Serif · 状态样本</p>
+        <h1>纸面上的六态与降级</h1>
+        <p>同一套 token 下的组件六态、纸面分层与媒体降级。零阴影、零圆角：层级只靠 1px 细线、2px 墨顶线与一档底色差，没有一处投影。</p>
+      </header>
+
+      <div class="spec-grid">
+        <section class="spec-cell">
+          <h2>主操作六态</h2>
+          <p>默认、悬停、焦点、按下、禁用、错误</p>
+          <div class="spec-row">
+            <button type="button" class="ds-btn">开始阅读</button>
+            <button type="button" class="ds-btn is-hover">开始阅读</button>
+            <button type="button" class="ds-btn is-focus-visible">开始阅读</button>
+            <button type="button" class="ds-btn is-active">开始阅读</button>
+            <button type="button" class="ds-btn" disabled>暂不可用</button>
+            <button type="button" class="ds-btn ds-btn-error">驳回</button>
+          </div>
+          <p class="spec-caption">is-* 钩子只用于复现；按下下移 1px 即 hairline 的一半，错误态换深赭边 + 同色字，不铺红底。</p>
+          <div class="spec-row" style="margin-top: var(--ed-space-4);">
+            <button type="button" class="ds-btn ds-btn-ghost">返回目录</button>
+          </div>
+        </section>
+
+        <section class="spec-cell">
+          <h2>链接六态</h2>
+          <p>变色之外下划线加粗，色觉障碍下也读得出</p>
+          <p style="margin-bottom: var(--ed-space-2);"><a href="#sample">默认链接</a></p>
+          <p style="margin-bottom: var(--ed-space-2);"><a href="#sample" style="color: var(--ed-accent); text-decoration-thickness: 2px;">悬停链接</a></p>
+          <p style="margin-bottom: var(--ed-space-2);"><a href="#sample" class="is-error">失效链接</a></p>
+          <p style="margin-bottom: var(--ed-space-2);"><a href="#sample" aria-disabled="true">禁用链接</a></p>
+          <p class="spec-caption">焦点环统一 3px 赭红 + 2px offset，主操作与链接同一套语法。</p>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>线宽即层级</h2>
+          <p>纸面没有体积，三级阶梯全靠线与底色</p>
+          <div class="spec-lines">
+            <div class="spec-line spec-line-1">1px · 表格行线与装饰分隔</div>
+            <div class="spec-line spec-line-2">2px · 卡片与上文分隔的墨顶线</div>
+            <div class="spec-line spec-line-3">一档底色差 · 引文 / 注释 / 边栏</div>
+          </div>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>面板挂载点</h2>
+          <p>空态、加载、错态与抬升区各有自己的形状</p>
+          <div class="ds-elevated">抬升区：surface 底 + hairline 四边 + 2px 墨顶线，绝不投影。</div>
+          <div class="ds-empty">这一栏暂时没有内容。</div>
+          <div class="ds-loading">正在载入最近章节。</div>
+          <div class="ds-error">加载失败：请检查网络连接后重试。</div>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>展开态</h2>
+          <p>即时显隐，只把 summary 从 ink-muted 提到 ink</p>
+          <details class="ds-disclosure" open>
+            <summary>目录结构</summary>
+            <p>第一章 · 纸与墨</p>
+            <p>第二章 · 字号的落差</p>
+            <p>第三章 · 一枚赭红</p>
+          </details>
+          <details class="ds-disclosure">
+            <summary>排版说明（折叠）</summary>
+            <p>正文行高 1.85，字宽 34em，超出的部分交给留白。</p>
+          </details>
+        </section>
+
+        <section class="spec-cell spec-stacked">
+          <h2>媒体降级</h2>
+          <p>线稿单色，缺图保留 4:3 占位</p>
+          <svg class="ds-drawing" viewBox="0 0 144 40" role="img" aria-label="章节结构线稿示意" style="width: 9rem; height: 2.5rem;">
+            <rect x="1" y="1" width="142" height="38"></rect>
+            <path d="M12 20 L44 20 M44 20 L44 12 L78 12 M44 20 L78 20 M78 28 L132 28"></path>
+          </svg>
+          <div class="spec-photo">图片未加载 · 保留 4:3 占位与一行来源</div>
+          <p class="spec-caption">线稿 1.6px 用 ink-faint，与 hairline 分隔同一语言；不使用彩色图标。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

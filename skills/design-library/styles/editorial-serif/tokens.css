@@ -40,6 +40,10 @@
   --ed-leading-body:  1.85;  /* 中文正文必须松 */
   --ed-tracking-display: -0.01em;
   --ed-tracking-body:    0.005em;
+  --ed-tracking-button:  0.08em;  /* button-primary 郑重感 */
+  --ed-tracking-label:   0.18em;  /* label-caps 栏目名 */
+  --ed-tracking-stat:    0.14em;  /* 指标标签页眉节奏 */
+  --ed-tracking-tag:     0.1em;   /* 标签区分栏目与正文 */
 
   /* ---- 间距：主节奏 8，留白给得比你以为的更多 ---- */
   --ed-space-1: 0.25rem;  /* 4 */
@@ -61,7 +65,10 @@
 
   /* ---- 动效：几乎察觉不到 ---- */
   --ed-duration: 200ms;
-  --ed-ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --ed-duration-fast: 120ms;  /* DESIGN.md motion.durationFast */
+  --ed-ease: cubic-bezier(0.2, 0.8, 0.2, 1);  /* 对齐 DESIGN.md motion.easing */
+  --ed-focus-width: 3px;  /* DESIGN.md motion.focusRingWidth */
+  --ed-focus-offset: 2px;
 }
 
 /* ---- 以下为最小应用样式：加了 class 就有基本观感 ---- */
@@ -108,11 +115,10 @@
 }
 
 /* 按钮：方角、细线、悬停才出现底色 */
-/* slop-ok S3: 编辑体的按钮字距是成熟杂志排版的节奏语法 */
 :where(.ds-editorial-serif) :where(button, .ds-btn) {
   font-family: var(--ed-font-body);
   font-size: var(--ed-text-sm);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--ed-tracking-button);
   padding: 0.75em 1.75em;
   border: var(--ed-border-strong);
   border-radius: var(--ed-radius);
@@ -135,12 +141,11 @@
 }
 
 /* 小标签：全大写 + 宽字距，用于栏目名 */
-/* slop-ok S3: 栏目名使用小型大写与宽字距是编辑体的原生语法 */
 :where(.ds-editorial-serif) :where(.ds-group-label) {
   font-family: var(--ed-font-body);
   font-size: var(--ed-text-xs);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: var(--ed-tracking-label);
   text-transform: uppercase;
   color: var(--ed-accent);
 }
@@ -161,22 +166,175 @@
   font-variant-numeric: oldstyle-nums;
   color: var(--ed-ink);
 }
-/* slop-ok S3: 指标标签沿用杂志页眉的小型大写节奏 */
 :where(.ds-editorial-serif) :where(.ds-stat-label) {
   font-size: var(--ed-text-xs);
-  letter-spacing: 0.14em;
+  letter-spacing: var(--ed-tracking-stat);
   text-transform: uppercase;
   color: var(--ed-ink-faint);
 }
 
 /* 标签：赭红弱底、方角，不抢正文 */
-/* slop-ok S3: 编辑体标签使用宽字距区分栏目与正文 */
 :where(.ds-editorial-serif) :where(.ds-tag) {
   display: inline-block;
   font-size: var(--ed-text-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: var(--ed-tracking-tag);
   padding: 0.3em 0.7em;
   border-radius: var(--ed-radius);
   background: var(--ed-accent-weak);
   color: var(--ed-accent-ink);
+}
+
+/* ============================================================
+   第 3–6 层 · 组件六态 / 纸面分层 / 媒体降级 / 展开与动效
+   取值全部由上面既有 token 推导，不新增色相、不新增阴影、不新增圆角。
+   ============================================================ */
+
+/* 焦点环：3px 赭红 + 2px offset，透明占位避免聚焦时跳动 */
+:where(.ds-editorial-serif) :is(button, .ds-btn, a, input, summary) {
+  outline: var(--ed-focus-width) solid transparent;
+  outline-offset: var(--ed-focus-offset);
+}
+
+/* 主操作六态复现钩子：is-* 只用于静态样本，真实交互走下面的伪类 */
+:where(.ds-editorial-serif) :is(button, .ds-btn) {
+  transition: background var(--ed-duration-fast) var(--ed-ease),
+              color var(--ed-duration-fast) var(--ed-ease);
+}
+:where(.ds-editorial-serif) :is(button.is-hover, .ds-btn.is-hover):not(:disabled),
+:where(.ds-editorial-serif) :is(button, .ds-btn):hover:not(:disabled) {
+  background: var(--ed-ink);
+  color: var(--ed-bg);
+}
+:where(.ds-editorial-serif) :is(button.is-active, .ds-btn.is-active):not(:disabled),
+:where(.ds-editorial-serif) :is(button, .ds-btn):active:not(:disabled) {
+  background: var(--ed-ink);
+  color: var(--ed-bg);
+  transform: translateY(1px);
+}
+:where(.ds-editorial-serif) :is(button.is-focus-visible, .ds-btn.is-focus-visible):not(:disabled),
+:where(.ds-editorial-serif) :is(button, .ds-btn):focus-visible:not(:disabled) {
+  outline-color: var(--ed-accent);
+}
+:where(.ds-editorial-serif) :is(button, .ds-btn):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:where(.ds-editorial-serif) :where(.ds-btn-error) {
+  border-color: var(--ed-accent-ink);
+  color: var(--ed-accent-ink);
+}
+/* 次要操作：hairline 边 + ink-muted 字 */
+:where(.ds-editorial-serif) :where(.ds-btn-ghost) {
+  border-color: var(--ed-line);
+  color: var(--ed-ink-muted);
+  background: transparent;
+}
+:where(.ds-editorial-serif) :where(.ds-btn-ghost):hover:not(:disabled) {
+  border-color: var(--ed-ink);
+  color: var(--ed-ink);
+}
+
+/* 链接六态：变色之外下划线加粗，色觉障碍下也读得出 */
+:where(.ds-editorial-serif) :where(a) {
+  transition: color var(--ed-duration-fast) var(--ed-ease);
+}
+:where(.ds-editorial-serif) :where(a:hover) {
+  color: var(--ed-accent);
+  text-decoration-thickness: 2px;
+}
+:where(.ds-editorial-serif) :where(a:focus-visible) { outline-color: var(--ed-accent); }
+:where(.ds-editorial-serif) :where(a:active) {
+  color: var(--ed-accent-ink);
+  text-decoration-thickness: 2px;
+}
+:where(.ds-editorial-serif) :where(a[aria-disabled="true"]) {
+  opacity: 0.5;
+  text-decoration: none;
+  pointer-events: none;
+}
+:where(.ds-editorial-serif) :where(a.is-error) {
+  color: var(--ed-accent-ink);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+
+/* [hidden] 必须压过任何显式 display，避免幽灵展开层 */
+:where(.ds-editorial-serif) :where([hidden]) { display: none !important; }
+
+/* 抬升面板：无 z 轴，surface 底 + hairline 四边 + 2px 墨顶线，绝不投影 */
+:where(.ds-editorial-serif) :where(.ds-elevated) {
+  background: var(--ed-surface);
+  border: var(--ed-border);
+  border-top: 2px solid var(--ed-ink);
+  padding: var(--ed-space-4);
+}
+
+/* 面板挂载点：空 / 加载 / 错态 */
+:where(.ds-editorial-serif) :where(.ds-empty) {
+  background: var(--ed-surface-alt);
+  color: var(--ed-ink-muted);
+  border: var(--ed-border);
+  padding: var(--ed-space-4);
+  margin-bottom: var(--ed-space-6);
+}
+:where(.ds-editorial-serif) :where(.ds-loading) {
+  position: relative;
+  color: var(--ed-ink-muted);
+  padding: var(--ed-space-4) var(--ed-space-3);
+  border-bottom: var(--ed-border);
+  margin-bottom: var(--ed-space-6);
+}
+:where(.ds-editorial-serif) :where(.ds-loading)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 32%;
+  height: 2px;
+  background: var(--ed-accent);
+}
+:where(.ds-editorial-serif) :where(.ds-error) {
+  color: var(--ed-accent-ink);
+  padding-left: var(--ed-space-3);
+  border-left: 2px solid var(--ed-accent-ink);
+  margin-bottom: var(--ed-space-6);
+}
+
+/* 展开态：即时显隐，只把 summary 从 ink-muted 提到 ink，不做 scaleY */
+:where(.ds-editorial-serif) :where(.ds-disclosure) > summary {
+  cursor: pointer;
+  color: var(--ed-ink-muted);
+  border-top: var(--ed-border);
+  padding-top: var(--ed-space-3);
+}
+:where(.ds-editorial-serif) :where(.ds-disclosure[open]) > summary { color: var(--ed-ink); }
+:where(.ds-editorial-serif) :where(.ds-disclosure) > summary:focus-visible { outline-color: var(--ed-accent); }
+
+/* 媒体：1.6px 单色线稿 + 4:3 缺图占位 */
+:where(.ds-editorial-serif) :where(.ds-drawing) {
+  display: block;
+  fill: none;
+  stroke: var(--ed-ink-faint);
+  stroke-width: 1.6;
+}
+:where(.ds-editorial-serif) :where(.ds-image-placeholder) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--ed-surface-alt);
+  border: var(--ed-border);
+  color: var(--ed-ink-muted);
+  font-size: var(--ed-text-sm);
+  text-align: center;
+  padding: var(--ed-space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-editorial-serif) :where(*),
+  :where(.ds-editorial-serif) :where(::before),
+  :where(.ds-editorial-serif) :where(::after) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    transform: none !important;
+  }
 }
