@@ -13,6 +13,7 @@
       width: min(72rem, calc(100% - 2rem));
       margin: 0 auto;
       padding: var(--cw-space-section) 0;
+      overflow-wrap: anywhere;
     }
     .spec-grid {
       display: grid;
@@ -46,6 +47,13 @@
       font-size: var(--cw-text-xs) !important;
     }
     .spec-stacked > * + * { margin-top: var(--cw-space-md); }
+    .spec-dark {
+      margin-top: var(--cw-space-md);
+      padding: var(--cw-space-lg);
+      border: 1px solid var(--cw-dark-line);
+      border-radius: var(--cw-radius-panel);
+      color: var(--cw-ink);
+    }
     .spec-drawing {
       display: block;
       width: 8rem;
@@ -79,6 +87,13 @@
             <button type="button" class="ds-btn ds-btn-error">删除</button>
           </div>
           <p class="spec-caption">从左到右：默认、悬停、焦点、按下、禁用、危险操作。</p>
+          <div class="ds-codex-workbench spec-dark" data-theme="dark">
+            <p class="spec-caption">深色主题：同一枚 3px 焦点环随 accent 变量换成薄荷绿。</p>
+            <div class="spec-row">
+              <button type="button" class="ds-btn ds-btn-primary is-focus-visible">继续</button>
+              <button type="button" class="ds-btn ds-btn-primary">默认</button>
+            </div>
+          </div>
         </section>
 
         <section class="spec-cell spec-stacked">

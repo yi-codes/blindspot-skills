@@ -89,6 +89,10 @@ components:
   action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
   action-active.textColor: "{colors.surface}"
   action-active.derived: "推导：比 hover 再暗一档，按下时不靠位移表达"
+  action-focus-visible.outlineColor: "{colors.accent}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：焦点环就是 motion.focusRing 的 3px accent + 2px offset，深色主题下 accent 变量已切到 dark-accent，环色随主题走，不新增色值"
   action-disabled.backgroundColor: "{colors.surface-soft}"
   action-disabled.textColor: "{colors.ink-faint}"
   action-disabled.borderColor: "{colors.hairline}"
@@ -222,6 +226,7 @@ hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focus
 - 表面：底色 `{components.surface.backgroundColor}`、圆角 `{components.surface.rounded}`，不加普通阴影
 - 主操作：底色 `{components.action.backgroundColor}`、圆角 `{components.action.rounded}`，一屏最多一个
 - 悬停 `{components.action-hover.backgroundColor}`、按下 `{components.action-active.backgroundColor}`；禁用取 `{components.action-disabled.backgroundColor}` 与 `{components.action-disabled.textColor}`
+- 键盘焦点：`{components.action-focus-visible.outlineWidth}` 的 `{components.action-focus-visible.outlineColor}` 实线环，外移 `{components.action-focus-visible.outlineOffset}`；深色主题随 accent 变量换成 `{colors.dark-accent}`，不用额外焦点色
 - 危险操作：边框与文字取 `{components.action-error.borderColor}`，不铺满底色
 - 抬升面板：`{components.panel-elevated.shadow}` + `{components.panel-elevated.topHighlight}`；空态 `{components.panel-empty.backgroundColor}`、加载 `{components.panel-loading.barColor}`、错误 `{components.panel-error.backgroundColor}`
 - 展开细节：`{components.disclosure-open.markerColor}`，底部留白 `{components.disclosure-open.paddingBottom}`，过渡 `{components.disclosure-open.transition}`

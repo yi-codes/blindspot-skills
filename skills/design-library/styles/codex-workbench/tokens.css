@@ -60,6 +60,8 @@
   --cw-top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.60);
   --cw-focus-width: 3px;
   --cw-focus-offset: 2px;
+  /* 焦点环颜色跟随 accent：深色主题覆盖 --cw-accent 后自动换成 dark-accent */
+  --cw-focus-color: var(--cw-accent);
   --cw-progress-height: 2px;
   --cw-duration-fast: 120ms;
   --cw-duration-base: 200ms;
@@ -79,6 +81,7 @@
   --cw-border-dark: var(--cw-dark-line);
   --cw-accent: var(--cw-dark-accent);
   --cw-accent-soft: var(--cw-dark-surface-soft);
+  --cw-focus-color: var(--cw-accent);
 }
 
 :where(.ds-codex-workbench) {
@@ -147,7 +150,7 @@
   color: var(--cw-surface);
 }
 :where(.ds-codex-workbench) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
-  outline: var(--cw-focus-width) solid var(--cw-accent);
+  outline: var(--cw-focus-width) solid var(--cw-focus-color);
   outline-offset: var(--cw-focus-offset);
 }
 :where(.ds-codex-workbench) :where(.ds-btn-error) {
@@ -212,7 +215,7 @@
   cursor: pointer;
 }
 :where(.ds-codex-workbench) :is(.ds-disclosure > summary:focus-visible, .ds-disclosure > summary.is-focus-visible) {
-  outline: var(--cw-focus-width) solid var(--cw-accent);
+  outline: var(--cw-focus-width) solid var(--cw-focus-color);
   outline-offset: var(--cw-focus-offset);
 }
 :where(.ds-codex-workbench) :where(.ds-disclosure[open] > summary) {
