@@ -115,6 +115,10 @@ components:
   action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
   action-active.textColor: "{colors.surface}"
   action-active.derived: "推导：比 hover 再暗一档，按下时不靠位移表达"
+  action-focus-visible.outlineColor: "{colors.accent}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：焦点环就是 motion.focusRing 的 3px accent + 2px offset，深色主题下 accent 变量已切到 dark-accent，环色随主题走，不新增色值"
   action-disabled.backgroundColor: "{colors.surface-soft}"
   action-disabled.textColor: "{colors.ink-faint}"
   action-disabled.borderColor: "{colors.line}"
@@ -227,12 +231,14 @@ motion:
 过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
 hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
 交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，代码复制用 `code-copy.copiedColor` 表达成功态。
+`.is-hover` / `.is-active` / `.is-focus-visible` 是伪状态的等价钩子，仅供截图与测试复现，不代替真实交互。
 `prefers-reduced-motion` 时 `{motion.reducedMotion}`；曲线与位移来源见 `{motion.derived}`。
 
 ## Components
 
 - 代码块：语言、文件名、复制、执行状态用面板六态（`panel.*`）；复制成功由 `code-copy.copiedColor` 标记
 - 主操作：使用 `action.*` 六态，一页只保留一个主要行动
+- 键盘焦点：`{components.action-focus-visible.outlineWidth}` 的 `{components.action-focus-visible.outlineColor}` 实线环，外移 `{components.action-focus-visible.outlineOffset}`；深色主题随 accent 变量换成 `{colors.dark-accent}`，不额外定义焦点色
 - 导航：当前项用文字加粗与强调色，不只用背景色；目录展开用 `disclosure-open.*`
 - 版本：版本号始终靠近标题或代码示例
 - 警告：先说影响，再给恢复命令；错误块用 `panel-error.*`

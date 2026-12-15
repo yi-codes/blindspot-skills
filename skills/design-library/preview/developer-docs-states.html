@@ -13,6 +13,7 @@
       width: min(74rem, calc(100% - 2rem));
       margin: 0 auto;
       padding: var(--dd-space-section) 0;
+      overflow-wrap: anywhere;
     }
     .spec-grid {
       display: grid;
@@ -82,6 +83,7 @@
       font-size: var(--dd-text-xs);
     }
     .spec-dark {
+      grid-column: 1 / -1;
       padding: var(--dd-space-xl);
       border-radius: var(--dd-radius-panel);
     }
@@ -122,6 +124,19 @@
           <div class="ds-error">运行失败：依赖未安装，请先执行安装命令再重试。</div>
         </section>
 
+        <section class="ds-developer-docs spec-dark" data-theme="dark">
+          <h2>深色主题 · 焦点环与明度阶梯</h2>
+          <p>焦点环随主题切到 dark-accent；深色上不用投影，浮层靠 dark-soft 提亮一档与 dark-line 内描边分层，主分隔仍是 border。</p>
+          <div class="ds-panel" data-elevated="true">深色搜索浮层：明度提升 + 1px 内描边，无外投影。</div>
+          <div class="spec-row" style="margin-top: var(--dd-space-lg);">
+            <button type="button" class="ds-btn ds-btn-primary">运行示例</button>
+            <button type="button" class="ds-btn ds-btn-primary is-focus-visible">运行示例</button>
+            <button type="button" class="ds-btn" disabled>运行示例</button>
+            <span class="ds-copy">已复制</span>
+          </div>
+          <p class="spec-caption">第二枚按钮是复现钩子画出的 dark-accent 焦点环，宽度与偏移同浅色主题。</p>
+        </section>
+
         <section class="spec-cell">
           <h2>代码块与目录展开</h2>
           <p>复制成功改用强调色文字；目录展开只改标记色与内边距。</p>
@@ -148,17 +163,6 @@
           </svg>
           <div class="spec-photo">图片未加载 · 16:10 占位</div>
         </section>
-      </div>
-
-      <div class="ds-developer-docs spec-dark" data-theme="dark" style="margin-top: var(--dd-space-xl);">
-        <h2>深色主题 · 明度阶梯</h2>
-        <p>深色上不用投影：浮层靠 dark-soft 提亮一档与 dark-line 内描边分层，主分隔仍是 border。</p>
-        <div class="ds-panel" data-elevated="true">深色搜索浮层：明度提升 + 1px 内描边，无外投影。</div>
-        <div class="spec-row" style="margin-top: var(--dd-space-lg);">
-          <button type="button" class="ds-btn ds-btn-primary">运行示例</button>
-          <button type="button" class="ds-btn" disabled>运行示例</button>
-          <span class="ds-copy">已复制</span>
-        </div>
       </div>
     </main>
   </div>

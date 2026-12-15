@@ -58,6 +58,7 @@
   --dd-shadow: var(--dd-e3);
   --dd-focus-width: 3px;
   --dd-focus-offset: 2px;
+  --dd-focus-color: var(--dd-accent);
   --dd-progress-height: 2px;
   --dd-duration: 160ms;
   --dd-duration-fast: 120ms;
@@ -78,6 +79,7 @@
   --dd-accent: var(--dd-dark-accent);
   --dd-accent-strong: var(--dd-dark-accent);
   --dd-accent-soft: var(--dd-dark-surface);
+  --dd-focus-color: var(--dd-dark-accent);
   --dd-code: var(--dd-dark-soft);
 }
 
@@ -177,7 +179,7 @@
   background: color-mix(in srgb, var(--dd-danger) 8%, var(--dd-surface));
 }
 :where(.ds-developer-docs) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
-  outline: var(--dd-focus-width) solid var(--dd-accent);
+  outline: var(--dd-focus-width) solid var(--dd-focus-color);
   outline-offset: var(--dd-focus-offset);
 }
 
@@ -240,8 +242,8 @@
 :where(.ds-developer-docs) :where(.ds-disclosure.is-open > summary) {
   color: var(--dd-accent);
 }
-:where(.ds-developer-docs) :where(.ds-disclosure > summary):focus-visible {
-  outline: var(--dd-focus-width) solid var(--dd-accent);
+:where(.ds-developer-docs) :is(.ds-disclosure > summary:focus-visible, .ds-disclosure > summary.is-focus-visible) {
+  outline: var(--dd-focus-width) solid var(--dd-focus-color);
   outline-offset: var(--dd-focus-offset);
 }
 :where(.ds-developer-docs) :where(.ds-disclosure > *) {
