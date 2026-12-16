@@ -99,6 +99,10 @@ components:
   action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
   action-active.textColor: "{colors.surface}"
   action-active.derived: "推导：比 hover 再暗一档；按下不靠位移表达"
+  action-focus-visible.outlineColor: "{colors.accent}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：焦点环就是 motion.focusRing 的 3px accent + 2px offset，深色主题下 accent 变量已切到 dark-accent，环色随主题走，不新增色值"
   action-disabled.backgroundColor: "{colors.surface-alt}"
   action-disabled.textColor: "{colors.ink-faint}"
   action-disabled.borderColor: "{colors.line}"
@@ -219,7 +223,7 @@ motion:
 
 过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
 hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，筛选与详情抽屉另加 `open`；`.is-hover` / `.is-active` / `.is-focus-visible` 是伪状态的等价钩子，仅供截图与测试复现，不代替真实交互。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，筛选与详情抽屉另加 `open`。键盘焦点用 `{components.action-focus-visible.outlineWidth}` 的实线环，色取 `{components.action-focus-visible.outlineColor}`，外移 `{components.action-focus-visible.outlineOffset}`，深色主题随 accent 变量换成 `{colors.dark-accent}`，不额外定义焦点色。`.is-hover` / `.is-active` / `.is-focus-visible` 是伪状态的等价钩子，仅供截图与测试复现，不代替真实交互。
 `prefers-reduced-motion` 时 `{motion.reducedMotion}`。上述取值均为既有 token 的推导，没有引入外部曲线或新色值。
 
 ## Components
@@ -228,6 +232,7 @@ hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focus
 - 数据表：固定表头、可排序、可调整列宽；主键列与行操作保持稳定位置
 - 主操作：底色 `{components.action.backgroundColor}`、圆角 `{components.action.rounded}`，批量动作必须显示作用数量
 - 悬停 `{components.action-hover.backgroundColor}`、按下 `{components.action-active.backgroundColor}`；禁用取 `{components.action-disabled.backgroundColor}` 与 `{components.action-disabled.textColor}`
+- 键盘焦点：`{components.action-focus-visible.outlineWidth}` 的 `{components.action-focus-visible.outlineColor}` 实线环，外移 `{components.action-focus-visible.outlineOffset}`；深色主题随 accent 变量换成 `{colors.dark-accent}`，不额外定义焦点色
 - 危险操作：边框与文字取 `{components.action-error.borderColor}`，不铺满底色
 - 筛选：当前条件有可见摘要并提供一键清除；展开只改标记色 `{components.filter-open.markerColor}` 与 4px 位移，过渡 `{components.filter-open.transition}`
 - 抬升面板：`{components.panel-elevated.shadow}` + `{components.panel-elevated.topHighlight}`；空态 `{components.panel-empty.backgroundColor}`、加载 `{components.panel-loading.barColor}`、错误 `{components.panel-error.backgroundColor}`
