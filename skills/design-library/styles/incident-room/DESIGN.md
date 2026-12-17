@@ -100,6 +100,10 @@ components:
   action-active.backgroundColor: "color-mix(in srgb, {colors.accent} 76%, {colors.ink})"
   action-active.textColor: "{colors.canvas}"
   action-active.derived: "推导：比 hover 再暗一档，按下不靠位移表达，避免误触危险操作"
+  action-focus-visible.outlineColor: "{colors.accent}"
+  action-focus-visible.outlineWidth: "{motion.focusRingWidth}"
+  action-focus-visible.outlineOffset: 2px
+  action-focus-visible.derived: "推导：焦点环就是 motion.focusRing 的 3px accent 实线 + 2px offset；本风格为暖黑单主题、无明暗切换，accent 恒为琥珀，环色直接取 {colors.accent}，不新增色值"
   action-disabled.backgroundColor: "{colors.input}"
   action-disabled.textColor: "{colors.ink-faint}"
   action-disabled.borderColor: "{colors.line}"
@@ -208,8 +212,8 @@ motion:
 ## Motion & States
 
 过渡曲线 `{motion.easing}`，快档 `{motion.durationFast}`、基准 `{motion.durationBase}`。
-hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
-交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态。
+hover：`{motion.hover}`；焦点：`{motion.focusRing}`（宽度 `{motion.focusRingWidth}`）；展开：`{motion.openTransition}`；加载：`{motion.loading}`。
+交互组件逐项覆盖 default / hover / focus-visible / active / disabled / error 六态，批准展开区另加 `open`。键盘焦点用 `{components.action-focus-visible.outlineWidth}` 的实线环，色取 `{components.action-focus-visible.outlineColor}`，外移 `{components.action-focus-visible.outlineOffset}`；本风格为单深色主题，accent 恒为琥珀，不额外定义焦点色。`.is-hover` / `.is-active` / `.is-focus-visible` 是伪状态的等价钩子，仅供截图与测试复现，不代替真实交互。
 `prefers-reduced-motion` 时 `{motion.reducedMotion}`。
 
 ## Components
@@ -218,6 +222,7 @@ hover：`{motion.hover}`；焦点：`{motion.focusRing}`；展开：`{motion.ope
 - 当前步骤：使用 `{colors.accent}` 强调，不闪烁
 - 决定：结论、依据、风险、批准人、时间；批准区展开态见 `approval-open.markerColor`
 - 验证：结果、时间窗、验证人
+- 键盘焦点：`{components.action-focus-visible.outlineWidth}` 的 `{components.action-focus-visible.outlineColor}` 实线环，外移 `{components.action-focus-visible.outlineOffset}`；单深色主题下环色恒为琥珀，不额外定义焦点色
 - 主操作与面板各状态取值见 `components` 字段，所有状态都由既有 token 推导
 
 ## Do's and Don'ts

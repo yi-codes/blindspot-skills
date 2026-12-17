@@ -13,6 +13,7 @@
       width: min(74rem, calc(100% - 2rem));
       margin: 0 auto;
       padding: var(--ir-space-section) 0;
+      overflow-wrap: anywhere;
     }
     .spec-grid {
       display: grid;
@@ -93,7 +94,7 @@
             <button type="button" class="ds-btn" disabled>等待批准</button>
             <button type="button" class="ds-btn ds-btn-error">立即回滚</button>
           </div>
-          <p class="spec-caption">状态钩子只用于复现，真实交互走同一组 hover / focus-visible / active 规则。</p>
+          <p class="spec-caption">状态钩子只用于复现，真实交互走同一组 hover / focus-visible / active 规则。焦点环为 3px 琥珀实线、外移 2px，暖黑单主题下环色恒为 accent，不额外定义焦点色。</p>
         </section>
 
         <section class="spec-cell spec-stacked">

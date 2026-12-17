@@ -48,6 +48,7 @@
   --ir-shadow: 0 18px 48px rgba(8, 5, 3, 0.55);
   --ir-shadow-e3: inset 0 0 0 1px var(--ir-line-strong), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.32);
   --ir-focus-ring-width: 3px;
+  --ir-focus-color: var(--ir-accent);
   --ir-duration: 120ms;
   --ir-duration-base: 200ms;
   --ir-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -121,8 +122,8 @@
   color: var(--ir-canvas);
 }
 
-:where(.ds-incident-room) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible) {
-  outline: var(--ir-focus-ring-width) solid var(--ir-accent);
+:where(.ds-incident-room) :is(button:focus-visible, .ds-btn:focus-visible, .ds-btn.is-focus-visible, .ds-disclosure > summary:focus-visible, .ds-disclosure > summary.is-focus-visible) {
+  outline: var(--ir-focus-ring-width) solid var(--ir-focus-color);
   outline-offset: 2px;
 }
 
